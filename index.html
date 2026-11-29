@@ -286,7 +286,7 @@
     .fx-particle { position: fixed; z-index: 990; pointer-events: none; font-size: 18px; animation: particleFly 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes particleFly { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2); opacity: 0; } }
 
-    /* ========== 弹窗通用遮罩（信箱 / 商店 / 任务 / 转盘共用） ========== */
+    /* ========== 弹窗通用遮罩 ========== */
     .modal-mask { position: fixed; inset: 0; z-index: 950; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; padding: 20px; animation: fadeInModal 0.25s ease forwards; }
     @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
     .update-modal { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 24px; padding: 20px 18px 16px; width: 100%; max-width: 380px; text-align: left; box-shadow: 0 20px 50px rgba(236, 72, 153, 0.25); animation: popUpModal 0.28s var(--ease-spring); }
@@ -338,6 +338,23 @@
       box-shadow: -4px 5px 15px rgba(245, 158, 11, 0.3);
     }
     .floating-side-tab:active { transform: scale(0.94); }
+
+    /* ========== V3.4 菜单页左下角绝对/固定定位悬浮购物车 ========== */
+    .floating-cart-fab {
+      position: fixed; left: calc(16px + env(safe-area-inset-left)); bottom: calc(86px + env(safe-area-inset-bottom));
+      z-index: 125; display: none; align-items: center; gap: 6px;
+      border: 1.5px solid #f9a8d4;
+      background: linear-gradient(135deg, #1f2937 0%, #3b0764 100%);
+      color: #fff; padding: 9px 14px 9px 11px; border-radius: 99px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(59, 7, 100, 0.35);
+    }
+    .floating-cart-fab:active { transform: scale(0.93); }
+    .floating-cart-badge {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+      background: #facc15; color: #1f2937; font-size: 10.5px; font-weight: 800;
+      line-height: 18px; text-align: center; display: none;
+    }
 
     .shop-coin-badge { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #b45309; border: 1px solid #fcd34d; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; }
     .shop-modal-body {
@@ -415,7 +432,7 @@
       padding: 8px 10px; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; color: #be185d; text-align: center;
     }
 
-    /* ========== 底部可滑动悬浮导航栏（与主内容卡片平齐） ========== */
+    /* ========== 底部可滑动悬浮导航栏 ========== */
     .bottom-nav {
       position: fixed; bottom: calc(12px + env(safe-area-inset-bottom));
       left: 50%; transform: translateX(-50%);
@@ -438,7 +455,7 @@
     .nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap; }
     .nav-dot { position: absolute; top: 5px; right: 22%; width: 6px; height: 6px; border-radius: 50%; background: #f43f5e; display: none; }
 
-    /* ========== 信封页顶部【💓 害羞值】互动卡片（V3.3 新增自定义文字编辑） ========== */
+    /* ========== 信封页顶部【💓 害羞值】互动卡片 ========== */
     .shy-card {
       background: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 55%, #f5f3ff 100%);
       border: 1.5px solid #f9a8d4; border-radius: 18px;
@@ -587,32 +604,22 @@
     .travel-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .travel-time-tag { display: inline-block; font-size: 10.5px; font-weight: 700; color: #7e22ce; background: #f3e8ff; padding: 2px 7px; border-radius: 6px; margin-top: 3px; }
 
-    /* ========== 菜单点菜页样式 ========== */
+    /* ========== 菜单点菜页样式（V3.4 9分类 + 菜品编辑 + 悬浮购物车弹窗） ========== */
     .menu-head-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .menu-hist-btn { background: #fff; color: #db2777; border: 1px solid #fbcfe8; padding: 7px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .menu-cat-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 14px; padding: 4px; margin-bottom: 12px; }
-    .menu-cat-btn { border: none; background: transparent; cursor: pointer; padding: 7px 1px; border-radius: 10px; font-size: 11px; font-weight: 700; color: #6b7280; white-space: nowrap; }
+    .menu-cat-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 14px; padding: 5px; margin-bottom: 12px; }
+    .menu-cat-btn { border: none; background: transparent; cursor: pointer; padding: 6px 2px; border-radius: 9px; font-size: 11px; font-weight: 700; color: #6b7280; white-space: nowrap; }
     .menu-cat-btn.active { background: #fff; color: #db2777; box-shadow: 0 3px 8px rgba(236, 72, 153, 0.14); }
-    .dish-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 12px; }
+    .dish-list { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 6px; padding-bottom: 18px; }
     .dish-card { background: #fff; border: 1px solid #fce7f3; border-radius: 15px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 3px 10px rgba(236, 72, 153, 0.05); }
     .dish-card.ordered { background: linear-gradient(135deg, #fff7ed 0%, #fdf2f8 100%); border-color: #f9a8d4; }
-    .dish-info { flex: 1; min-width: 0; }
-    .dish-name { font-size: 13.5px; font-weight: 700; color: #1f2937; margin-bottom: 3px; }
-    .dish-meta { font-size: 11px; color: #6b7280; }
+    .dish-info { flex: 1; min-width: 0; cursor: pointer; }
+    .dish-name { font-size: 13.5px; font-weight: 700; color: #1f2937; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .dish-meta { font-size: 11px; color: #6b7280; line-height: 1.4; word-break: break-word; }
     .dish-stepper { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .dish-qty-num { font-size: 12.5px; font-weight: 800; color: #db2777; min-width: 16px; text-align: center; }
     .dish-plus-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--accent-grad); color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 8px rgba(236, 72, 153, 0.25); line-height: 1; }
     .dish-minus-btn { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #f9a8d4; background: #fff; color: #db2777; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; line-height: 1; }
-    .menu-cart-bar { background: linear-gradient(135deg, #1f2937 0%, #3b0764 100%); color: #fff; border-radius: 18px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 22px rgba(59, 7, 100, 0.22); }
-    .menu-cart-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .menu-cart-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; cursor: pointer; text-align: left; }
-    .cart-icon-wrap { position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-    .cart-badge-num { position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: #facc15; color: #1f2937; font-size: 10px; font-weight: 800; line-height: 17px; text-align: center; display: none; }
-    .cart-summary-txt { font-size: 12px; font-weight: 600; color: #f3e8ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cart-submit-btn { border: none; border-radius: 12px; padding: 8px 13px; background: var(--accent-grad); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35); }
-    .cart-detail-drawer { background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 8px 10px; display: none; text-align: left; }
-    .cart-pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .cart-pill-item { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.94); color: #9d174d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
     .order-hist-drawer { background: linear-gradient(145deg, #fffcfd 0%, #fdf2f8 100%); border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 11px 12px; margin-bottom: 12px; text-align: left; display: none; animation: unfoldCompose 0.28s var(--ease-spring); }
     .order-hist-list { max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
     .order-hist-item { background: #fff; border: 1px solid #fce7f3; border-radius: 12px; padding: 8px 10px; font-size: 12px; color: #374151; line-height: 1.45; }
@@ -783,7 +790,7 @@
     .dev-panel { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e5e7eb; text-align: left; }
     .dev-box { background: #f9fafb; border: 1px solid #e5e7eb; padding: 10px; border-radius: 10px; font-size: 12px; color: #374151; word-break: break-all; margin-top: 10px; display: none; }
 
-    /* ========== 暗色模式全站适配（含女方长信与关于页清晰度修复） ========== */
+    /* ========== 暗色模式全站适配 ========== */
     body.dark-mode { background-color: #0f172a; color: #f1f5f9; }
     body.dark-mode .romantic-bg-layer { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%); }
     body.dark-mode .orb-1 { background: #9d174d; }
@@ -851,7 +858,7 @@
   <div class="romantic-bg-layer"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
-  <div id="toastTip" class="">✨ 已进入他的视角</div>
+  <div id="toastTip" class="">🛒 已加入购物车：鱼香肉丝</div>
 
   <!-- 云端上传超时 / 失败重传提示条 -->
   <div id="cloudRetryBar" style="display: none;">
@@ -863,22 +870,22 @@
   <!-- 专属仪式感全屏动画舞台 -->
   <div id="fxStageOverlay" style="display:none;"></div>
 
-  <!-- V3.3 更新提示弹窗 -->
-  <div class="modal-mask" id="updateModalMask" style="display:none;">
+  <!-- V3.4 更新提示弹窗 -->
+  <div class="modal-mask" id="updateModalMask" style="display: none;">
     <div class="update-modal">
-      <span class="update-badge">✨ 甜蜜升级 · V3.3</span>
-      <div class="update-title">害羞值自定义文案 &amp; 暗色模式清晰度优化</div>
+      <span class="update-badge">✨ 菜单全面升级 · V3.4</span>
+      <div class="update-title">点菜备注、食材做法编辑与左下角悬浮购物车</div>
       <ul class="update-list">
-        <li><strong>💓 害羞值自定义文案</strong>：害羞值到达 100 后，下方文字变为「害羞值已爆表！尝试一下{自定义文字}吧~」，随时可点击卡片右上角「✏️ 编辑」修改。</li>
-        <li><strong>📬 信箱通知同步升级</strong>：满 100 时发送到对方信箱的提醒更新为「他/她想要尝试【自定义文字】」。</li>
-        <li><strong>🌙 暗色模式优化</strong>：修复暗色模式下女方长信标题与「关于」页版本日志文字过淡的问题。</li>
+        <li><strong>🛒 左下角悬浮购物车</strong>：菜单页左下角固定展示购物车入口，点击查看已点菜品及点菜备注，一键通知对方做菜。</li>
+        <li><strong>✍️ 加购时填写点菜备注</strong>：点击菜品右侧 <strong>+</strong> 时可填写本次口味备注；录入菜单页原备注栏改为「所需食材」，且添菜后保持展开方便连续录入。</li>
+        <li><strong>🍽️ 分类扩容 &amp; 菜品编辑</strong>：新增「主食、汤、水果」三大分类；点击任意菜品即可编辑菜名、分类、所需食材、做法与备注。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.3 体验 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.4 体验 💖</button>
     </div>
   </div>
 
-<!-- V3.3【💓 管理害羞值自定义状态库】弹窗 -->
-  <div class="modal-mask" id="shyTextModalMask" style="display: none;" onclick="if(event.target===this) closeShyTextModal()">
+  <!-- 【💓 管理害羞值自定义状态库】弹窗 -->
+  <div class="modal-mask" id="shyTextModalMask" style="display:none;" onclick="if(event.target===this) closeShyTextModal()">
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" style="margin-bottom:0;">💓 害羞值自定义状态库</div>
@@ -896,11 +903,75 @@
     </div>
   </div>
 
-  <!-- 首页顶部【🔔 专属更新信箱】弹窗 -->
-  <div class="modal-mask" id="inboxModalMask" style="display: none;" onclick="if(event.target===this) closeInboxModal()">
+  <!-- V3.4【🍽️ 点菜加购备注】弹窗（点击 + 时触发） -->
+  <div class="modal-mask" id="dishOrderNoteModalMask" style="display: none;" onclick="if(event.target===this) closeDishOrderNoteModal()">
+    <div class="update-modal">
+      <div class="update-title" id="orderNoteDishTitle">🍽️ 点菜：鱼香肉丝</div>
+      <label class="modal-field-label" for="orderNoteInput">本次点菜备注（可选，不填可直接加购）</label>
+      <input type="text" id="orderNoteInput" maxlength="40" placeholder="如：微辣、多放葱花、少糖去冰...">
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button class="btn btn-ghost" style="width:36%; margin-bottom:0;" onclick="closeDishOrderNoteModal()">取消</button>
+        <button class="btn" style="flex:1; margin-bottom:0;" onclick="confirmAddDishToCart()">🛒 确认加入购物车</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- V3.4【✏️ 编辑菜品详情（所需食材 / 做法 / 备注）】弹窗 -->
+  <div class="modal-mask" id="dishEditModalMask" style="display:none;" onclick="if(event.target===this) closeDishEditModal()">
+    <div class="update-modal">
+      <div class="update-title">✏️ 编辑菜品详情</div>
+      <div class="meet-form-row" style="margin-bottom:8px;">
+        <div>
+          <label class="modal-field-label" for="editDishName">菜品名称</label>
+          <input type="text" id="editDishName" placeholder="菜名" style="margin-bottom:0;">
+        </div>
+        <div>
+          <label class="modal-field-label" for="editDishCat">菜品分类</label>
+          <select id="editDishCat" style="margin-bottom:0;">
+            <option value="meat">🥩 荤菜</option>
+            <option value="veg">🥬 素菜</option>
+            <option value="staple">🍚 主食</option>
+            <option value="soup">🍲 汤</option>
+            <option value="snack">🍢 小吃</option>
+            <option value="drink">🧋 饮品</option>
+            <option value="sweet">🍰 甜点</option>
+            <option value="fruit">🍓 水果</option>
+          </select>
+        </div>
+      </div>
+      <label class="modal-field-label" for="editDishIngredients">所需食材</label>
+      <input type="text" id="editDishIngredients" placeholder="如：鸡翅、可乐、姜片、八角...">
+      <label class="modal-field-label" for="editDishMethod">做法步骤</label>
+      <textarea id="editDishMethod" rows="3" placeholder="记录这道菜的做法或小贴士..."></textarea>
+      <label class="modal-field-label" for="editDishNote">菜品备注</label>
+      <input type="text" id="editDishNote" placeholder="如：她的最爱、提前腌制半小时...">
+      <div style="display:flex; gap:8px; margin-top:4px;">
+        <button class="btn btn-ghost" style="width:36%; margin-bottom:0;" onclick="closeDishEditModal()">取消</button>
+        <button class="btn" style="flex:1; margin-bottom:0;" onclick="saveDishEdit()">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- V3.4【🛒 已点菜品购物车】弹窗（点击左下角悬浮购物车打开） -->
+  <div class="modal-mask" id="menuCartModalMask" style="display: none;" onclick="if(event.target===this) closeMenuCartModal()">
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div class="update-title" id="inboxModalTitle" style="margin-bottom:0;">🔔 他的专属信箱</div>
+        <div class="update-title" style="margin-bottom:0;">🛒 已点菜品清单</div>
+        <button class="meet-clear-btn" onclick="clearTodayOrders()">清空购物车</button>
+      </div>
+      <div id="menuCartModalList" class="inbox-list" style="max-height:280px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" style="width:34%; margin-bottom:0;" onclick="closeMenuCartModal()">继续选菜</button>
+        <button class="btn" id="confirmOrderBtn" style="flex:1; margin-bottom:0;" onclick="confirmTodayOrder()">🛎️ 通知她做菜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首页顶部【🔔 专属更新信箱】弹窗 -->
+  <div class="modal-mask" id="inboxModalMask" style="display:none;" onclick="if(event.target===this) closeInboxModal()">
+    <div class="update-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="update-title" id="inboxModalTitle" style="margin-bottom:0;">🔔 专属更新信箱</div>
         <button class="meet-clear-btn" onclick="clearInboxLogs()">清空当前信箱</button>
       </div>
       <div class="inbox-list" id="inboxListContainer"></div>
@@ -913,7 +984,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" id="shopModalTitle" style="margin-bottom:0;">🏪 噜噜商店</div>
-        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">49</span></span>
+        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">61</span></span>
       </div>
       <div class="shop-modal-body">
         <div>
@@ -930,7 +1001,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" id="taskModalTitle" style="margin-bottom:0;">📋 她发布的任务</div>
-        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">49</span></span>
+        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">61</span></span>
       </div>
       <div class="shop-modal-body">
         <div>
@@ -951,7 +1022,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <div class="update-title" style="margin-bottom:0;">🎡 幸运噜噜币转盘</div>
-        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">49</span></span>
+        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">61</span></span>
       </div>
       <div style="font-size:11.5px; color:#9ca3af; margin-bottom:8px;">每次消耗 10 噜噜币，随机奖励 1 ~ 20 个噜噜币 ✨</div>
       <div class="wheel-stage">
@@ -986,6 +1057,12 @@
     <button class="floating-side-tab tab-task" id="floatingTaskTabBtn" onclick="openTaskModal()">📋 任务</button>
     <button class="floating-side-tab tab-wheel" id="floatingWheelTabBtn" onclick="openWheelModal()">🎡 转盘</button>
   </div>
+
+  <!-- V3.4 菜单页左下角悬浮购物车按钮 -->
+  <button class="floating-cart-fab" id="floatingMenuCartBtn" onclick="openMenuCartModal()" style="display: none;">
+    <span>🛒 购物车</span>
+    <span class="floating-cart-badge" id="todayOrderCount" style="display: none;">0</span>
+  </button>
 
   <!-- 【🎲 编辑情话盲盒】弹窗 -->
   <div class="modal-mask" id="quoteEditModalMask" style="display:none;" onclick="if(event.target===this) closeQuoteEditModal()">
@@ -1094,7 +1171,7 @@
 
   <!-- 状态 3：双视角选择 -->
   <div class="card role-select-card" id="roleSelectView" style="display: none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.3</div>
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.4</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、发券身份与商店体验</div>
     <div class="role-btn-grid">
@@ -1158,23 +1235,23 @@
     </div>
   </div>
 
-  <!-- ==================== 导航 2：💌 信封（V3.3 害羞值支持自定义文字编辑） ==================== -->
+  <!-- ==================== 导航 2：💌 信封 ==================== -->
   <div class="card" id="tabEnvelopeView" style="display: none;">
     <div class="shy-card">
       <div class="shy-top-row">
         <span class="shy-title">💓 害羞值</span>
         <div class="shy-top-right">
-          <button class="shy-edit-btn" onclick="openShyTextModal()" title="编辑满100时的自定义文字">✏️ 编辑</button>
-          <span class="shy-val-pill"><span id="shyValueNum">0</span> / 100</span>
+          <button class="shy-edit-btn" onclick="openShyTextModal()" title="管理自定义状态库">✏️ 编辑</button>
+          <span class="shy-val-pill"><span id="shyValueNum">100</span> / 100</span>
         </div>
       </div>
       <div class="shy-bar-row">
         <div class="shy-bar-bg">
-          <div class="shy-bar-fill" id="shyBarFill" style="width: 0%;"></div>
+          <div class="shy-bar-fill" id="shyBarFill" style="width: 100%;"></div>
         </div>
         <button class="shy-heart-btn" onclick="triggerShyHeart()" title="点击增加 10~20 点害羞值">💓</button>
       </div>
-      <div class="shy-hint" id="shyHintText">点一点爱心，每次随机增加 10~20 点害羞值，满 100 随机触发提醒 ✨</div>
+      <div class="shy-hint full" id="shyHintText">💓 害羞值已爆表！尝试一下骑乘式吧~</div>
     </div>
 
     <div class="env-header-banner">
@@ -1238,9 +1315,9 @@
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
-          🛠️ <strong>本地打包导出 (V3.3)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
+          🛠️ <strong>本地打包导出 (V3.4)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
         </p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.3)】</button>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.4)】</button>
         <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
@@ -1251,11 +1328,11 @@
     <div class="top-bar-row">
       <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()" title="切换暗色/亮色模式">☀️</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.3 更新说明">V3.3</span>
+      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.4 更新说明">V3.4</span>
       <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 已同步</div>
       <button class="inbox-pill" id="inboxOpenBtn" onclick="openInboxModal()" title="查看专属更新信箱">
         🔔 信箱
-        <span class="inbox-dot" id="inboxUnreadDot" style="display: none;">72</span>
+        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">60</span>
       </button>
     </div>
 
@@ -1289,17 +1366,17 @@
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
         <div class="time-unit"><span class="time-num" id="tDays">262</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">18</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">27</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">04</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">22</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">11</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">21</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">8</span><span class="time-txt">月</span></div>
         <div class="time-unit"><span class="time-num" id="tyDays">17</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">18</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">27</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">04</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">22</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">11</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">21</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1425,13 +1502,13 @@
 
       <div class="section-head">
         <span>📋 我发布的任务</span>
-        <span class="section-pill" id="mgrTaskCount">6 条</span>
+        <span class="section-pill" id="mgrTaskCount">8 条</span>
       </div>
       <div id="mgrTasksList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px; max-height:170px; overflow-y:auto;"></div>
 
       <div class="section-head">
         <span>🎁 我上架的兑换卡券</span>
-        <span class="section-pill" id="mgrGoodCount">13 件</span>
+        <span class="section-pill" id="mgrGoodCount">18 件</span>
       </div>
       <div id="mgrGoodsList" class="shop-goods-grid" style="max-height:220px; overflow-y:auto;"></div>
     </div>
@@ -1546,12 +1623,12 @@
     </div>
   </div>
 
-  <!-- ==================== 导航 6：🍽️ 菜单 ==================== -->
+  <!-- ==================== 导航 6：🍽️ 菜单（V3.4 全面升级） ==================== -->
   <div class="card" id="tabMenuView" style="display: none;">
     <div class="env-header-banner">
       <div>
         <div class="env-banner-title">🍽️ 专属私房菜单</div>
-        <div class="env-banner-sub" id="menuHeaderSub">选好想吃的菜，一键通知她来做菜</div>
+        <div class="env-banner-sub" id="menuHeaderSub">点菜品可编辑食材/做法，点 + 加购并填备注</div>
       </div>
       <div class="menu-head-btns">
         <button class="menu-hist-btn" id="toggleOrderHistBtn" onclick="toggleOrderHistDrawer()">📜 记录</button>
@@ -1562,26 +1639,29 @@
     <div class="order-hist-drawer" id="orderHistDrawer" style="display:none;">
       <div class="section-head" style="margin-bottom:4px;">
         <span>📜 历史点菜记录</span>
-        <span class="section-pill" id="orderHistCountLabel">共 0 单</span>
+        <span class="section-pill" id="orderHistCountLabel">共 2 单</span>
       </div>
       <div class="order-hist-list" id="orderHistListContainer"></div>
     </div>
 
     <div class="compose-letter-box" id="addDishFormBox" style="display:none;">
-      <div class="compose-row-label">👨‍🍳 录入一道拿手菜或想吃的菜：</div>
+      <div class="compose-row-label">👨‍🍳 录入拿手菜（添加后保持展开，方便连续录入）：</div>
       <div class="meet-form-row">
         <input type="text" id="newDishName" placeholder="菜名（如：可乐鸡翅）">
         <select id="newDishCat">
           <option value="meat">🥩 荤菜</option>
           <option value="veg">🥬 素菜</option>
+          <option value="staple">🍚 主食</option>
+          <option value="soup">🍲 汤</option>
           <option value="snack">🍢 小吃</option>
           <option value="drink">🧋 饮品</option>
           <option value="sweet">🍰 甜点</option>
+          <option value="fruit">🍓 水果</option>
         </select>
       </div>
-      <input type="text" id="newDishNote" placeholder="口味/备注（可选，如：微辣多放葱、少糖去冰）" style="height:40px;">
+      <input type="text" id="newDishIngredients" placeholder="所需食材（可选，如：鸡翅、可乐、姜片）" style="height:40px;">
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-ghost" style="width:32%; margin-bottom:0;" onclick="toggleAddDishForm()">取消</button>
+        <button class="btn btn-ghost" style="width:32%; margin-bottom:0;" onclick="toggleAddDishForm()">收起</button>
         <button class="btn" style="flex:1; margin-bottom:0;" onclick="addCustomDish()">🍽️ 加入菜单</button>
       </div>
     </div>
@@ -1590,32 +1670,15 @@
       <button class="menu-cat-btn active" id="mCatAll" onclick="switchMenuCat('all')">全部</button>
       <button class="menu-cat-btn" id="mCatMeat" onclick="switchMenuCat('meat')">🥩荤菜</button>
       <button class="menu-cat-btn" id="mCatVeg" onclick="switchMenuCat('veg')">🥬素菜</button>
+      <button class="menu-cat-btn" id="mCatStaple" onclick="switchMenuCat('staple')">🍚主食</button>
+      <button class="menu-cat-btn" id="mCatSoup" onclick="switchMenuCat('soup')">🍲汤</button>
       <button class="menu-cat-btn" id="mCatSnack" onclick="switchMenuCat('snack')">🍢小吃</button>
       <button class="menu-cat-btn" id="mCatDrink" onclick="switchMenuCat('drink')">🧋饮品</button>
       <button class="menu-cat-btn" id="mCatSweet" onclick="switchMenuCat('sweet')">🍰甜点</button>
+      <button class="menu-cat-btn" id="mCatFruit" onclick="switchMenuCat('fruit')">🍓水果</button>
     </div>
 
     <div class="dish-list" id="dishListContainer"></div>
-
-    <div class="menu-cart-bar">
-      <div class="cart-detail-drawer" id="cartDetailDrawer" style="display: none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:11.5px; font-weight:700; color:#fbcfe8;">🛒 购物车明细</span>
-          <button class="meet-clear-btn" style="color:#fda4af;" onclick="clearTodayOrders()">清空购物车</button>
-        </div>
-        <div class="cart-pills-wrap" id="todayOrderPills"></div>
-      </div>
-      <div class="menu-cart-top">
-        <div class="menu-cart-left" onclick="toggleCartDetailDrawer()">
-          <div class="cart-icon-wrap">
-            🛒
-            <span class="cart-badge-num" id="todayOrderCount" style="display: none;">0</span>
-          </div>
-          <div class="cart-summary-txt" id="cartSummaryText">购物车空空的，点右侧 + 选菜</div>
-        </div>
-        <button class="cart-submit-btn" id="confirmOrderBtn" onclick="confirmTodayOrder()">通知她做菜</button>
-      </div>
-    </div>
   </div>
 
   <!-- ==================== 导航 7：ℹ️ 关于 ==================== -->
@@ -1684,7 +1747,7 @@
     <button class="nav-item" id="navBtnAbout" onclick="switchMainTab('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">关于</span></button>
   </nav>
 <script>
-    const APP_VERSION = '3.3';
+    const APP_VERSION = '3.4';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -1697,7 +1760,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "teuPr1rCUDBz0i0N74at8LGQKNLeEsU5FqgjGCVkL0cGlwqGdgLtZO58TRk6IBQkboPaYhGqiw6Tfjk6333dF7A=";
+    const ENCRYPTED_BUNDLE = "I41xS+miK02PQCaNVZRDeXvmAhONIaGrl5XwxC29w89MpkWgqtHD0m/LUo2ZsDRdif1GlVtIHzRBeTEKuqNn5bY=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
@@ -1737,7 +1800,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_3';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_4';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -1748,14 +1811,22 @@
     let timeCapsules = [];
     const DEFAULT_COUPONS = [];
 
-    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.3 全量保留） ==========
+    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.4 全量保留） ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V3.4',
+        date: '2026-11-29',
+        items: [
+          '菜单点击 + 加购时弹窗填写本次点菜备注，原录入栏改为填写「所需食材」且添菜后保持展开方便连续录入',
+          '菜单页左下角新增固定悬浮购物车，点击弹窗查看已点菜品与对应备注并一键通知对方做菜',
+          '菜单新增「🍚 主食、🍲 汤、🍓 水果」三大分类；点击任意菜品可在线编辑菜名、分类、所需食材、做法与备注'
+        ]
+      },
       {
         ver: 'V3.3',
         date: '2026-11-29',
         items: [
-          '害羞值到达 100 后下方提示语升级为「害羞值已爆表！尝试一下{自定义文字}吧~」，支持随时在线编辑并云端同步',
-          '害羞值满 100 时发送到对方信箱的提醒更新为「他/她想要尝试【自定义文字】」',
+          '害羞值支持多条自定义状态库（自由增删），攒满 100 时随机抽取一条展示并发送「他/她想要尝试【自定义】」到对方信箱',
           '修复暗色模式下女方长信标题不可见及「关于」页版本日志文字过淡的问题'
         ]
       },
@@ -2021,10 +2092,8 @@
       if (shopTitle) shopTitle.textContent = `🏪 ${shopName}`;
       if (taskTitle) taskTitle.textContent = `📋 ${partner}发布的任务`;
 
-      const menuSub = document.getElementById('menuHeaderSub');
       const orderBtn = document.getElementById('confirmOrderBtn');
-      if (menuSub) menuSub.textContent = `选好想吃的菜，一键通知${partner}来做菜`;
-      if (orderBtn) orderBtn.textContent = `通知${partner}做菜`;
+      if (orderBtn) orderBtn.textContent = `🛎️ 通知${partner}做菜`;
 
       currentLetterSender = isHer ? '她写给他的信' : '他写给她的信';
       currentAuthor = isHer ? '她的悄悄话' : '他的悄悄话';
@@ -2050,8 +2119,11 @@
       closeShopModal();
       closeTaskModal();
       closeWheelModal();
+      closeMenuCartModal();
       const dock = document.getElementById('floatingSideDock');
       if (dock) dock.style.display = 'none';
+      const cartFab = document.getElementById('floatingMenuCartBtn');
+      if (cartFab) cartFab.style.display = 'none';
       [
         'tabMeetView', 'tabEnvelopeView', 'tabHomeView', 'tabPromiseView',
         'tabTravelView', 'tabMenuView', 'tabAboutView', 'noteView', 'bottomNavBar'
@@ -2152,12 +2224,12 @@
     }
 
     function ensureVersionBroadcast() {
-      // V3.3 公共更新公告（双端可见）
+      // V3.4 公共更新公告（双端可见）
       recordInboxEvent(
         '📢 系统公告',
-        `空间已升级至 V${APP_VERSION}：害羞值支持自定义文案编辑，并优化了暗色模式清晰度 ✨`,
+        `空间已升级至 V${APP_VERSION}：菜单新增主食/汤/水果分类、左下角悬浮购物车、加购填备注与菜品食材做法编辑 ✨`,
         'all',
-        3300000000001
+        3400000000001
       );
       // V3.1.1 女视角专属 100 噜噜币补偿邮件（保留未领取入口）
       recordInboxEvent(
@@ -2242,8 +2314,7 @@
       pushToCloud();
     }
 
-    // ========== V3.3 信封页顶部【💓 害羞值】互动与自定义文字引擎 ==========
-// ========== V3.3 信封页顶部【💓 害羞值】多状态随机抽取与增删引擎 ==========
+    // ========== 信封页顶部【💓 害羞值】多状态随机抽取与增删引擎 ==========
     function getShyState() {
       try {
         const raw = JSON.parse(localStorage.getItem(SHY_VALUE_KEY) || '{}');
@@ -2928,7 +2999,7 @@
       if (mask) mask.style.display = 'none';
     }
 
-    // ========== 网络与零知识加解密工具函数（分块安全 Base64，彻底修复手机端栈溢出） ==========
+    // ========== 网络与零知识加解密工具函数（分块安全 Base64） ==========
     async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -3218,7 +3289,7 @@
             }));
           }
 
-	if (!silentBeforePush && remote.shyState && typeof remote.shyState === 'object') {
+          if (!silentBeforePush && remote.shyState && typeof remote.shyState === 'object') {
             localStorage.setItem(SHY_VALUE_KEY, JSON.stringify({
               him: Number(remote.shyState.him || 0),
               her: Number(remote.shyState.her || 0),
@@ -3319,7 +3390,7 @@
         }
       }
     }
-// ========== 可滑动七栏导航切换控制（联动右侧商店/任务/转盘三入口） ==========
+// ========== 可滑动七栏导航切换控制（V3.4 联动右侧三入口 & 菜单左下角悬浮购物车） ==========
     let currentMainTab = 'home';
 
     function switchMainTab(tabName) {
@@ -3365,6 +3436,14 @@
         closeShopModal();
         closeTaskModal();
         if (!isWheelSpinning) closeWheelModal();
+      }
+
+      const cartFab = document.getElementById('floatingMenuCartBtn');
+      if (cartFab) cartFab.style.display = (tabName === 'menu') ? 'inline-flex' : 'none';
+      if (tabName !== 'menu') {
+        closeMenuCartModal();
+        closeDishOrderNoteModal();
+        closeDishEditModal();
       }
 
       if (tabName === 'meet') {
@@ -4047,13 +4126,35 @@
       }).join('');
     }
 
-    // ========== 🍽️ 专属私房菜单点菜逻辑 ==========
-    const MENU_CAT_LABELS = { meat: '🥩 荤菜', veg: '🥬 素菜', main: '🥩 荤菜', snack: '🍢 小吃', drink: '🧋 饮品', sweet: '🍰 甜点' };
+    // ========== V3.4 🍽️ 专属私房菜单（9分类 / 所需食材 / 加购填备注 / 详情编辑 / 左下角悬浮购物车） ==========
+    const MENU_CAT_LABELS = {
+      meat: '🥩 荤菜', veg: '🥬 素菜', staple: '🍚 主食', soup: '🍲 汤',
+      snack: '🍢 小吃', drink: '🧋 饮品', sweet: '🍰 甜点', fruit: '🍓 水果', main: '🥩 荤菜'
+    };
     let currentMenuCat = 'all';
+    let pendingOrderDishId = null;
+    let editingDishId = null;
 
     function getAllDishes() { try { return JSON.parse(localStorage.getItem(MENU_DISHES_KEY) || '[]'); } catch (e) { return []; } }
     function saveAllDishes(list, syncCloud = true) { localStorage.setItem(MENU_DISHES_KEY, JSON.stringify(list)); if (syncCloud) pushToCloud(); }
-    function getTodayOrders() { try { return JSON.parse(localStorage.getItem(MENU_ORDERS_KEY) || '[]'); } catch (e) { return []; } }
+
+    // 兼容旧版纯数字 dishId 与 V3.4 对象 { uid, dishId, note }
+    function getTodayOrders() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(MENU_ORDERS_KEY) || '[]');
+        if (!Array.isArray(raw)) return [];
+        return raw.map((item, idx) => {
+          if (typeof item === 'number') return { uid: `legacy_${item}_${idx}`, dishId: item, note: '' };
+          if (item && typeof item === 'object' && item.dishId !== undefined) {
+            return { uid: item.uid || `ord_${idx}_${item.dishId}`, dishId: item.dishId, note: item.note || '' };
+          }
+          return null;
+        }).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    }
+
     function saveTodayOrders(list, syncCloud = true) { localStorage.setItem(MENU_ORDERS_KEY, JSON.stringify(list)); if (syncCloud) pushToCloud(); }
     function getOrderHistory() { try { return JSON.parse(localStorage.getItem(MENU_ORDER_HISTORY_KEY) || '[]'); } catch (e) { return []; } }
     function saveOrderHistory(list, syncCloud = true) { localStorage.setItem(MENU_ORDER_HISTORY_KEY, JSON.stringify(list.slice(0, 80))); if (syncCloud) pushToCloud(); }
@@ -4095,35 +4196,93 @@
       btn.textContent = isOpening ? '收起' : '+ 添菜';
     }
 
+    // V3.4：录入菜单改为「所需食材」，且添加完菜后不收起录入界面
     function addCustomDish() {
-      const name = document.getElementById('newDishName').value.trim();
-      const cat = document.getElementById('newDishCat').value;
-      const note = document.getElementById('newDishNote').value.trim();
+      const nameEl = document.getElementById('newDishName');
+      const catEl = document.getElementById('newDishCat');
+      const ingEl = document.getElementById('newDishIngredients');
+      const name = nameEl.value.trim();
+      const cat = catEl.value;
+      const ingredients = ingEl.value.trim();
       if (!name) return alert('请填写菜品名称哦~');
+
       const list = getAllDishes();
-      list.unshift({ id: Date.now(), name, cat, note: note || '招牌推荐' });
+      list.unshift({
+        id: Date.now() * 100 + Math.floor(Math.random() * 100),
+        name,
+        cat,
+        ingredients: ingredients || '',
+        method: '',
+        note: ''
+      });
       recordInboxEvent('🍽️ 私房菜单', `${getMyName()}新增菜品：${name}`);
       saveAllDishes(list, true);
-      document.getElementById('newDishName').value = '';
-      document.getElementById('newDishNote').value = '';
-      document.getElementById('addDishFormBox').style.display = 'none';
-      document.getElementById('toggleAddDishBtn').textContent = '+ 添菜';
+
+      nameEl.value = '';
+      ingEl.value = '';
+      nameEl.focus();
       renderMenuDishes();
-      showToast(`🍽️ 「${name}」已加入菜单！`);
+      showToast(`🍽️ 「${name}」已加入菜单，可继续录入下一道~`);
     }
 
     function deleteDish(id) {
       if (!confirm('确定要从菜单中删除这道菜吗？')) return;
       saveAllDishes(getAllDishes().filter(d => d.id !== id), false);
-      saveTodayOrders(getTodayOrders().filter(oid => oid !== id), true);
+      saveTodayOrders(getTodayOrders().filter(o => o.dishId !== id), true);
       renderTodayOrders();
       renderMenuDishes();
       showToast('🗑️ 已删除该菜品');
     }
 
+    // V3.4：点击任意菜品弹窗编辑（菜名 / 分类 / 所需食材 / 做法 / 备注）
+    function openDishEditModal(id) {
+      const target = getAllDishes().find(d => d.id === id);
+      if (!target) return;
+      editingDishId = id;
+      document.getElementById('editDishName').value = target.name || '';
+      document.getElementById('editDishCat').value = target.cat === 'main' ? 'meat' : (target.cat || 'meat');
+      document.getElementById('editDishIngredients').value = target.ingredients || '';
+      document.getElementById('editDishMethod').value = target.method || '';
+      document.getElementById('editDishNote').value = target.note || '';
+      document.getElementById('dishEditModalMask').style.display = 'flex';
+    }
+
+    function closeDishEditModal() {
+      editingDishId = null;
+      document.getElementById('dishEditModalMask').style.display = 'none';
+    }
+
+    function saveDishEdit() {
+      if (!editingDishId) return;
+      const name = document.getElementById('editDishName').value.trim();
+      const cat = document.getElementById('editDishCat').value;
+      const ingredients = document.getElementById('editDishIngredients').value.trim();
+      const method = document.getElementById('editDishMethod').value.trim();
+      const note = document.getElementById('editDishNote').value.trim();
+      if (!name) return alert('菜品名称不能为空哦~');
+
+      const list = getAllDishes();
+      const target = list.find(d => d.id === editingDishId);
+      if (target) {
+        target.name = name;
+        target.cat = cat;
+        target.ingredients = ingredients;
+        target.method = method;
+        target.note = note;
+        saveAllDishes(list, true);
+        closeDishEditModal();
+        renderMenuDishes();
+        renderTodayOrders();
+        showToast(`✏️ 已更新「${name}」详情`);
+      }
+    }
+
     function switchMenuCat(cat) {
       currentMenuCat = cat;
-      const map = { all: 'mCatAll', meat: 'mCatMeat', veg: 'mCatVeg', snack: 'mCatSnack', drink: 'mCatDrink', sweet: 'mCatSweet' };
+      const map = {
+        all: 'mCatAll', meat: 'mCatMeat', veg: 'mCatVeg', staple: 'mCatStaple',
+        soup: 'mCatSoup', snack: 'mCatSnack', drink: 'mCatDrink', sweet: 'mCatSweet', fruit: 'mCatFruit'
+      };
       Object.keys(map).forEach(k => {
         const el = document.getElementById(map[k]);
         if (el) el.classList.toggle('active', k === cat);
@@ -4132,17 +4291,46 @@
       triggerElAnim(document.getElementById('dishListContainer'), 'subpanel-fade');
     }
 
-    function addDishToCart(dishId) {
+    // V3.4：点击 + 弹出点菜备注框
+    function openDishOrderNoteModal(dishId) {
+      const dish = getAllDishes().find(d => d.id === dishId);
+      if (!dish) return;
+      pendingOrderDishId = dishId;
+      document.getElementById('orderNoteDishTitle').textContent = `🍽️ 点菜：${dish.name}`;
+      const input = document.getElementById('orderNoteInput');
+      input.value = '';
+      document.getElementById('dishOrderNoteModalMask').style.display = 'flex';
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeDishOrderNoteModal() {
+      pendingOrderDishId = null;
+      document.getElementById('dishOrderNoteModalMask').style.display = 'none';
+    }
+
+    function confirmAddDishToCart() {
+      if (!pendingOrderDishId) return;
+      const note = document.getElementById('orderNoteInput').value.trim();
+      const dish = getAllDishes().find(d => d.id === pendingOrderDishId);
       const orders = getTodayOrders();
-      orders.push(dishId);
+      orders.push({
+        uid: `o_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+        dishId: pendingOrderDishId,
+        note
+      });
       saveTodayOrders(orders, true);
+      closeDishOrderNoteModal();
       renderTodayOrders();
       renderMenuDishes();
+      showToast(`🛒 已加入购物车：${dish ? dish.name : '菜品'}${note ? `（${note}）` : ''}`);
     }
 
     function removeDishFromCart(dishId) {
       const orders = getTodayOrders();
-      const idx = orders.lastIndexOf(dishId);
+      let idx = -1;
+      for (let i = orders.length - 1; i >= 0; i--) {
+        if (orders[i].dishId === dishId) { idx = i; break; }
+      }
       if (idx >= 0) {
         orders.splice(idx, 1);
         saveTodayOrders(orders, true);
@@ -4151,24 +4339,30 @@
       }
     }
 
-    function toggleCartDetailDrawer() {
-      const drawer = document.getElementById('cartDetailDrawer');
-      if (!drawer) return;
-      if (getTodayOrders().length === 0) {
-        drawer.style.display = 'none';
-        return showToast('🛒 购物车还是空的，点击菜品右侧 + 加购吧');
-      }
-      drawer.style.display = drawer.style.display === 'block' ? 'none' : 'block';
+    function removeOrderItemByUid(uid) {
+      const orders = getTodayOrders().filter(o => o.uid !== uid);
+      saveTodayOrders(orders, true);
+      renderTodayOrders();
+      renderMenuDishes();
+    }
+
+    function openMenuCartModal() {
+      renderTodayOrders();
+      document.getElementById('menuCartModalMask').style.display = 'flex';
+    }
+
+    function closeMenuCartModal() {
+      const mask = document.getElementById('menuCartModalMask');
+      if (mask) mask.style.display = 'none';
     }
 
     function clearTodayOrders() {
       if (getTodayOrders().length === 0) return;
       if (!confirm('确定清空购物车中的已选菜品吗？')) return;
       saveTodayOrders([], true);
-      const drawer = document.getElementById('cartDetailDrawer');
-      if (drawer) drawer.style.display = 'none';
       renderTodayOrders();
       renderMenuDishes();
+      showToast('🗑️ 购物车已清空');
     }
 
     function confirmTodayOrder() {
@@ -4176,13 +4370,11 @@
       if (orders.length === 0) return alert('购物车还是空的哦，先点菜品右侧的 + 选几道菜吧~');
 
       const dishes = getAllDishes();
-      const countMap = new Map();
-      orders.forEach(id => countMap.set(id, (countMap.get(id) || 0) + 1));
-      const dishSummaryList = [];
-      countMap.forEach((qty, id) => {
-        const d = dishes.find(x => x.id === id);
-        if (d) dishSummaryList.push(qty > 1 ? `${d.name}×${qty}` : d.name);
-      });
+      const dishSummaryList = orders.map(o => {
+        const d = dishes.find(x => x.id === o.dishId);
+        if (!d) return null;
+        return o.note ? `${d.name}(${o.note})` : d.name;
+      }).filter(Boolean);
 
       const myName = getMyName();
       const partner = getPartnerName();
@@ -4197,8 +4389,7 @@
       recordInboxEvent('🛎️ 菜单下单', `${myName}通知${partner}做菜：${dishSummaryList.join('、')}`);
       pushToCloud();
 
-      const drawer = document.getElementById('cartDetailDrawer');
-      if (drawer) drawer.style.display = 'none';
+      closeMenuCartModal();
       renderTodayOrders();
       renderMenuDishes();
       renderOrderHistory();
@@ -4210,41 +4401,36 @@
       const orders = getTodayOrders();
       const dishes = getAllDishes();
       const countEl = document.getElementById('todayOrderCount');
-      const summaryEl = document.getElementById('cartSummaryText');
-      const pillsEl = document.getElementById('todayOrderPills');
-      const drawer = document.getElementById('cartDetailDrawer');
+      const modalList = document.getElementById('menuCartModalList');
 
       if (countEl) {
         countEl.textContent = orders.length;
         countEl.style.display = orders.length > 0 ? 'inline-block' : 'none';
       }
 
+      if (!modalList) return;
       if (orders.length === 0) {
-        if (summaryEl) summaryEl.textContent = '购物车空空的，点右侧 + 选菜';
-        if (pillsEl) pillsEl.innerHTML = '';
-        if (drawer) drawer.style.display = 'none';
+        modalList.innerHTML = `<div class="empty-notes" style="padding:18px 0;">购物车空空的，点击菜品右侧 + 选菜吧 🛒</div>`;
         return;
       }
 
-      const countMap = new Map();
-      orders.forEach(id => countMap.set(id, (countMap.get(id) || 0) + 1));
-      const names = [];
-      const pillsHtml = [];
-      countMap.forEach((qty, id) => {
-        const d = dishes.find(x => x.id === id);
-        if (d) {
-          names.push(qty > 1 ? `${d.name}×${qty}` : d.name);
-          pillsHtml.push(`
-            <span class="cart-pill-item">
-              ${escapeHtml(d.name)}${qty > 1 ? ` ×${qty}` : ''}
-              <span style="cursor:pointer; color:#e11d48; font-weight:800;" onclick="event.stopPropagation(); removeDishFromCart(${d.id})">✕</span>
-            </span>
-          `);
-        }
-      });
-
-      if (summaryEl) summaryEl.textContent = `已选 ${orders.length} 份：${names.join('、')}`;
-      if (pillsEl) pillsEl.innerHTML = pillsHtml.join('');
+      modalList.innerHTML = orders.map(o => {
+        const d = dishes.find(x => x.id === o.dishId);
+        if (!d) return '';
+        const catTag = MENU_CAT_LABELS[d.cat] || '🍽️ 菜品';
+        const noteHtml = o.note
+          ? `<div style="font-size:11.5px; color:#db2777; margin-top:3px;">📝 备注：${escapeHtml(o.note)}</div>`
+          : `<div style="font-size:11px; color:#9ca3af; margin-top:2px;">无特殊备注</div>`;
+        return `
+          <div class="shop-item-card">
+            <div class="shop-item-info">
+              <div class="shop-item-name">${escapeHtml(d.name)} <span style="font-size:10px; color:#9ca3af; font-weight:600;">${catTag}</span></div>
+              ${noteHtml}
+            </div>
+            <span class="note-del" onclick="removeOrderItemByUid('${escapeHtml(o.uid)}')" title="移出购物车">✕</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderMenuDishes() {
@@ -4263,17 +4449,19 @@
       }
 
       container.innerHTML = filtered.map(d => {
-        const qty = orders.filter(id => id === d.id).length;
+        const qty = orders.filter(o => o.dishId === d.id).length;
         const catTag = MENU_CAT_LABELS[d.cat] || '🍽️ 菜品';
+        const ingText = d.ingredients ? `🥬 食材：${escapeHtml(d.ingredients)}` : '点击卡片编辑食材、做法与备注';
+        const hasMethod = d.method ? ' · 📖有做法' : '';
         return `
           <div class="dish-card ${qty > 0 ? 'ordered' : ''}">
-            <div class="dish-info">
-              <div class="dish-name">${escapeHtml(d.name)}</div>
-              <div class="dish-meta">${catTag} · ${escapeHtml(d.note)}</div>
+            <div class="dish-info" onclick="openDishEditModal(${d.id})" title="点击编辑菜品食材、做法与备注">
+              <div class="dish-name">${escapeHtml(d.name)} <span style="font-size:10px; color:#9ca3af; font-weight:600;">✏️</span></div>
+              <div class="dish-meta">${catTag}${hasMethod} · ${ingText}</div>
             </div>
             <div class="dish-stepper">
               ${qty > 0 ? `<button class="dish-minus-btn" onclick="removeDishFromCart(${d.id})" title="减少一份">−</button><span class="dish-qty-num">${qty}</span>` : ''}
-              <button class="dish-plus-btn" onclick="addDishToCart(${d.id})" title="加入购物车">+</button>
+              <button class="dish-plus-btn" onclick="openDishOrderNoteModal(${d.id})" title="填写备注并加入购物车">+</button>
               <span class="note-del" onclick="deleteDish(${d.id})" title="删除菜品">✕</span>
             </div>
           </div>
@@ -4336,6 +4524,8 @@
 
     document.getElementById('userNewQuoteInput').addEventListener('keypress', e => { if (e.key === 'Enter') addUserQuote(); });
     document.getElementById('newShyTextInput').addEventListener('keypress', e => { if (e.key === 'Enter') addShyCustomText(); });
+    document.getElementById('orderNoteInput').addEventListener('keypress', e => { if (e.key === 'Enter') confirmAddDishToCart(); });
+
     function drawNextQuote() {
       const el = document.getElementById('blindboxQuoteText');
       const all = getAllMergedQuotes();
@@ -5370,8 +5560,11 @@
       closeShopModal();
       closeTaskModal();
       if (!isWheelSpinning) closeWheelModal();
+      closeMenuCartModal();
       const sideDock = document.getElementById('floatingSideDock');
       if (sideDock) sideDock.style.display = 'none';
+      const cartFab = document.getElementById('floatingMenuCartBtn');
+      if (cartFab) cartFab.style.display = 'none';
 
       const [y, m, d] = dateStr.split('-').map(Number);
       const lunar = getLunarInfo(y, m - 1, d);
@@ -5510,14 +5703,15 @@
       if (clonedTitle) clonedTitle.textContent = '系统登录 · Portal';
 
       [
-        'cloudRetryBar', 'fxStageOverlay', 'updateModalMask', 'shyTextModalMask', 'inboxModalMask',
-        'shopModalMask', 'taskModalMask', 'wheelModalMask', 'floatingSideDock',
+        'cloudRetryBar', 'fxStageOverlay', 'updateModalMask', 'shyTextModalMask',
+        'dishOrderNoteModalMask', 'dishEditModalMask', 'menuCartModalMask', 'floatingMenuCartBtn',
+        'inboxModalMask', 'shopModalMask', 'taskModalMask', 'wheelModalMask', 'floatingSideDock',
         'quoteEditModalMask', 'couponEditModalMask', 'meetEditModalMask',
         'introOverlay', 'denyView', 'loginView', 'roleSelectView',
         'tabMeetView', 'tabEnvelopeView', 'tabHomeView', 'tabPromiseView',
         'tabTravelView', 'tabMenuView', 'tabAboutView',
         'travelDetailStage', 'newTripFormBox', 'packingDrawerBox', 'globalPackingBody',
-        'addDishFormBox', 'orderHistDrawer', 'cartDetailDrawer',
+        'addDishFormBox', 'orderHistDrawer',
         'noteView', 'bottomNavBar', 'devPanel', 'nfcLinkBox', 'composeLetterBox',
         'addQuoteInlineBox', 'blindboxActionsBar', 'bdayBanner', 'histDayBanner'
       ].forEach(id => {
@@ -5536,10 +5730,9 @@
       [
         'calYearSelect', 'calMonthSelect', 'calDaysGrid', 'meetHistoryList', 'capsuleListContainer',
         'couponListContainer', 'eventListContainer', 'mgrTasksList', 'mgrGoodsList',
-'shyTextListContainer', 'shopModalGoodsList', 'taskModalDailyList', 'taskModalLongList',
-        'shopModalGoodsList', 'taskModalDailyList', 'taskModalLongList',
+        'shyTextListContainer', 'shopModalGoodsList', 'taskModalDailyList', 'taskModalLongList',
         'tripCardsGrid', 'globalPackingListContainer', 'packingListContainer', 'travelListContainer',
-        'dishListContainer', 'todayOrderPills', 'orderHistListContainer',
+        'dishListContainer', 'menuCartModalList', 'orderHistListContainer',
         'aboutVersionList', 'inboxListContainer', 'noteListContainer'
       ].forEach(id => {
         const el = clonedDoc.querySelector(`#${id}`);
@@ -5564,7 +5757,7 @@
       const nfcUrl = `https://swdlink.github.io/DWLapp/?key=${NFC_KEY}`;
       const box = document.getElementById('nfcLinkBox');
       box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V3.3 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V3.4 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
     }
 
     // ========== 登录验证与端到端加密解锁 ==========
