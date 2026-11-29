@@ -339,7 +339,7 @@
     .nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap; }
     .nav-dot { position: absolute; top: 5px; right: 22%; width: 6px; height: 6px; border-radius: 50%; background: #f43f5e; display: none; }
 
-    /* ========== 首页右侧固定可收起【🏪 噜噜商店 / 噜妹商店】 ========== */
+    /* ========== 首页右侧固定可收起【🏪 噜噜商店 / 噜妹商店】（V3.1.3 缩小商店框 + 修复滚动截断） ========== */
     .floating-shop-dock {
       position: fixed; right: 0; top: 44%; transform: translateY(-50%);
       z-index: 120; display: none; align-items: center;
@@ -355,25 +355,56 @@
     }
     .floating-shop-tab:active { transform: scale(0.95); }
     .floating-shop-drawer {
-      position: fixed; top: 50%; right: 12px; transform: translateY(-50%);
-      z-index: 130; width: min(330px, calc(100vw - 24px)); max-height: 76dvh;
+      position: fixed; top: 48%; right: 12px; transform: translateY(-50%);
+      z-index: 130; width: min(320px, calc(100vw - 24px)); max-height: min(460px, 64dvh);
       background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(18px);
-      border: 1.5px solid #fbcfe8; border-radius: 22px; padding: 15px 14px;
+      border: 1.5px solid #fbcfe8; border-radius: 20px; padding: 12px 12px 10px;
       box-shadow: 0 18px 46px rgba(15, 23, 42, 0.22);
-      display: none; flex-direction: column; gap: 10px; text-align: left;
+      display: none; flex-direction: column; gap: 8px; text-align: left;
+      overflow: hidden;
       animation: subPanelFadeIn 0.26s var(--ease-spring) forwards;
     }
-    .shop-drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed #fbcfe8; }
-    .shop-coin-badge { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #b45309; border: 1px solid #fcd34d; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; }
-    .shop-drawer-body { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 56dvh; padding-right: 2px; }
-    .shop-sec-title { font-size: 12px; font-weight: 800; color: #db2777; margin-bottom: 6px; }
-    .shop-item-card { background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 13px; padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .shop-drawer-head { flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; padding-bottom: 7px; border-bottom: 1px dashed #fbcfe8; }
+    .shop-coin-badge { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #b45309; border: 1px solid #fcd34d; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; }
+    .shop-drawer-body {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      display: flex; flex-direction: column; gap: 9px; padding: 2px 2px 16px 0;
+    }
+    .shop-sec-title { font-size: 11.5px; font-weight: 800; color: #db2777; margin-bottom: 5px; }
+    .shop-item-card { background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 12px; padding: 8px 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .shop-item-info { flex: 1; min-width: 0; }
-    .shop-item-name { font-size: 13px; font-weight: 700; color: #1f2937; }
-    .shop-item-sub { font-size: 11px; color: #6b7280; margin-top: 2px; }
-    .shop-buy-btn { border: none; border-radius: 9px; padding: 6px 10px; background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .shop-item-name { font-size: 12.5px; font-weight: 700; color: #1f2937; }
+    .shop-item-sub { font-size: 10.5px; color: #6b7280; margin-top: 2px; }
+    .shop-buy-btn { border: none; border-radius: 8px; padding: 5px 9px; background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .shop-buy-btn:active { transform: scale(0.92); }
     .shop-buy-btn.done { background: #e5e7eb; color: #6b7280; cursor: default; }
+
+    /* 商店兑换物品 2 列方框式网格 */
+    .shop-goods-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+      text-align: left;
+    }
+    .shop-good-card {
+      min-width: 0; background: linear-gradient(155deg, #fff5f7 0%, #ffffff 60%, #f5f3ff 100%);
+      border: 1px solid #fbcfe8; border-radius: 12px; padding: 8px 8px 7px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+      box-shadow: 0 3px 8px rgba(236, 72, 153, 0.06);
+    }
+    .shop-good-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
+    .shop-good-name {
+      font-size: 12px; font-weight: 700; color: #1f2937; line-height: 1.3;
+      word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .shop-good-desc {
+      font-size: 10px; color: #6b7280; line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .shop-good-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      padding-top: 5px; border-top: 1px dashed #fbcfe8; margin-top: auto;
+    }
+    .shop-good-price { font-size: 10.5px; font-weight: 800; color: #b45309; white-space: nowrap; }
+    .shop-good-card .shop-buy-btn { padding: 3px 8px; font-size: 10.5px; border-radius: 7px; }
 
     /* ========== 信封页顶部【💓 害羞值】互动卡片 ========== */
     .shy-card {
@@ -736,17 +767,21 @@
     body.dark-mode .time-unit, body.dark-mode .cal-day, body.dark-mode .meet-rec-card,
     body.dark-mode .dish-card, body.dark-mode .event-item, body.dark-mode .trip-card,
     body.dark-mode .coupon-ticket, body.dark-mode .capsule-card, body.dark-mode .blindbox-card,
-    body.dark-mode .about-ver-card, body.dark-mode .shop-item-card, body.dark-mode .order-hist-item,
-    body.dark-mode .inbox-item, body.dark-mode .update-list li, body.dark-mode .note-bubble.her {
+    body.dark-mode .about-ver-card, body.dark-mode .shop-item-card, body.dark-mode .shop-good-card,
+    body.dark-mode .order-hist-item, body.dark-mode .inbox-item, body.dark-mode .update-list li,
+    body.dark-mode .note-bubble.her {
       background: #1e293b; border-color: #334155; color: #e2e8f0;
     }
     body.dark-mode .cal-solar, body.dark-mode .city-tag, body.dark-mode .env-banner-title,
     body.dark-mode .section-head, body.dark-mode .dish-name, body.dark-mode .event-title,
     body.dark-mode .coupon-name, body.dark-mode .cap-title, body.dark-mode .meet-rec-title,
-    body.dark-mode .trip-card-city, body.dark-mode .shop-item-name, body.dark-mode .update-title,
-    body.dark-mode .role-select-title, body.dark-mode .subpage-title, body.dark-mode .blindbox-quote {
+    body.dark-mode .trip-card-city, body.dark-mode .shop-item-name, body.dark-mode .shop-good-name,
+    body.dark-mode .update-title, body.dark-mode .role-select-title, body.dark-mode .subpage-title,
+    body.dark-mode .blindbox-quote {
       color: #f8fafc;
     }
+    body.dark-mode .shop-good-price { color: #fbbf24; }
+    body.dark-mode .shop-good-foot { border-top-color: #334155; }
     body.dark-mode .sub-tab-btn, body.dark-mode .travel-cat-tabs, body.dark-mode .menu-cat-tabs,
     body.dark-mode .role-chip, body.dark-mode .sender-chip, body.dark-mode .dur-chip {
       background: #1e293b; border-color: #334155; color: #cbd5e1;
@@ -779,17 +814,16 @@
   <!-- 专属仪式感全屏动画舞台 -->
   <div id="fxStageOverlay" style="display:none;"></div>
 
-  <!-- V3.1.1 更新提示弹窗 -->
-  <div class="modal-mask" id="updateModalMask" style="display: none;">
+  <!-- V3.1.3 更新提示弹窗 -->
+  <div class="modal-mask" id="updateModalMask" style="display:none;">
     <div class="update-modal">
-      <span class="update-badge">🛠️ 紧急修复 · V3.1.1</span>
-      <div class="update-title">修复手机端上传栈溢出 &amp; 发放补偿噜噜币</div>
+      <span class="update-badge">🛠️ 修复更新 · V3.1.3</span>
+      <div class="update-title">缩小商店弹窗并彻底修复下滑截断</div>
       <ul class="update-list">
-        <li><strong>☁️ 修复手机端上传失败</strong>：重构加密 Base64 分块编码引擎，彻底解决武汉手机端出现的「Maximum call stack size exceeded」上传失败问题。</li>
-        <li><strong>📜 补全完整版本历程</strong>：在「关于」页恢复并补全了 V2.0 ~ V2.1.8 全部历史版本更新报告。</li>
-        <li><strong>🎁 女视角 100 噜噜币补偿</strong>：已向「她」的专属信箱投递 100 噜噜币补偿邮件，打开首页顶部「🔔 信箱」即可单次领取。</li>
+        <li><strong>🏪 商店框缩小 &amp; 滚动修复</strong>：缩小首页悬浮商店尺寸，重构内部弹性滚动容器（补齐 <code>min-height: 0</code> 与底部安全留白），彻底解决下滑无法显示全部商品的问题。</li>
+        <li><strong>📜 更新报告同步</strong>：已同步更新「关于」页与版本弹窗更新记录。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">我知道了 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.1.3 体验 💖</button>
     </div>
   </div>
 
@@ -866,8 +900,8 @@
   </div>
   <div class="floating-shop-drawer" id="floatingShopDrawer" style="display: none;">
     <div class="shop-drawer-head">
-      <div style="font-size:15px; font-weight:800;" id="floatingShopTitle">🏪 噜噜商店</div>
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div style="font-size:14.5px; font-weight:800;" id="floatingShopTitle">🏪 噜噜商店</div>
+      <div style="display:flex; align-items:center; gap:7px;">
         <span class="shop-coin-badge">🪙 <span id="myCoinBalance">0</span></span>
         <button class="cap-del-btn" onclick="toggleFloatingShop(false)" title="收起商店">✕</button>
       </div>
@@ -875,11 +909,11 @@
     <div class="shop-drawer-body">
       <div>
         <div class="shop-sec-title" id="shopTaskSecTitle">📋 她发布的任务（完成领噜噜币）</div>
-        <div id="floatingShopTasksList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        <div id="floatingShopTasksList" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
       <div>
         <div class="shop-sec-title" id="shopGoodsSecTitle">🎁 噜噜币兑换卡券</div>
-        <div id="floatingShopGoodsList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        <div id="floatingShopGoodsList" class="shop-goods-grid"></div>
       </div>
     </div>
   </div>
@@ -936,7 +970,7 @@
 
   <!-- 状态 3：双视角选择 -->
   <div class="card role-select-card" id="roleSelectView" style="display: none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.1.1</div>
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.1.3</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、发券身份与商店体验</div>
     <div class="role-btn-grid">
@@ -1077,9 +1111,9 @@
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
-          🛠️ <strong>本地打包导出 (V3.1.1)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
+          🛠️ <strong>本地打包导出 (V3.1.3)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
         </p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.1.1)】</button>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.1.3)】</button>
         <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
@@ -1090,11 +1124,11 @@
     <div class="top-bar-row">
       <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()" title="切换暗色/亮色模式">☀️</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.1.1 更新说明">V3.1.1</span>
+      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.1.3 更新说明">V3.1.3</span>
       <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 已同步</div>
       <button class="inbox-pill" id="inboxOpenBtn" onclick="openInboxModal()" title="查看专属更新信箱">
         🔔 信箱
-        <span class="inbox-dot" id="inboxUnreadDot" style="display: none;">15</span>
+        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">15</span>
       </button>
     </div>
 
@@ -1115,7 +1149,7 @@
       </div>
       <div class="heart-hint-row">
         <span id="suzhouHeartHint" class="heart-hint-active">💗 他想你了</span>
-        <span id="wuhanHeartHint" class="">点爱心告诉他想你了</span>
+        <span id="wuhanHeartHint" class="heart-hint-active her">💜 她想你了</span>
       </div>
     </div>
 
@@ -1128,17 +1162,17 @@
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
         <div class="time-unit"><span class="time-num" id="tDays">262</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">11</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">50</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">16</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">13</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">01</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">23</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">8</span><span class="time-txt">月</span></div>
         <div class="time-unit"><span class="time-num" id="tyDays">17</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">11</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">50</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">16</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">13</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">01</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">23</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1167,12 +1201,12 @@
   </div>
 
   <!-- ==================== 导航 4：🎁 约定 ==================== -->
-  <div class="card" id="tabPromiseView" style="display: none;">
+  <div class="card" id="tabPromiseView" style="display:none;">
     <div class="badge promise-top-badge">🎁 我们的甜蜜约定</div>
 
     <div class="sub-tabs">
       <button class="sub-tab-btn active" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">
-        🎟️ 兑换券(<span id="couponAvailCount">22</span>)
+        🎟️ 兑换券(<span id="couponAvailCount">23</span>)
       </button>
       <button class="sub-tab-btn" id="subTabEventBtn" onclick="switchPromiseSubTab('event')">
         ✨ 事件(<span id="eventDoneRatio">49/103</span>)
@@ -1199,7 +1233,7 @@
       <div class="coupon-toolbar">
         <div class="coupon-ctrl-group">
           <button class="coupon-mini-ctrl purple" id="couponSortBtn" onclick="cycleCouponSort()">↕️ 时间新→旧</button>
-          <button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">📋 精简行</button>
+          <button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">🗂️ 大图标</button>
         </div>
         <div class="coupon-ctrl-group">
           <button class="coupon-mini-ctrl" id="couponMaskToggleBtn" onclick="toggleCouponMask()">🙈 隐藏</button>
@@ -1207,7 +1241,7 @@
         </div>
       </div>
 
-      <div class="coupon-grid list-mode" id="couponListContainer"></div>
+      <div class="coupon-grid" id="couponListContainer"></div>
     </div>
 
     <!-- 子面板 B：专属事件 -->
@@ -1268,7 +1302,7 @@
         <span>🎁 我上架的兑换卡券</span>
         <span class="section-pill" id="mgrGoodCount">0 件</span>
       </div>
-      <div id="mgrGoodsList" style="display:flex; flex-direction:column; gap:7px; max-height:150px; overflow-y:auto;"></div>
+      <div id="mgrGoodsList" class="shop-goods-grid" style="max-height:220px; overflow-y:auto;"></div>
     </div>
   </div>
 
@@ -1519,7 +1553,7 @@
     <button class="nav-item" id="navBtnAbout" onclick="switchMainTab('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">关于</span></button>
   </nav>
 <script>
-    const APP_VERSION = '3.1.1';
+    const APP_VERSION = '3.1.3';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -1532,7 +1566,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "7JYRpWePmWLoctW16evNaX3vqMdgcRLuKoNUfVHzPgHaeJn4lbCmeb5+NbQ4JYbDPL2rPZD1n8BGkUa4f9YHzbQ=";
+    const ENCRYPTED_BUNDLE = "xj2oyEpfo7uWyuADhqo65KT2zseiy3UzEyETwAFXGogFCjx0l9O5A6VMeJJZottXFd7IAhLzZ3tnHoOvTcmzwEI=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
@@ -1571,7 +1605,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_1_1';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_1_3';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -1582,8 +1616,24 @@
     let timeCapsules = [];
     const DEFAULT_COUPONS = [];
 
-    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.1.1 全量保留） ==========
+    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.1.3 全量保留） ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V3.1.3',
+        date: '2026-11-29',
+        items: [
+          '缩小首页悬浮商店弹窗尺寸，重构内部弹性滚动容器（补齐 min-height: 0 与底部安全留白），彻底修复下滑无法显示全部商品的 Bug',
+          '同步更新版本弹窗与「关于」页历代更新报告'
+        ]
+      },
+      {
+        ver: 'V3.1.2',
+        date: '2026-11-29',
+        items: [
+          '首页悬浮商店与约定页商店管理中的兑换卡券升级为 2 列方框式网格展示，提升单屏展示密度',
+          '同步更新版本弹窗与「关于」页历代更新报告'
+        ]
+      },
       {
         ver: 'V3.1.1',
         date: '2026-11-29',
@@ -1867,7 +1917,7 @@
       enterMainWorkspace();
     }
 
-    // ========== 双视角独立信箱引擎 + V3.1.1 女视角 100 噜噜币单次领取 ==========
+    // ========== 双视角独立信箱引擎 + 女视角 100 噜噜币单次领取 ==========
     function isComp311Claimed() {
       return localStorage.getItem(COMP_311_CLAIMED_KEY) === '1';
     }
@@ -1937,14 +1987,14 @@
     }
 
     function ensureVersionBroadcast() {
-      // V3.1.1 公共更新公告（双端可见）
+      // V3.1.3 公共更新公告（双端可见）
       recordInboxEvent(
         '📢 系统公告',
-        `空间已升级至 V${APP_VERSION}：彻底修复手机端上传栈溢出报错，并补全 V2.0~V2.1.8 全部更新历程 ✨`,
+        `空间已升级至 V${APP_VERSION}：已缩小首页悬浮商店并彻底修复下滑无法显示全部商品的问题 ✨`,
         'all',
-        3110000000001
+        3130000000001
       );
-      // V3.1.1 女视角专属 100 噜噜币补偿邮件（仅“她”可见，单次领取）
+      // V3.1.1 女视角专属 100 噜噜币补偿邮件（保留未领取入口）
       recordInboxEvent(
         '🎁 更新补偿',
         '抱歉让武汉的手机端遇到上传报错啦！特此奉上 100 噜噜币补偿，快点击下方按钮领取吧 💖',
@@ -2086,7 +2136,7 @@
       pushToCloud();
     }
 
-    // ========== 噜噜币 & 商店管理 & 首页右侧悬浮商店引擎 ==========
+    // ========== 噜噜币 & 商店管理 & 首页右侧悬浮商店引擎（2列方框式商品展示） ==========
     function getShopCoins() {
       try {
         const raw = JSON.parse(localStorage.getItem(SHOP_COINS_KEY) || '{}');
@@ -2201,15 +2251,21 @@
 
       if (gList) {
         if (myGoods.length === 0) {
-          gList.innerHTML = `<div class="empty-notes" style="padding:10px 0;">还没有上架供${getPartnerName()}兑换的卡券 🎁</div>`;
+          gList.innerHTML = `<div class="empty-notes" style="grid-column:1 / -1; padding:10px 0;">还没有上架供${getPartnerName()}兑换的卡券 🎁</div>`;
         } else {
           gList.innerHTML = myGoods.map(g => `
-            <div class="shop-item-card">
-              <div class="shop-item-info">
-                <div class="shop-item-name">🎁 ${escapeHtml(g.name)}</div>
-                <div class="shop-item-sub">🪙 ${g.price} 噜噜币 · ${escapeHtml(g.desc)}</div>
+            <div class="shop-good-card">
+              <div>
+                <div class="shop-good-top">
+                  <div class="shop-good-name">🎁 ${escapeHtml(g.name)}</div>
+                  <span class="note-del" onclick="deleteShopGood(${g.id})" title="下架">✕</span>
+                </div>
+                <div class="shop-good-desc" style="margin-top:4px;">${escapeHtml(g.desc)}</div>
               </div>
-              <span class="note-del" onclick="deleteShopGood(${g.id})" title="下架">✕</span>
+              <div class="shop-good-foot">
+                <span class="shop-good-price">🪙 ${g.price} 币</span>
+                <span style="font-size:10px; color:#9ca3af;">已上架</span>
+              </div>
             </div>
           `).join('');
         }
@@ -2256,15 +2312,18 @@
 
       if (gWrap) {
         if (goodsForMe.length === 0) {
-          gWrap.innerHTML = `<div class="empty-notes" style="padding:8px 0;">${getPartnerName()}还没有上架可兑换卡券~</div>`;
+          gWrap.innerHTML = `<div class="empty-notes" style="grid-column:1 / -1; padding:8px 0;">${getPartnerName()}还没有上架可兑换卡券~</div>`;
         } else {
           gWrap.innerHTML = goodsForMe.map(g => `
-            <div class="shop-item-card">
-              <div class="shop-item-info">
-                <div class="shop-item-name">🎁 ${escapeHtml(g.name)}</div>
-                <div class="shop-item-sub">🪙 ${g.price} 噜噜币 · ${escapeHtml(g.desc)}</div>
+            <div class="shop-good-card">
+              <div>
+                <div class="shop-good-name">🎁 ${escapeHtml(g.name)}</div>
+                <div class="shop-good-desc" style="margin-top:4px;">${escapeHtml(g.desc)}</div>
               </div>
-              <button class="shop-buy-btn" onclick="redeemShopGood(${g.id})">兑换</button>
+              <div class="shop-good-foot">
+                <span class="shop-good-price">🪙 ${g.price}</span>
+                <button class="shop-buy-btn" onclick="redeemShopGood(${g.id})">兑换</button>
+              </div>
             </div>
           `).join('');
         }
@@ -2448,7 +2507,7 @@
       if (mask) mask.style.display = 'none';
     }
 
-    // ========== 网络与零知识加解密工具函数（V3.1.1 分块安全 Base64，彻底修复手机端栈溢出） ==========
+    // ========== 网络与零知识加解密工具函数（分块安全 Base64，彻底修复手机端栈溢出） ==========
     async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -2462,7 +2521,7 @@
     function toB64(buf) {
       const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
       let binary = '';
-      const chunkSize = 0x8000; // 32KB 分块，彻底杜绝 iOS/Android 调用栈溢出
+      const chunkSize = 0x8000;
       for (let i = 0; i < bytes.length; i += chunkSize) {
         binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
       }
@@ -5028,7 +5087,7 @@
       const nfcUrl = `https://swdlink.github.io/DWLapp/?key=${NFC_KEY}`;
       const box = document.getElementById('nfcLinkBox');
       box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V3.1.1 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V3.1.3 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
     }
 
     // ========== 登录验证与端到端加密解锁 ==========
