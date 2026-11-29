@@ -306,6 +306,14 @@
     .inbox-item.unread { background: linear-gradient(135deg, #fff1f2, #f5f3ff); border-color: #f472b6; }
     .inbox-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; font-size: 11px; color: #9ca3af; }
     .inbox-item-cat { font-weight: 700; color: #db2777; }
+    .inbox-claim-btn {
+      margin-top: 8px; width: 100%; border: none; border-radius: 10px; padding: 7px 10px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
+      color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+    .inbox-claim-btn:active { transform: scale(0.95); }
+    .inbox-claim-btn.claimed { background: #e5e7eb; color: #6b7280; box-shadow: none; cursor: default; }
 
     /* ========== 底部可滑动悬浮导航栏（与主内容卡片平齐） ========== */
     .bottom-nav {
@@ -331,7 +339,7 @@
     .nav-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap; }
     .nav-dot { position: absolute; top: 5px; right: 22%; width: 6px; height: 6px; border-radius: 50%; background: #f43f5e; display: none; }
 
-    /* ========== V3.1 首页右侧固定可收起【🏪 噜噜商店 / 噜妹商店】 ========== */
+    /* ========== 首页右侧固定可收起【🏪 噜噜商店 / 噜妹商店】 ========== */
     .floating-shop-dock {
       position: fixed; right: 0; top: 44%; transform: translateY(-50%);
       z-index: 120; display: none; align-items: center;
@@ -367,7 +375,7 @@
     .shop-buy-btn:active { transform: scale(0.92); }
     .shop-buy-btn.done { background: #e5e7eb; color: #6b7280; cursor: default; }
 
-    /* ========== V3.1 信封页顶部【💓 害羞值】互动卡片 ========== */
+    /* ========== 信封页顶部【💓 害羞值】互动卡片 ========== */
     .shy-card {
       background: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 55%, #f5f3ff 100%);
       border: 1.5px solid #f9a8d4; border-radius: 18px;
@@ -705,7 +713,7 @@
     .dev-panel { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e5e7eb; text-align: left; }
     .dev-box { background: #f9fafb; border: 1px solid #e5e7eb; padding: 10px; border-radius: 10px; font-size: 12px; color: #374151; word-break: break-all; margin-top: 10px; display: none; }
 
-    /* ========== V3.1 暗色模式全站适配 ========== */
+    /* ========== 暗色模式全站适配 ========== */
     body.dark-mode { background-color: #0f172a; color: #f1f5f9; }
     body.dark-mode .romantic-bg-layer { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%); }
     body.dark-mode .orb-1 { background: #9d174d; }
@@ -717,9 +725,7 @@
     body.dark-mode .bottom-nav { background: rgba(15, 23, 42, 0.95); border-color: rgba(244, 114, 182, 0.3); }
     body.dark-mode .nav-item { color: #94a3b8; }
     body.dark-mode .nav-item.active { background: rgba(236, 72, 153, 0.18); color: #f472b6; box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.4); }
-    body.dark-mode input, body.dark-mode textarea, body.dark-mode select {
-      background: #1e293b; border-color: #334155; color: #f8fafc;
-    }
+    body.dark-mode input, body.dark-mode textarea, body.dark-mode select { background: #1e293b; border-color: #334155; color: #f8fafc; }
     body.dark-mode .city-tracker, body.dark-mode .timer-box, body.dark-mode .cal-box,
     body.dark-mode .meet-hero-card, body.dark-mode .meet-add-form, body.dark-mode .env-header-banner,
     body.dark-mode .shy-card, body.dark-mode .coupon-add-box, body.dark-mode .event-dashboard,
@@ -761,7 +767,7 @@
   <div class="romantic-bg-layer"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
-  <div id="toastTip" class="">🌙 已切换至暗色模式</div>
+  <div id="toastTip" class="">✨ 已进入他的视角</div>
 
   <!-- 云端上传超时 / 失败重传提示条 -->
   <div id="cloudRetryBar" style="display: none;">
@@ -773,26 +779,25 @@
   <!-- 专属仪式感全屏动画舞台 -->
   <div id="fxStageOverlay" style="display:none;"></div>
 
-  <!-- V3.1 更新提示弹窗 -->
+  <!-- V3.1.1 更新提示弹窗 -->
   <div class="modal-mask" id="updateModalMask" style="display: none;">
     <div class="update-modal">
-      <span class="update-badge">✨ 版本更新 · V3.1</span>
-      <div class="update-title">双视角隔离信箱、暗色模式、害羞值与噜噜商店</div>
+      <span class="update-badge">🛠️ 紧急修复 · V3.1.1</span>
+      <div class="update-title">修复手机端上传栈溢出 &amp; 发放补偿噜噜币</div>
       <ul class="update-list">
-        <li><strong>📬 双视角独立信箱</strong>：他视角更新发往她的信箱，她视角更新发往他的信箱；版本更新等公共消息双方均可见。</li>
-        <li><strong>🌙 新增暗色模式</strong>：首页顶部一键切换日间 / 夜间模式，全站柔和护眼。</li>
-        <li><strong>💓 信封页害羞值</strong>：点击爱心每次随机增加 10~20 点害羞值，满 100 自动提醒对方「他/她想要了」。</li>
-        <li><strong>🏪 商店管理 &amp; 首页悬浮商店</strong>：约定页新增「商店管理」可发布任务赚取噜噜币与上架兑换卡券；首页右侧新增可收起的「噜噜商店 / 噜妹商店」随时用噜噜币兑换。</li>
+        <li><strong>☁️ 修复手机端上传失败</strong>：重构加密 Base64 分块编码引擎，彻底解决武汉手机端出现的「Maximum call stack size exceeded」上传失败问题。</li>
+        <li><strong>📜 补全完整版本历程</strong>：在「关于」页恢复并补全了 V2.0 ~ V2.1.8 全部历史版本更新报告。</li>
+        <li><strong>🎁 女视角 100 噜噜币补偿</strong>：已向「她」的专属信箱投递 100 噜噜币补偿邮件，打开首页顶部「🔔 信箱」即可单次领取。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.1 体验 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">我知道了 💖</button>
     </div>
   </div>
 
   <!-- 首页顶部【🔔 专属更新信箱】弹窗 -->
-  <div class="modal-mask" id="inboxModalMask" style="display: none;" onclick="if(event.target===this) closeInboxModal()">
+  <div class="modal-mask" id="inboxModalMask" style="display:none;" onclick="if(event.target===this) closeInboxModal()">
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div class="update-title" id="inboxModalTitle" style="margin-bottom:0;">🔔 她的专属信箱</div>
+        <div class="update-title" id="inboxModalTitle" style="margin-bottom:0;">🔔 专属更新信箱</div>
         <button class="meet-clear-btn" onclick="clearInboxLogs()">清空当前信箱</button>
       </div>
       <div class="inbox-list" id="inboxListContainer"></div>
@@ -855,7 +860,7 @@
     </div>
   </div>
 
-  <!-- V3.1 首页右侧固定可收起【🏪 噜噜商店 / 噜妹商店】 -->
+  <!-- 首页右侧固定可收起【🏪 噜噜商店 / 噜妹商店】 -->
   <div class="floating-shop-dock" id="floatingShopDock" style="display: none;">
     <button class="floating-shop-tab" id="floatingShopTabBtn" onclick="toggleFloatingShop()">🏪 噜噜商店</button>
   </div>
@@ -931,7 +936,7 @@
 
   <!-- 状态 3：双视角选择 -->
   <div class="card role-select-card" id="roleSelectView" style="display: none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.1</div>
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.1.1</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、发券身份与商店体验</div>
     <div class="role-btn-grid">
@@ -953,17 +958,17 @@
   </div>
 
   <!-- ==================== 导航 1：⏳ 见面 ==================== -->
-  <div class="card" id="tabMeetView" style="display: none;">
+  <div class="card" id="tabMeetView" style="display:none;">
     <div class="badge">⏳ 见面计时器 · 相聚印记</div>
     <div class="meet-hero-grid">
       <div class="meet-hero-card">
         <div class="meet-hero-label">距上次见面已过</div>
-        <div class="meet-hero-num" id="sinceLastMeetDays">16 天</div>
-        <div class="meet-hero-sub" id="sinceLastMeetDate">上次：2026-11-13 · 葛仙村</div>
+        <div class="meet-hero-num" id="sinceLastMeetDays">--</div>
+        <div class="meet-hero-sub" id="sinceLastMeetDate">暂无历史记录</div>
       </div>
       <div class="meet-hero-card">
         <div class="meet-hero-label">累计相见次数</div>
-        <div class="meet-hero-num" id="totalMeetCount">17 次</div>
+        <div class="meet-hero-num" id="totalMeetCount">0 次</div>
         <div class="meet-hero-sub" id="nextMeetMiniHint">可在首页日历设下次行程</div>
       </div>
     </div>
@@ -985,19 +990,18 @@
     </div>
     <div class="section-head">
       <span>🗓️ 历史相见时光轴（点击任意行编辑）</span>
-      <span class="section-pill" id="meetHistCountLabel">共 17 条</span>
+      <span class="section-pill" id="meetHistCountLabel">共 0 条</span>
     </div>
     <div class="meet-history-list" id="meetHistoryList"></div>
-    <div class="pager-bar" id="meetPagerBar" style="display: flex;">
-      <button class="pager-btn" id="meetPrevPageBtn" onclick="changeMeetPage(-1)" disabled="">‹ 上一页</button>
-      <span class="pager-info" id="meetPageInfo">第 1 / 5 页</span>
+    <div class="pager-bar" id="meetPagerBar" style="display:none;">
+      <button class="pager-btn" id="meetPrevPageBtn" onclick="changeMeetPage(-1)">‹ 上一页</button>
+      <span class="pager-info" id="meetPageInfo">第 1 / 1 页</span>
       <button class="pager-btn" id="meetNextPageBtn" onclick="changeMeetPage(1)">下一页 ›</button>
     </div>
   </div>
 
-  <!-- ==================== 导航 2：💌 信封（V3.1 顶部新增害羞值） ==================== -->
+  <!-- ==================== 导航 2：💌 信封 ==================== -->
   <div class="card" id="tabEnvelopeView" style="display: none;">
-    <!-- V3.1 顶部害羞值互动卡片 -->
     <div class="shy-card">
       <div class="shy-top-row">
         <span class="shy-title">💓 害羞值</span>
@@ -1073,24 +1077,24 @@
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
-          🛠️ <strong>本地打包导出 (V3.1)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
+          🛠️ <strong>本地打包导出 (V3.1.1)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
         </p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.1)】</button>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.1.1)】</button>
         <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 导航 3：🏠 首页（V3.1 新增暗色模式切换） ==================== -->
+  <!-- ==================== 导航 3：🏠 首页 ==================== -->
   <div class="card" id="tabHomeView" style="display: none;">
     <div class="top-bar-row">
       <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()" title="切换暗色/亮色模式">☀️</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.1 更新说明">V3.1</span>
+      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.1.1 更新说明">V3.1.1</span>
       <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 已同步</div>
       <button class="inbox-pill" id="inboxOpenBtn" onclick="openInboxModal()" title="查看专属更新信箱">
         🔔 信箱
-        <span class="inbox-dot" id="inboxUnreadDot" style="display: none;">1</span>
+        <span class="inbox-dot" id="inboxUnreadDot" style="display: none;">15</span>
       </button>
     </div>
 
@@ -1110,7 +1114,7 @@
         <button class="heart-merged-center" id="heartMerged" style="display:none;" onclick="triggerMissBubble('both', this)" title="相聚零距离">💞</button>
       </div>
       <div class="heart-hint-row">
-        <span id="suzhouHeartHint" class="">点爱心告诉她想你了</span>
+        <span id="suzhouHeartHint" class="heart-hint-active">💗 他想你了</span>
         <span id="wuhanHeartHint" class="">点爱心告诉他想你了</span>
       </div>
     </div>
@@ -1124,17 +1128,17 @@
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
         <div class="time-unit"><span class="time-num" id="tDays">262</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">10</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">35</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">41</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">11</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">50</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">16</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">8</span><span class="time-txt">月</span></div>
         <div class="time-unit"><span class="time-num" id="tyDays">17</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">10</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">35</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">41</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">11</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">50</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">16</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1162,24 +1166,24 @@
     <div class="status" id="netStatus"></div>
   </div>
 
-  <!-- ==================== 导航 4：🎁 约定（V3.1 新增“商店管理”） ==================== -->
+  <!-- ==================== 导航 4：🎁 约定 ==================== -->
   <div class="card" id="tabPromiseView" style="display: none;">
     <div class="badge promise-top-badge">🎁 我们的甜蜜约定</div>
 
     <div class="sub-tabs">
-      <button class="sub-tab-btn" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">
+      <button class="sub-tab-btn active" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">
         🎟️ 兑换券(<span id="couponAvailCount">22</span>)
       </button>
       <button class="sub-tab-btn" id="subTabEventBtn" onclick="switchPromiseSubTab('event')">
         ✨ 事件(<span id="eventDoneRatio">49/103</span>)
       </button>
-      <button class="sub-tab-btn active" id="subTabShopMgrBtn" onclick="switchPromiseSubTab('shopmgr')">
+      <button class="sub-tab-btn" id="subTabShopMgrBtn" onclick="switchPromiseSubTab('shopmgr')">
         🏪 商店管理
       </button>
     </div>
 
     <!-- 子面板 A：恋爱兑换券 -->
-    <div id="subPanelCoupon" class="subpanel-fade" style="display: none;">
+    <div id="subPanelCoupon" class="subpanel-fade">
       <div class="coupon-add-box">
         <div class="coupon-perspective-bar" id="couponPerspectiveBar">
           <span id="couponPerspectiveText">♂️ 当前视角：他发券给她</span>
@@ -1231,8 +1235,8 @@
       <div class="event-list" id="eventListContainer"></div>
     </div>
 
-    <!-- 子面板 C（V3.1 新增）：商店管理（发布任务赚噜噜币 + 上架兑换卡券） -->
-    <div id="subPanelShopMgr" style="display: block; text-align: left;" class="subpanel-fade">
+    <!-- 子面板 C：商店管理 -->
+    <div id="subPanelShopMgr" style="display:none; text-align:left;">
       <div class="coupon-add-box">
         <div class="compose-row-label" id="mgrTaskLabel">📋 发布给她的任务（完成得噜噜币）</div>
         <div class="meet-form-row-date" style="margin-bottom:8px;">
@@ -1269,8 +1273,8 @@
   </div>
 
   <!-- ==================== 导航 5：✈️ 旅行 ==================== -->
-  <div class="card" id="tabTravelView" style="display: none;">
-    <div id="travelHomeStage" style="display: block;">
+  <div class="card" id="tabTravelView" style="display:none;">
+    <div id="travelHomeStage">
       <div class="global-packing-card">
         <div class="global-packing-head" onclick="toggleGlobalPackingBody()">
           <div class="global-packing-title">🎒 旅行必带物品清单</div>
@@ -1515,7 +1519,7 @@
     <button class="nav-item" id="navBtnAbout" onclick="switchMainTab('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">关于</span></button>
   </nav>
 <script>
-    const APP_VERSION = '3.1';
+    const APP_VERSION = '3.1.1';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -1528,7 +1532,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "3WDh60IIYiuXtmD3SiFTtM6Kz8HuwiOjITLFG+Gx4zM3MEdNANDjmQsUU7ICTiVu02Nsa2S7gJck3AbWuYd4ov8=";
+    const ENCRYPTED_BUNDLE = "7JYRpWePmWLoctW16evNaX3vqMdgcRLuKoNUfVHzPgHaeJn4lbCmeb5+NbQ4JYbDPL2rPZD1n8BGkUa4f9YHzbQ=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
@@ -1539,6 +1543,7 @@
     const SHOP_COINS_KEY = 'dwlapp_love_shop_coins_v3_1';
     const SHOP_TASKS_KEY = 'dwlapp_love_shop_tasks_v3_1';
     const SHOP_GOODS_KEY = 'dwlapp_love_shop_goods_v3_1';
+    const COMP_311_CLAIMED_KEY = 'dwlapp_comp_her_311_claimed_v1';
     const NOTES_STORAGE_KEY = 'dwlapp_love_notes_v1';
     const DELETED_NOTES_KEY = 'dwlapp_love_del_notes_v1';
     const USER_QUOTES_KEY = 'dwlapp_love_user_quotes_v2';
@@ -1566,7 +1571,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_1';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_1_1';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -1577,8 +1582,17 @@
     let timeCapsules = [];
     const DEFAULT_COUPONS = [];
 
-    // ========== 历代版本更新日志数据（供“关于”页展示） ==========
+    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.1.1 全量保留） ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V3.1.1',
+        date: '2026-11-29',
+        items: [
+          '重构加密 Base64 分块编码引擎，彻底修复手机端大体积数据上传报错（Maximum call stack size exceeded）',
+          '补全「关于」页 V2.0 ~ V2.1.8 全部历史版本更新报告',
+          '为女方视角发放 100 噜噜币更新补偿，可在「她」的专属信箱内单次领取'
+        ]
+      },
       {
         ver: 'V3.1',
         date: '2026-11-29',
@@ -1607,30 +1621,92 @@
         ver: 'V2.1.8',
         date: '2026-11-28',
         items: [
-          '全站主动添加操作统一接入顶部消息提示，修复同名兑换券合并防丢失',
-          '优化历史相见时光轴数据合并策略，确保「相见天数」跨版本永久保留'
+          '全站所有主动添加操作（事件、兑换券、旅行攻略、必带物品、见面记录、情话、留言等）统一接入顶部消息提示',
+          '优化历史相见时光轴数据合并策略，确保「相见天数」随版本更新与云端同步永久保留不丢失',
+          '修复同名恋爱兑换券云端同步覆盖问题，确保同名已核销与未核销卡券各自独立留存'
         ]
       },
       {
         ver: 'V2.1.7',
         date: '2026-11-28',
         items: [
+          '修复日历左右滑动失效及右向左滑动无过渡动画问题，同时支持手机触屏与电脑鼠标拖拽',
           '修复已核销卡券文字过长导致的横向滚动条，点击任意卡券可弹窗查看完整信息与编辑',
-          '历史相见时光轴支持点击整行弹窗编辑并新增「相见天数」，日历支持双向设相见日'
+          '历史相见时光轴支持点击整行弹窗编辑并新增「相见天数」，日历支持双向设相见日',
+          '首页当日首次点击苏州/武汉爱心后，下方提示语即刻变为「他想你了 / 她想你了」'
         ]
       },
       {
         ver: 'V2.1.6',
         date: '2026-11-28',
         items: [
-          '恋爱兑换券支持排序与循环切换大图标/精简行，已核销券不可删除',
-          '首页顶部新增动态「信箱」按钮，新增「关于」导航页展示全部版本历程'
+          '恋爱兑换券支持按发放时间/名称排序，单键循环切换大图标与精简行，已核销券不可删除',
+          '首页精简顶部并移除欢迎语，点击苏州/武汉爱心弹出「他想你了 / 她想你了」互动气泡',
+          '首页顶部云端右侧新增动态「信箱」按钮，任何内容更新实时红点提醒',
+          '新增「关于」导航页展示全部版本历程'
+        ]
+      },
+      {
+        ver: 'V2.1.5',
+        date: '2026-11-28',
+        items: [
+          '恋爱兑换券隐藏模式升级为大字小字全 **** 脱敏显示',
+          '日历支持连续滑动浏览与快捷回到今天'
+        ]
+      },
+      {
+        ver: 'V2.1.4',
+        date: '2026-11-27',
+        items: ['恋爱兑换券精简按行展示，支持一键收起/展开与内容显隐控制']
+      },
+      {
+        ver: 'V2.1.3',
+        date: '2026-11-27',
+        items: [
+          '恋爱兑换券区分「他发的 / 她发的」双色标签',
+          '菜单页新增主厨选择，底部导航栏升级为可滑动式，默认舒适展示 4 项'
+        ]
+      },
+      {
+        ver: 'V2.1.2',
+        date: '2026-11-26',
+        items: [
+          '新增「菜单」点菜页，支持分类添菜与今日点单汇总',
+          '全站导航跳转与按键阻尼过渡动画全面完善',
+          '旅行必带物品置顶至足迹上方，兑换券支持自定义小字与双视图切换'
+        ]
+      },
+      {
+        ver: 'V2.1.1',
+        date: '2026-11-26',
+        items: [
+          '旅行页重构为足迹地点卡片流，支持新建旅程后进入专属攻略',
+          '住宿与出行分类新增入住/离店及发车/到达时间校验，新增单次旅行必带物品抽屉'
+        ]
+      },
+      {
+        ver: 'V2.1',
+        date: '2026-11-25',
+        items: [
+          '新增「见面计时器」页记录历史相聚与距今天数统计',
+          '新增「旅行攻略」页，支持吃、穿、住、行、打卡五大分类'
+        ]
+      },
+      {
+        ver: 'V2.0.1',
+        date: '2026-11-25',
+        items: [
+          '登录页升级为普通系统登录伪装，解锁后才淡入情侣浪漫背景',
+          '新增 SVG 机械挂锁弹开动画与柔光淡入转场效果'
         ]
       },
       {
         ver: 'V2.0',
         date: '2026-11-24',
-        items: ['正式版发布，接入原生高精度农历引擎并高亮标注双方农历生日']
+        items: [
+          '正式版发布，清空测试数据，长信与时光胶囊支持自由增删',
+          '日历接入原生高精度农历引擎并高亮标注双方农历生日'
+        ]
       }
     ];
 
@@ -1650,7 +1726,7 @@
       `).join('');
     }
 
-    // ========== V3.1 暗色模式控制 ==========
+    // ========== 暗色模式控制 ==========
     function applyDarkModeUI() {
       const isDark = localStorage.getItem(DARK_MODE_KEY) === '1';
       document.body.classList.toggle('dark-mode', isDark);
@@ -1703,7 +1779,7 @@
       if (ok) showToast('☁️ 重新上传成功，云端已同步！');
     }
 
-    // ========== 双视角系统（进入后全站统一使用“他 / 她”，商店名使用“噜噜商店 / 噜妹商店”） ==========
+    // ========== 双视角系统 ==========
     function getMyName() { return activeUserRole === 'her' ? '她' : '他'; }
     function getPartnerName() { return activeUserRole === 'her' ? '他' : '她'; }
     function getPartnerRole() { return activeUserRole === 'her' ? 'him' : 'her'; }
@@ -1712,26 +1788,22 @@
       const isHer = activeUserRole === 'her';
       const partner = getPartnerName();
 
-      // 首页顶部视角标签
       const rolePill = document.getElementById('roleSwitchPill');
       if (rolePill) {
         rolePill.textContent = isHer ? '♀️ 她' : '♂️ 他';
         rolePill.className = 'role-pill' + (isHer ? ' her' : '');
       }
 
-      // 约定页发券视角锁定
       const pBar = document.getElementById('couponPerspectiveBar');
       const pTxt = document.getElementById('couponPerspectiveText');
       if (pBar) pBar.className = 'coupon-perspective-bar' + (isHer ? ' her' : '');
       if (pTxt) pTxt.textContent = isHer ? '♀️ 当前视角：她发券给他' : '♂️ 当前视角：他发券给她';
 
-      // 约定页商店管理文案
       const mgrTaskLbl = document.getElementById('mgrTaskLabel');
       const mgrGoodLbl = document.getElementById('mgrGoodLabel');
       if (mgrTaskLbl) mgrTaskLbl.textContent = `📋 发布给${partner}的任务（完成得噜噜币）`;
       if (mgrGoodLbl) mgrGoodLbl.textContent = `🎁 上架${partner}可用噜噜币兑换的卡券`;
 
-      // 首页右侧悬浮商店名称
       const shopName = isHer ? '噜妹商店' : '噜噜商店';
       const tabBtn = document.getElementById('floatingShopTabBtn');
       const shopTitle = document.getElementById('floatingShopTitle');
@@ -1740,13 +1812,11 @@
       if (shopTitle) shopTitle.textContent = `🏪 ${shopName}`;
       if (shopTaskSec) shopTaskSec.textContent = `📋 ${partner}发布的任务（完成领噜噜币）`;
 
-      // 菜单页点菜通知对方做菜
       const menuSub = document.getElementById('menuHeaderSub');
       const orderBtn = document.getElementById('confirmOrderBtn');
       if (menuSub) menuSub.textContent = `选好想吃的菜，一键通知${partner}来做菜`;
       if (orderBtn) orderBtn.textContent = `通知${partner}做菜`;
 
-      // 信封默认寄信身份与日历默认留言身份联动
       currentLetterSender = isHer ? '她写给他的信' : '他写给她的信';
       currentAuthor = isHer ? '她的悄悄话' : '他的悄悄话';
       const noteHim = document.getElementById('noteRoleHim');
@@ -1797,7 +1867,27 @@
       enterMainWorkspace();
     }
 
-    // ========== V3.1 双视角独立信箱引擎（他发往她的邮箱，她发往他的邮箱，公共消息双端可见） ==========
+    // ========== 双视角独立信箱引擎 + V3.1.1 女视角 100 噜噜币单次领取 ==========
+    function isComp311Claimed() {
+      return localStorage.getItem(COMP_311_CLAIMED_KEY) === '1';
+    }
+
+    function claimComp311Coins() {
+      if (activeUserRole !== 'her') return showToast('该补偿仅限女方视角领取哦~');
+      if (isComp311Claimed()) return showToast('✅ 这份 100 噜噜币补偿已经领取过了哦');
+
+      localStorage.setItem(COMP_311_CLAIMED_KEY, '1');
+      const coinsObj = getShopCoins();
+      coinsObj.her = Number(coinsObj.her || 0) + 100;
+      saveShopCoins(coinsObj, false);
+
+      renderFloatingShop();
+      openInboxModal();
+      spawnFxParticles(['🪙', '🎁', '💖', '✨']);
+      showToast('🎉 成功领取 100 噜噜币！已存入噜妹商店');
+      pushToCloud();
+    }
+
     function getInboxLogs() {
       try { return JSON.parse(localStorage.getItem(INBOX_LOGS_KEY) || '[]'); } catch (e) { return []; }
     }
@@ -1821,7 +1911,6 @@
       localStorage.setItem(INBOX_READ_MAP_KEY, JSON.stringify(map));
     }
 
-    // 获取当前视角可见的消息（对方发给我的 + 公共消息 'all'）
     function getVisibleInboxLogs(role = activeUserRole) {
       return getInboxLogs().filter(item => {
         const target = item.to || 'all';
@@ -1829,8 +1918,7 @@
       });
     }
 
-    // target = null 时默认发给对方；公共消息传 'all'
-    function recordInboxEvent(cat, text, target = null, fixedId = null) {
+    function recordInboxEvent(cat, text, target = null, fixedId = null, extra = {}) {
       const logs = getInboxLogs();
       if (fixedId && logs.some(l => l.id === fixedId)) return;
       const now = new Date();
@@ -1841,19 +1929,28 @@
         to: resolvedTarget,
         cat,
         text,
-        time: timeStr
+        time: timeStr,
+        ...extra
       });
       saveInboxLogs(logs);
       updateInboxBadge();
     }
 
     function ensureVersionBroadcast() {
-      const vId = 3100000000000; // V3.1 公共广播固定 ID，防止重复写入
+      // V3.1.1 公共更新公告（双端可见）
       recordInboxEvent(
         '📢 系统公告',
-        `空间已升级至 V${APP_VERSION}：双视角隔离信箱、暗色模式、害羞值与噜噜/噜妹商店上线啦 ✨`,
+        `空间已升级至 V${APP_VERSION}：彻底修复手机端上传栈溢出报错，并补全 V2.0~V2.1.8 全部更新历程 ✨`,
         'all',
-        vId
+        3110000000001
+      );
+      // V3.1.1 女视角专属 100 噜噜币补偿邮件（仅“她”可见，单次领取）
+      recordInboxEvent(
+        '🎁 更新补偿',
+        '抱歉让武汉的手机端遇到上传报错啦！特此奉上 100 噜噜币补偿，快点击下方按钮领取吧 💖',
+        'her',
+        3110000000002,
+        { rewardType: 'comp_311_100' }
       );
     }
 
@@ -1880,12 +1977,19 @@
       if (titleEl) titleEl.textContent = `🔔 ${getMyName()}的专属信箱`;
       const visible = getVisibleInboxLogs(activeUserRole);
       const readAt = getInboxReadMap()[activeUserRole] || 0;
+      const compClaimed = isComp311Claimed();
 
       if (visible.length === 0) {
         container.innerHTML = `<div class="empty-notes">${getPartnerName()}还没有给你发来新动态，公共通知也会显示在这里 🔔</div>`;
       } else {
         container.innerHTML = visible.map(item => {
           const scopeTag = (!item.to || item.to === 'all') ? '【公共】' : '';
+          let rewardBtnHtml = '';
+          if (item.rewardType === 'comp_311_100' && activeUserRole === 'her') {
+            rewardBtnHtml = compClaimed
+              ? `<button class="inbox-claim-btn claimed" disabled>✅ 已领取 100 噜噜币</button>`
+              : `<button class="inbox-claim-btn" onclick="claimComp311Coins()">🎁 点击领取 100 噜噜币</button>`;
+          }
           return `
             <div class="inbox-item ${item.id > readAt ? 'unread' : ''}">
               <div class="inbox-item-top">
@@ -1893,6 +1997,7 @@
                 <span>${escapeHtml(item.time)}</span>
               </div>
               <div>${escapeHtml(item.text)}</div>
+              ${rewardBtnHtml}
             </div>
           `;
         }).join('');
@@ -1910,8 +2015,11 @@
     }
 
     function clearInboxLogs() {
-      if (!confirm(`确定清空${getMyName()}信箱中收到的私人消息吗？（公共消息将保留）`)) return;
-      const remaining = getInboxLogs().filter(item => item.to !== activeUserRole);
+      if (!confirm(`确定清空${getMyName()}信箱中收到的普通私人消息吗？（公共消息与未领取补偿将保留）`)) return;
+      const remaining = getInboxLogs().filter(item => {
+        if (item.rewardType === 'comp_311_100' && !isComp311Claimed()) return true;
+        return item.to !== activeUserRole;
+      });
       saveInboxLogs(remaining);
       setInboxReadAt(activeUserRole, Date.now() * 100);
       updateInboxBadge();
@@ -1919,7 +2027,7 @@
       pushToCloud();
     }
 
-    // ========== V3.1 信封页顶部【💓 害羞值】互动引擎 ==========
+    // ========== 信封页顶部【💓 害羞值】互动引擎 ==========
     function getShyState() {
       try {
         const raw = JSON.parse(localStorage.getItem(SHY_VALUE_KEY) || '{}');
@@ -1953,7 +2061,6 @@
       const st = getShyState();
       let cur = Number(st[activeUserRole] || 0);
 
-      // 满 100 后再次点击则重置重新开始
       if (cur >= 100) {
         st[activeUserRole] = 0;
         saveShyState(st, true);
@@ -1962,7 +2069,7 @@
         return;
       }
 
-      const add = 10 + Math.floor(Math.random() * 11); // 10 ~ 20 随机
+      const add = 10 + Math.floor(Math.random() * 11);
       const nextVal = Math.min(100, cur + add);
       st[activeUserRole] = nextVal;
       saveShyState(st, false);
@@ -1979,7 +2086,7 @@
       pushToCloud();
     }
 
-    // ========== V3.1 噜噜币 & 商店管理 & 首页右侧悬浮商店引擎 ==========
+    // ========== 噜噜币 & 商店管理 & 首页右侧悬浮商店引擎 ==========
     function getShopCoins() {
       try {
         const raw = JSON.parse(localStorage.getItem(SHOP_COINS_KEY) || '{}');
@@ -1994,25 +2101,11 @@
       if (syncCloud) pushToCloud();
     }
 
-    function getShopTasks() {
-      try { return JSON.parse(localStorage.getItem(SHOP_TASKS_KEY) || '[]'); } catch (e) { return []; }
-    }
+    function getShopTasks() { try { return JSON.parse(localStorage.getItem(SHOP_TASKS_KEY) || '[]'); } catch (e) { return []; } }
+    function saveShopTasks(list, syncCloud = true) { localStorage.setItem(SHOP_TASKS_KEY, JSON.stringify(list)); if (syncCloud) pushToCloud(); }
+    function getShopGoods() { try { return JSON.parse(localStorage.getItem(SHOP_GOODS_KEY) || '[]'); } catch (e) { return []; } }
+    function saveShopGoods(list, syncCloud = true) { localStorage.setItem(SHOP_GOODS_KEY, JSON.stringify(list)); if (syncCloud) pushToCloud(); }
 
-    function saveShopTasks(list, syncCloud = true) {
-      localStorage.setItem(SHOP_TASKS_KEY, JSON.stringify(list));
-      if (syncCloud) pushToCloud();
-    }
-
-    function getShopGoods() {
-      try { return JSON.parse(localStorage.getItem(SHOP_GOODS_KEY) || '[]'); } catch (e) { return []; }
-    }
-
-    function saveShopGoods(list, syncCloud = true) {
-      localStorage.setItem(SHOP_GOODS_KEY, JSON.stringify(list));
-      if (syncCloud) pushToCloud();
-    }
-
-    // 约定页 -> 商店管理：发布给对方的任务
     function addShopTask() {
       const titleInput = document.getElementById('newShopTaskTitle');
       const coinInput = document.getElementById('newShopTaskCoins');
@@ -2045,7 +2138,6 @@
       showToast('🗑️ 已删除该任务');
     }
 
-    // 约定页 -> 商店管理：上架对方可兑换卡券
     function addShopGood() {
       const nameInput = document.getElementById('newShopGoodName');
       const priceInput = document.getElementById('newShopGoodPrice');
@@ -2124,7 +2216,6 @@
       }
     }
 
-    // 首页右侧悬浮商店抽屉：开关 + 渲染 + 完成任务领币 + 兑换卡券
     function toggleFloatingShop(forceState = null) {
       const drawer = document.getElementById('floatingShopDrawer');
       if (!drawer) return;
@@ -2205,15 +2296,12 @@
       if (!good) return;
       const coinsObj = getShopCoins();
       const myCoins = coinsObj[activeUserRole] || 0;
-      if (myCoins < good.price) {
-        return showToast(`🪙 噜噜币不足哦（当前 ${myCoins}，需要 ${good.price}）`);
-      }
+      if (myCoins < good.price) return showToast(`🪙 噜噜币不足哦（当前 ${myCoins}，需要 ${good.price}）`);
       if (!confirm(`确定花费 ${good.price} 噜噜币兑换「${good.name}」吗？（兑换后将自动存入恋爱兑换券）`)) return;
 
       coinsObj[activeUserRole] = myCoins - good.price;
       saveShopCoins(coinsObj, false);
 
-      // 自动发放一张由对方署名的兑换券到恋爱兑换券卡包
       const coupons = getAllCoupons();
       coupons.unshift({
         id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
@@ -2360,7 +2448,7 @@
       if (mask) mask.style.display = 'none';
     }
 
-    // ========== 网络与零知识加解密工具函数 ==========
+    // ========== 网络与零知识加解密工具函数（V3.1.1 分块安全 Base64，彻底修复手机端栈溢出） ==========
     async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -2371,8 +2459,23 @@
       }
     }
 
-    const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
-    const fromB64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+    function toB64(buf) {
+      const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+      let binary = '';
+      const chunkSize = 0x8000; // 32KB 分块，彻底杜绝 iOS/Android 调用栈溢出
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function fromB64(str) {
+      const binary = atob(str);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
 
     async function deriveAesKey(key, user, pwd) {
       const enc = new TextEncoder();
@@ -2412,7 +2515,7 @@
       return new TextDecoder().decode(plainBuf);
     }
 
-    // ========== Supabase 端到端加密双端实时同步引擎（V3.1 含害羞值/商店/独立信箱同步） ==========
+    // ========== Supabase 端到端加密双端实时同步引擎 ==========
     function setSyncPill(state, text) {
       const pill = document.getElementById('syncStatusPill');
       if (pill) {
@@ -2500,6 +2603,7 @@
           shopCoins: getShopCoins(),
           shopTasks: getShopTasks(),
           shopGoods: getShopGoods(),
+          comp311Claimed: isComp311Claimed(),
           updatedAt: Date.now()
         });
         const encryptedPayload = await encryptWithActiveKey(snapshot);
@@ -2564,6 +2668,10 @@
 
           const decryptedStr = await decryptWithActiveKey(cipher);
           const remote = JSON.parse(decryptedStr);
+
+          if (remote.comp311Claimed) {
+            localStorage.setItem(COMP_311_CLAIMED_KEY, '1');
+          }
 
           const localDel = getDeletedIds();
           const remoteDel = Array.isArray(remote.deletedIds) ? remote.deletedIds : [];
@@ -2719,7 +2827,7 @@
         }
       }
     }
-// ========== 可滑动七栏导航切换控制（V3.1 联动首页右侧悬浮商店） ==========
+// ========== 可滑动七栏导航切换控制（联动首页右侧悬浮商店） ==========
     let currentMainTab = 'home';
 
     function switchMainTab(tabName) {
@@ -2759,7 +2867,6 @@
       const noteEl = document.getElementById('noteView');
       if (noteEl) noteEl.style.display = 'none';
 
-      // 首页右侧悬浮商店仅在首页显示
       const shopDock = document.getElementById('floatingShopDock');
       if (shopDock) shopDock.style.display = (tabName === 'home') ? 'flex' : 'none';
       if (tabName !== 'home') toggleFloatingShop(false);
@@ -4921,7 +5028,7 @@
       const nfcUrl = `https://swdlink.github.io/DWLapp/?key=${NFC_KEY}`;
       const box = document.getElementById('nfcLinkBox');
       box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V3.1 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V3.1.1 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
     }
 
     // ========== 登录验证与端到端加密解锁 ==========
