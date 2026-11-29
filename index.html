@@ -10,7 +10,7 @@
     :root {
       --bg-plain: #f3f4f6;
       --bg-romantic: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 45%, #ede9fe 100%);
-      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-bg: rgba(255, 255, 255, 0.96);
       --accent: #ec4899;
       --accent-grad: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #a855f7 100%);
       --meet-grad: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
@@ -108,12 +108,11 @@
       font-size: 11.5px; color: #9ca3af; text-align: center;
     }
 
-    /* ========== 解锁后的情侣空间卡片样式 ========== */
+    /* ========== 解锁后的情侣空间卡片样式（V3.2 修复部分浏览器新增事件白屏） ========== */
     .card {
       position: relative; z-index: 1;
       background: var(--card-bg);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       padding: var(--pad-card);
       border-radius: clamp(22px, 6vw, 28px);
       box-shadow: 0 16px 40px rgba(236, 72, 153, 0.12);
@@ -122,19 +121,20 @@
       transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .tab-anim-enter { animation: tabSwitchIn 0.36s var(--ease-spring) forwards; }
+    /* 动画结束归零为 transform: none，彻底消除部分手机浏览器 GPU 合成层白屏 */
+    .tab-anim-enter { animation: tabSwitchIn 0.32s var(--ease-spring); }
     @keyframes tabSwitchIn {
-      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translateY(12px) scale(0.985); }
+      100% { opacity: 1; transform: none; }
     }
-    .subpanel-fade { animation: subPanelFadeIn 0.28s var(--ease-spring) forwards; }
+    .subpanel-fade { animation: subPanelFadeIn 0.24s var(--ease-spring); }
     @keyframes subPanelFadeIn {
-      0% { opacity: 0; transform: translateY(8px); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: none; }
     }
 
     /* ========== 视角选择专属页样式 ========== */
-    .role-select-card { padding: 28px 20px 24px; animation: tabSwitchIn 0.42s var(--ease-spring) forwards; }
+    .role-select-card { padding: 28px 20px 24px; animation: tabSwitchIn 0.42s var(--ease-spring); }
     .role-select-title { font-size: 20px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
     .role-select-sub { font-size: 12.5px; color: var(--text-sub); margin-bottom: 18px; }
     .role-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
@@ -170,31 +170,28 @@
       border-radius: 16px; padding: 9px 12px;
       display: none; align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 10px 28px rgba(225, 29, 72, 0.2);
-      animation: subPanelFadeIn 0.25s var(--ease-spring) forwards;
     }
     .retry-bar-text { font-size: 12px; font-weight: 700; line-height: 1.35; text-align: left; flex: 1; }
     .retry-bar-btn { border: none; background: #e11d48; color: #fff; font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 10px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .retry-bar-btn:active { transform: scale(0.92); }
     .retry-bar-close { border: none; background: transparent; color: #be123c; font-size: 14px; font-weight: 700; padding: 2px 4px; cursor: pointer; }
 
-    /* ========== 顶部栏（含商店与信箱按钮） ========== */
-    .top-bar-row { display: flex; justify-content: center; align-items: center; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
+    /* ========== 顶部栏 ========== */
+    .top-bar-row { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .badge { display: inline-flex; align-items: center; gap: 4px; background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; font-size: clamp(11px, 3vw, 12px); font-weight: 600; padding: 4px 12px; border-radius: 99px; }
-    .role-pill { display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+    .role-pill { display: inline-flex; align-items: center; gap: 3px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
     .role-pill.her { background: #fdf2f8; color: #be185d; border-color: #fbcfe8; }
     .role-pill:active { transform: scale(0.93); }
     .theme-pill { display: inline-flex; align-items: center; justify-content: center; background: #f3f4f6; color: #374151; border: 1px solid #e5e7eb; font-size: 12px; padding: 3px 8px; border-radius: 99px; cursor: pointer; }
     .theme-pill:active { transform: scale(0.92); }
-    .ver-pill { display: inline-flex; align-items: center; background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 99px; cursor: pointer; }
+    .ver-pill { display: inline-flex; align-items: center; background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
     .ver-pill:active { transform: scale(0.93); }
-    .sync-pill { display: inline-flex; align-items: center; gap: 3px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 99px; cursor: pointer; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 4px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
     .sync-pill:active { transform: scale(0.93); }
     .sync-pill.syncing { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
     .sync-pill.err { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-    .inbox-pill { position: relative; display: inline-flex; align-items: center; gap: 3px; background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+    .inbox-pill { position: relative; display: inline-flex; align-items: center; gap: 4px; background: #fdf2f8; color: #db2777; border: 1px solid #fbcfe8; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
     .inbox-pill:active { transform: scale(0.93); }
-    .shop-pill { display: inline-flex; align-items: center; gap: 3px; background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
-    .shop-pill:active { transform: scale(0.93); }
     .inbox-dot { position: absolute; top: -2px; right: -2px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 99px; background: #ef4444; color: #fff; font-size: 9.5px; font-weight: 800; line-height: 15px; text-align: center; display: none; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45); animation: pulseBadge 1.6s ease-in-out infinite; }
     @keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 
@@ -290,11 +287,11 @@
     .fx-particle { position: fixed; z-index: 990; pointer-events: none; font-size: 18px; animation: particleFly 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes particleFly { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2); opacity: 0; } }
 
-    /* ========== 弹窗通用遮罩（信箱 & 商店共用） ========== */
+    /* ========== 弹窗通用遮罩（信箱 / 商店 / 任务 / 转盘共用） ========== */
     .modal-mask { position: fixed; inset: 0; z-index: 950; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; padding: 20px; animation: fadeInModal 0.25s ease forwards; }
     @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
-    .update-modal { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 24px; padding: 20px 18px 16px; width: 100%; max-width: 380px; text-align: left; box-shadow: 0 20px 50px rgba(236, 72, 153, 0.25); animation: popUpModal 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-    @keyframes popUpModal { from { transform: scale(0.9) translateY(14px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+    .update-modal { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 24px; padding: 20px 18px 16px; width: 100%; max-width: 380px; text-align: left; box-shadow: 0 20px 50px rgba(236, 72, 153, 0.25); animation: popUpModal 0.28s var(--ease-spring); }
+    @keyframes popUpModal { from { transform: scale(0.92) translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
     .update-badge { display: inline-block; background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
     .update-title { font-size: 17px; font-weight: 700; color: #1f2937; margin-bottom: 10px; }
     .update-list { list-style: none; margin-bottom: 14px; display: flex; flex-direction: column; gap: 7px; max-height: 290px; overflow-y: auto; }
@@ -317,31 +314,45 @@
     .inbox-claim-btn:active { transform: scale(0.95); }
     .inbox-claim-btn.claimed { background: #e5e7eb; color: #6b7280; box-shadow: none; cursor: default; }
 
-/* ========== V3.1.5 首页右侧固定商店入口（点击打开居中弹窗） ========== */
-    .floating-shop-dock {
+    /* ========== V3.2 首页右侧固定三入口（商店 / 任务 / 转盘） ========== */
+    .floating-side-dock {
       position: fixed; right: 0; top: 44%; transform: translateY(-50%);
-      z-index: 120; display: none; align-items: center;
+      z-index: 120; display: none; flex-direction: column; align-items: flex-end; gap: 8px;
     }
-    .floating-shop-tab {
+    .floating-side-tab {
       border: 1.5px solid #f9a8d4; border-right: none;
       background: linear-gradient(180deg, #ec4899 0%, #a855f7 100%);
-      color: #fff; padding: 11px 7px; border-radius: 14px 0 0 14px;
-      font-size: 12px; font-weight: 800; cursor: pointer;
-      writing-mode: vertical-rl; letter-spacing: 2px;
-      box-shadow: -4px 6px 18px rgba(236, 72, 153, 0.32);
-      display: flex; align-items: center; gap: 4px;
+      color: #fff; padding: 9px 6px; border-radius: 13px 0 0 13px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+      writing-mode: vertical-rl; letter-spacing: 1.5px;
+      box-shadow: -4px 5px 15px rgba(236, 72, 153, 0.28);
+      display: flex; align-items: center; gap: 3px;
     }
-    .floating-shop-tab:active { transform: scale(0.95); }
+    .floating-side-tab.tab-task {
+      border-color: #c4b5fd;
+      background: linear-gradient(180deg, #8b5cf6 0%, #6366f1 100%);
+      box-shadow: -4px 5px 15px rgba(99, 102, 241, 0.28);
+    }
+    .floating-side-tab.tab-wheel {
+      border-color: #fcd34d;
+      background: linear-gradient(180deg, #f59e0b 0%, #ec4899 100%);
+      box-shadow: -4px 5px 15px rgba(245, 158, 11, 0.3);
+    }
+    .floating-side-tab:active { transform: scale(0.94); }
+
     .shop-coin-badge { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, #fef3c7, #fde68a); color: #b45309; border: 1px solid #fcd34d; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px; }
     .shop-modal-body {
       max-height: 54dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
       display: flex; flex-direction: column; gap: 11px; padding: 2px 2px 8px 0; margin-bottom: 12px;
     }
-    .shop-sec-title { font-size: 12px; font-weight: 800; color: #db2777; margin-bottom: 6px; }
+    .shop-sec-title { font-size: 12px; font-weight: 800; color: #db2777; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
     .shop-item-card { background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 12px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .shop-item-info { flex: 1; min-width: 0; }
-    .shop-item-name { font-size: 12.5px; font-weight: 700; color: #1f2937; }
+    .shop-item-name { font-size: 12.5px; font-weight: 700; color: #1f2937; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .shop-item-sub { font-size: 10.5px; color: #6b7280; margin-top: 2px; }
+    .task-type-tag { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+    .task-type-tag.daily { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .task-type-tag.long { background: #ede9fe; color: #6d28d9; border: 1px solid #ddd6fe; }
     .shop-buy-btn { border: none; border-radius: 8px; padding: 5px 10px; background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .shop-buy-btn:active { transform: scale(0.92); }
     .shop-buy-btn.done { background: #e5e7eb; color: #6b7280; cursor: default; }
@@ -360,14 +371,58 @@
     .shop-good-price { font-size: 11px; font-weight: 800; color: #b45309; white-space: nowrap; }
     .shop-good-card .shop-buy-btn { padding: 4px 8px; font-size: 10.5px; border-radius: 7px; }
 
+    /* ========== V3.2 随机噜噜币转盘弹窗样式 ========== */
+    .wheel-stage { display: flex; flex-direction: column; align-items: center; padding: 6px 0 10px; }
+    .wheel-wrap { position: relative; width: 224px; height: 224px; margin: 6px auto 12px; display: flex; align-items: center; justify-content: center; }
+    .wheel-pointer {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      z-index: 6; font-size: 22px; color: #e11d48;
+      filter: drop-shadow(0 3px 6px rgba(225, 29, 72, 0.45));
+      line-height: 1;
+    }
+    .wheel-disc {
+      width: 214px; height: 214px; border-radius: 50%;
+      border: 5px solid #fbcfe8;
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.25), inset 0 0 0 2px #fff;
+      position: relative; overflow: hidden;
+      background: conic-gradient(
+        #fda4af 0deg 36deg, #fde68a 36deg 72deg,
+        #c4b5fd 72deg 108deg, #fbcfe8 108deg 144deg,
+        #93c5fd 144deg 180deg, #fed7aa 180deg 216deg,
+        #f9a8d4 216deg 252deg, #ddd6fe 252deg 288deg,
+        #a7f3d0 288deg 324deg, #fef08a 324deg 360deg
+      );
+      transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.14, 1);
+    }
+    .wheel-seg-label {
+      position: absolute; left: 50%; top: 50%;
+      width: 44px; margin-left: -22px; height: 96px; margin-top: -96px;
+      transform-origin: 50% 96px;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 10px; font-size: 10.5px; font-weight: 800; color: #374151;
+      pointer-events: none;
+    }
+    .wheel-center-hub {
+      position: absolute; z-index: 5; width: 56px; height: 56px; border-radius: 50%;
+      background: var(--accent-grad); color: #fff; border: 3px solid #fff;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; line-height: 1.15; cursor: pointer;
+    }
+    .wheel-center-hub:active { transform: scale(0.92); }
+    .wheel-result-box {
+      width: 100%; min-height: 40px; display: flex; align-items: center; justify-content: center;
+      background: #fdf2f8; border: 1px dashed #f9a8d4; border-radius: 12px;
+      padding: 8px 10px; margin-bottom: 12px; font-size: 12.5px; font-weight: 700; color: #be185d; text-align: center;
+    }
+
     /* ========== 底部可滑动悬浮导航栏（与主内容卡片平齐） ========== */
     .bottom-nav {
       position: fixed; bottom: calc(12px + env(safe-area-inset-bottom));
       left: 50%; transform: translateX(-50%);
       width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right));
       max-width: 420px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid rgba(251, 207, 232, 0.95);
       border-radius: 22px; padding: 5px;
       display: none; flex-wrap: nowrap; align-items: center; gap: 4px;
@@ -504,7 +559,7 @@
     .global-packing-card { background: linear-gradient(145deg, #fffbeb 0%, #fdf2f8 100%); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 12px 13px; margin-bottom: 14px; text-align: left; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.09); }
     .global-packing-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
     .global-packing-title { font-size: 14px; font-weight: 800; color: #b45309; display: flex; align-items: center; gap: 5px; }
-    .global-packing-body { margin-top: 10px; animation: unfoldCompose 0.28s var(--ease-spring) forwards; }
+    .global-packing-body { margin-top: 10px; animation: unfoldCompose 0.28s var(--ease-spring); }
     .trip-cards-grid { max-height: 360px; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; padding-bottom: 4px; }
     .trip-card { background: linear-gradient(155deg, #fff5f7 0%, #ffffff 55%, #f5f3ff 100%); border: 1.5px solid #fbcfe8; border-radius: 18px; padding: 13px 12px 11px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 5px 15px rgba(236, 72, 153, 0.08); }
     .trip-card:active { transform: scale(0.95); }
@@ -513,7 +568,7 @@
     .trip-card-meta { font-size: 11px; color: #6b7280; margin-bottom: 8px; line-height: 1.45; }
     .trip-card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 7px; border-top: 1px dashed #fbcfe8; font-size: 10.5px; color: #db2777; font-weight: 700; }
     .packing-btn { background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%); border: 1px solid #f9a8d4; color: #be185d; padding: 6px 10px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .packing-drawer { background: linear-gradient(145deg, #fffbeb 0%, #fdf2f8 100%); border: 1.5px solid #fcd34d; border-radius: 16px; padding: 12px; margin-bottom: 12px; text-align: left; display: none; animation: unfoldCompose 0.28s var(--ease-spring) forwards; }
+    .packing-drawer { background: linear-gradient(145deg, #fffbeb 0%, #fdf2f8 100%); border: 1.5px solid #fcd34d; border-radius: 16px; padding: 12px; margin-bottom: 12px; text-align: left; display: none; animation: unfoldCompose 0.28s var(--ease-spring); }
     .packing-list { max-height: 165px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .travel-cat-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 15px; padding: 4px; margin: 10px 0 12px; }
     .travel-cat-btn { border: none; background: transparent; cursor: pointer; padding: 7px 2px; border-radius: 11px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #6b7280; font-size: 11px; font-weight: 700; }
@@ -552,7 +607,7 @@
     .cart-detail-drawer { background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 8px 10px; display: none; text-align: left; }
     .cart-pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .cart-pill-item { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.94); color: #9d174d; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
-    .order-hist-drawer { background: linear-gradient(145deg, #fffcfd 0%, #fdf2f8 100%); border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 11px 12px; margin-bottom: 12px; text-align: left; display: none; animation: unfoldCompose 0.28s var(--ease-spring) forwards; }
+    .order-hist-drawer { background: linear-gradient(145deg, #fffcfd 0%, #fdf2f8 100%); border: 1.5px solid #fbcfe8; border-radius: 16px; padding: 11px 12px; margin-bottom: 12px; text-align: left; display: none; animation: unfoldCompose 0.28s var(--ease-spring); }
     .order-hist-list { max-height: 185px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
     .order-hist-item { background: #fff; border: 1px solid #fce7f3; border-radius: 12px; padding: 8px 10px; font-size: 12px; color: #374151; line-height: 1.45; }
     .order-hist-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #9ca3af; margin-bottom: 3px; }
@@ -571,8 +626,8 @@
     .env-banner-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 3px; }
     .env-banner-sub { font-size: 12px; color: #9ca3af; }
     .write-letter-toggle-btn { background: var(--accent-grad); color: #fff; border: none; padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25); }
-    .compose-letter-box { background: linear-gradient(145deg, #fffcfd 0%, #fdf2f8 100%); border: 1.5px solid #f9a8d4; border-radius: 18px; padding: 13px; margin-bottom: 14px; text-align: left; box-shadow: 0 8px 22px rgba(236, 72, 153, 0.1); display: none; transform-origin: top center; animation: unfoldCompose 0.3s var(--ease-spring) forwards; }
-    @keyframes unfoldCompose { from { opacity: 0; transform: translateY(-8px) scaleY(0.92); } to { opacity: 1; transform: translateY(0) scaleY(1); } }
+    .compose-letter-box { background: linear-gradient(145deg, #fffcfd 0%, #fdf2f8 100%); border: 1.5px solid #f9a8d4; border-radius: 18px; padding: 13px; margin-bottom: 14px; text-align: left; box-shadow: 0 8px 22px rgba(236, 72, 153, 0.1); display: none; transform-origin: top center; animation: unfoldCompose 0.3s var(--ease-spring); }
+    @keyframes unfoldCompose { from { opacity: 0; transform: translateY(-8px) scaleY(0.92); } to { opacity: 1; transform: none; } }
     .compose-letter-box.sealing { animation: foldSealBox 0.45s var(--ease-spring) forwards; }
     @keyframes foldSealBox { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.75; transform: scale(0.92) rotateX(18deg); } 100% { opacity: 0; transform: scale(0.65) translateY(-16px); } }
     .compose-row-label { font-size: 11.5px; font-weight: 700; color: #db2777; margin-bottom: 8px; }
@@ -618,8 +673,8 @@
     .cap-badge.open { background: var(--accent-grad); color: #fff; }
     .cap-del-btn { width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(243, 244, 246, 0.9); color: #9ca3af; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .cap-letter-body { margin-top: 12px; padding: 13px 14px; background-color: #fffcfd; background-image: linear-gradient(to bottom, transparent 27px, #fce7f3 28px); background-size: 100% 28px; border-radius: 12px; border: 1px solid #fbcfe8; font-size: 14px; color: #374151; line-height: 28px; white-space: pre-wrap; display: none; }
-    .cap-letter-body.unfolding { display: block; animation: letterUnfold 0.42s var(--ease-spring) forwards; }
-    @keyframes letterUnfold { 0% { opacity: 0; transform: translateY(-10px) scaleY(0.84); } 100% { opacity: 1; transform: translateY(0) scaleY(1); } }
+    .cap-letter-body.unfolding { display: block; animation: letterUnfold 0.42s var(--ease-spring); }
+    @keyframes letterUnfold { 0% { opacity: 0; transform: translateY(-10px) scaleY(0.84); } 100% { opacity: 1; transform: none; } }
     .cap-footer-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #fbcfe8; font-size: 11px; color: #9ca3af; }
 
     /* ========== 导航【🎁 约定】三子栏（兑换券 / 事件 / 商店管理） ========== */
@@ -630,7 +685,7 @@
     .sub-tab-btn.active { background: #fff; color: #db2777; border-color: #ec4899; box-shadow: 0 5px 14px rgba(236, 72, 153, 0.16); }
 
     .coupon-add-box { background: linear-gradient(145deg, #fffcfd 0%, #fdf2f8 100%); border: 1px solid #fbcfe8; border-radius: 16px; padding: 11px; margin-bottom: 12px; text-align: left; }
-    .coupon-add-box input { margin-bottom: 8px; height: 40px; font-size: 13px; padding: 0 11px; }
+    .coupon-add-box input, .coupon-add-box select { margin-bottom: 8px; height: 40px; font-size: 13px; padding: 0 11px; }
     .coupon-perspective-bar { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 10px; margin-bottom: 8px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; }
     .coupon-perspective-bar.her { background: #fdf2f8; border-color: #fbcfe8; color: #be185d; }
     .coupon-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; padding: 0 2px; }
@@ -728,10 +783,10 @@
     body.dark-mode .orb-1 { background: #9d174d; }
     body.dark-mode .orb-2 { background: #5b21b6; }
     body.dark-mode .card, body.dark-mode .update-modal {
-      background: rgba(15, 23, 42, 0.94); border-color: rgba(244, 114, 182, 0.28); color: #f1f5f9;
+      background: rgba(15, 23, 42, 0.96); border-color: rgba(244, 114, 182, 0.28); color: #f1f5f9;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
     }
-    body.dark-mode .bottom-nav { background: rgba(15, 23, 42, 0.95); border-color: rgba(244, 114, 182, 0.3); }
+    body.dark-mode .bottom-nav { background: rgba(15, 23, 42, 0.96); border-color: rgba(244, 114, 182, 0.3); }
     body.dark-mode .nav-item { color: #94a3b8; }
     body.dark-mode .nav-item.active { background: rgba(236, 72, 153, 0.18); color: #f472b6; box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.4); }
     body.dark-mode input, body.dark-mode textarea, body.dark-mode select { background: #1e293b; border-color: #334155; color: #f8fafc; }
@@ -739,8 +794,9 @@
     body.dark-mode .meet-hero-card, body.dark-mode .meet-add-form, body.dark-mode .env-header-banner,
     body.dark-mode .shy-card, body.dark-mode .coupon-add-box, body.dark-mode .event-dashboard,
     body.dark-mode .global-packing-card, body.dark-mode .compose-letter-box, body.dark-mode .order-hist-drawer,
-    body.dark-mode .meet-setup-box, body.dark-mode .cal-quick-hist-box, body.dark-mode .travel-time-form {
-      background: rgba(30, 41, 59, 0.85); border-color: #334155;
+    body.dark-mode .meet-setup-box, body.dark-mode .cal-quick-hist-box, body.dark-mode .travel-time-form,
+    body.dark-mode .wheel-result-box {
+      background: rgba(30, 41, 59, 0.88); border-color: #334155; color: #f472b6;
     }
     body.dark-mode .time-unit, body.dark-mode .cal-day, body.dark-mode .meet-rec-card,
     body.dark-mode .dish-card, body.dark-mode .event-item, body.dark-mode .trip-card,
@@ -758,7 +814,6 @@
     body.dark-mode .blindbox-quote {
       color: #f8fafc;
     }
-    body.dark-mode .shop-pill { background: #1e293b; color: #fbbf24; border-color: #78350f; }
     body.dark-mode .shop-good-price { color: #fbbf24; }
     body.dark-mode .shop-good-foot { border-top-color: #334155; }
     body.dark-mode .sub-tab-btn, body.dark-mode .travel-cat-tabs, body.dark-mode .menu-cat-tabs,
@@ -774,6 +829,19 @@
     body.dark-mode .role-choice-btn.her-btn { background: #1e293b; border-color: #ec4899; }
     body.dark-mode .remember-role-label { background: #1e293b; border-color: #334155; color: #e2e8f0; }
     body.dark-mode .cap-letter-body { background-color: #0f172a; background-image: linear-gradient(to bottom, transparent 27px, #334155 28px); color: #e2e8f0; }
+    body.dark-mode .capsule-card.from-her.unlocked {
+      background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 100%);
+      border-color: #a855f7;
+    }
+    body.dark-mode .capsule-card.from-her.unlocked .cap-meta {
+      color: #d8b4fe;
+    }
+    body.dark-mode .about-ver-items {
+      color: #e2e8f0;
+    }
+    body.dark-mode .about-ver-date {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body class="">
@@ -781,7 +849,7 @@
   <div class="romantic-bg-layer"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
-  <div id="toastTip" class="">✨ 已进入她的视角</div>
+  <div id="toastTip" class="">✨ 已进入他的视角</div>
 
   <!-- 云端上传超时 / 失败重传提示条 -->
   <div id="cloudRetryBar" style="display: none;">
@@ -793,16 +861,18 @@
   <!-- 专属仪式感全屏动画舞台 -->
   <div id="fxStageOverlay" style="display:none;"></div>
 
-  <!-- V3.1.5 更新提示弹窗 -->
-  <div class="modal-mask" id="updateModalMask" style="display: none;">
-<div class="update-modal">
-      <span class="update-badge">✨ 交互优化 · V3.1.5</span>
-      <div class="update-title">商店回归右侧入口 · 保留居中弹窗展示</div>
+  <!-- V3.2 更新提示弹窗 -->
+  <div class="modal-mask" id="updateModalMask" style="display:none;">
+    <div class="update-modal">
+      <span class="update-badge">✨ 重大更新 · V3.2</span>
+      <div class="update-title">每日/长期任务、侧边三合一与幸运转盘</div>
       <ul class="update-list">
-        <li><strong>🏪 右侧入口 + 信箱同款居中弹窗</strong>：商店按钮重新固定在首页右侧边缘，点击后以与「🔔 信箱」完全一致的居中遮罩弹窗打开，兼具便捷与清晰浏览体验。</li>
-        <li><strong>📜 更新报告同步</strong>：已同步更新「关于」页与版本弹窗更新记录。</li>
+        <li><strong>📋 每日任务 &amp; 长期任务</strong>：商店管理发布任务支持区分「每日任务（每天可领一次）」与「长期任务（单次完成）」。</li>
+        <li><strong>🏪 商店与任务侧边分离</strong>：首页右侧独立展示「🏪 商店」「📋 任务」两个入口，均以居中弹窗清晰展示。</li>
+        <li><strong>🎡 新增幸运噜噜币转盘</strong>：首页右侧新增「🎡 转盘」，消耗 10 噜噜币即可抽奖一次，随机获得 1~20 个噜噜币。</li>
+        <li><strong>🛠️ 修复新增事件白屏 Bug</strong>：优化动画合成层与事件列表渲染，彻底解决部分手机浏览器新增事件时白屏的问题。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.1.5 体验 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.2 体验 💖</button>
     </div>
   </div>
 
@@ -818,18 +888,14 @@
     </div>
   </div>
 
-  <!-- V3.1.5 首页顶部【🏪 噜噜商店 / 噜妹商店】居中弹窗（与信箱展示形式一致） -->
+  <!-- V3.2【🏪 噜噜商店 / 噜妹商店】居中弹窗（纯商品兑换） -->
   <div class="modal-mask" id="shopModalMask" style="display: none;" onclick="if(event.target===this) closeShopModal()">
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div class="update-title" id="shopModalTitle" style="margin-bottom:0;">🏪 噜妹商店</div>
-        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">100</span></span>
+        <div class="update-title" id="shopModalTitle" style="margin-bottom:0;">🏪 噜噜商店</div>
+        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">49</span></span>
       </div>
       <div class="shop-modal-body">
-        <div>
-          <div class="shop-sec-title" id="shopTaskSecTitle">📋 他发布的任务（完成领噜噜币）</div>
-          <div id="shopModalTasksList" style="display:flex; flex-direction:column; gap:7px;"></div>
-        </div>
         <div>
           <div class="shop-sec-title" id="shopGoodsSecTitle">🎁 噜噜币兑换卡券</div>
           <div id="shopModalGoodsList" class="shop-goods-grid"></div>
@@ -838,10 +904,69 @@
       <button class="btn" style="margin-bottom:0;" onclick="closeShopModal()">关闭商店</button>
     </div>
   </div>
-   <!-- V3.1.5 首页右侧固定入口【🏪 噜噜商店 / 噜妹商店】（点击打开居中弹窗） -->
-  <div class="floating-shop-dock" id="floatingShopDock" style="display: none;">
-    <button class="floating-shop-tab" id="floatingShopTabBtn" onclick="openShopModal()">🏪 噜妹商店</button>
+
+  <!-- V3.2【📋 每日 / 长期任务】居中弹窗 -->
+  <div class="modal-mask" id="taskModalMask" style="display: none;" onclick="if(event.target===this) closeTaskModal()">
+    <div class="update-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="update-title" id="taskModalTitle" style="margin-bottom:0;">📋 她发布的任务</div>
+        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">49</span></span>
+      </div>
+      <div class="shop-modal-body">
+        <div>
+          <div class="shop-sec-title" id="dailyTaskSecTitle">📅 每日任务（每天可领一次）</div>
+          <div id="taskModalDailyList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+        <div>
+          <div class="shop-sec-title" id="longTaskSecTitle">🎯 长期任务（完成领币）</div>
+          <div id="taskModalLongList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+      </div>
+      <button class="btn" style="margin-bottom:0;" onclick="closeTaskModal()">关闭任务板</button>
+    </div>
   </div>
+
+  <!-- V3.2【🎡 随机噜噜币转盘】居中弹窗 -->
+  <div class="modal-mask" id="wheelModalMask" style="display:none;" onclick="if(event.target===this) closeWheelModal()">
+    <div class="update-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <div class="update-title" style="margin-bottom:0;">🎡 幸运噜噜币转盘</div>
+        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">49</span></span>
+      </div>
+      <div style="font-size:11.5px; color:#9ca3af; margin-bottom:8px;">每次消耗 10 噜噜币，随机奖励 1 ~ 20 个噜噜币 ✨</div>
+      <div class="wheel-stage">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer">▼</div>
+          <div class="wheel-disc" id="wheelSpinnerDisc">
+            <div class="wheel-seg-label" style="transform:rotate(18deg)">1~2</div>
+            <div class="wheel-seg-label" style="transform:rotate(54deg)">3~4</div>
+            <div class="wheel-seg-label" style="transform:rotate(90deg)">5~6</div>
+            <div class="wheel-seg-label" style="transform:rotate(126deg)">7~8</div>
+            <div class="wheel-seg-label" style="transform:rotate(162deg)">9~10</div>
+            <div class="wheel-seg-label" style="transform:rotate(198deg)">11~12</div>
+            <div class="wheel-seg-label" style="transform:rotate(234deg)">13~14</div>
+            <div class="wheel-seg-label" style="transform:rotate(270deg)">15~16</div>
+            <div class="wheel-seg-label" style="transform:rotate(306deg)">17~18</div>
+            <div class="wheel-seg-label" style="transform:rotate(342deg)">19~20</div>
+          </div>
+          <button class="wheel-center-hub" id="wheelHubBtn" onclick="spinCoinWheel()">GO<br><span style="font-size:9px; font-weight:700;">10币</span></button>
+        </div>
+        <div class="wheel-result-box" id="wheelResultBanner">点击转盘中心或下方按钮，试试今天的手气吧 🍀</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" style="width:32%; margin-bottom:0;" onclick="closeWheelModal()">关闭</button>
+        <button class="btn" id="wheelSpinBtn" style="flex:1; margin-bottom:0;" onclick="spinCoinWheel()">🎡 10 币抽一次 (奖1~20)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- V3.2 首页右侧固定三入口（商店 / 任务 / 转盘） -->
+  <div class="floating-side-dock" id="floatingSideDock" style="display: none;">
+    <button class="floating-side-tab tab-shop" id="floatingShopTabBtn" onclick="openShopModal()">🏪 噜噜商店</button>
+    <button class="floating-side-tab tab-task" id="floatingTaskTabBtn" onclick="openTaskModal()">📋 任务</button>
+    <button class="floating-side-tab tab-wheel" id="floatingWheelTabBtn" onclick="openWheelModal()">🎡 转盘</button>
+  </div>
+
   <!-- 【🎲 编辑情话盲盒】弹窗 -->
   <div class="modal-mask" id="quoteEditModalMask" style="display:none;" onclick="if(event.target===this) closeQuoteEditModal()">
     <div class="update-modal">
@@ -949,7 +1074,7 @@
 
   <!-- 状态 3：双视角选择 -->
   <div class="card role-select-card" id="roleSelectView" style="display: none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.1.5</div>
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.2</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、发券身份与商店体验</div>
     <div class="role-btn-grid">
@@ -1018,15 +1143,15 @@
     <div class="shy-card">
       <div class="shy-top-row">
         <span class="shy-title">💓 害羞值</span>
-        <span class="shy-val-pill"><span id="shyValueNum">18</span> / 100</span>
+        <span class="shy-val-pill"><span id="shyValueNum">100</span> / 100</span>
       </div>
       <div class="shy-bar-row">
         <div class="shy-bar-bg">
-          <div class="shy-bar-fill" id="shyBarFill" style="width: 18%;"></div>
+          <div class="shy-bar-fill" id="shyBarFill" style="width: 100%;"></div>
         </div>
         <button class="shy-heart-btn" onclick="triggerShyHeart()" title="点击增加 10~20 点害羞值">💓</button>
       </div>
-      <div class="shy-hint" id="shyHintText">点一点爱心，每次随机增加 10~20 点害羞值，满 100 提醒他 ✨</div>
+      <div class="shy-hint" id="shyHintText">💓 害羞值已爆表！已发送「他想要了」到她的信箱（再点一次重新积攒）</div>
     </div>
 
     <div class="env-header-banner">
@@ -1090,24 +1215,24 @@
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
-          🛠️ <strong>本地打包导出 (V3.1.5)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
+          🛠️ <strong>本地打包导出 (V3.2)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
         </p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.1.5)】</button>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.2)】</button>
         <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 导航 3：🏠 首页（顶部栏新增【🏪 商店】入口） ==================== -->
+  <!-- ==================== 导航 3：🏠 首页 ==================== -->
   <div class="card" id="tabHomeView" style="display: none;">
     <div class="top-bar-row">
-      <span class="role-pill her" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♀️ 她</span>
+      <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()" title="切换暗色/亮色模式">☀️</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.1.5 更新说明">V3.1.5</span>
+      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.2 更新说明">V3.2</span>
       <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 已同步</div>
       <button class="inbox-pill" id="inboxOpenBtn" onclick="openInboxModal()" title="查看专属更新信箱">
         🔔 信箱
-        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">29</span>
+        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">91</span>
       </button>
     </div>
 
@@ -1141,17 +1266,17 @@
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
         <div class="time-unit"><span class="time-num" id="tDays">262</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">13</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">46</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">03</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">17</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">45</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">42</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">8</span><span class="time-txt">月</span></div>
         <div class="time-unit"><span class="time-num" id="tyDays">17</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">13</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">46</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">03</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">17</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">45</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">42</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1180,15 +1305,15 @@
   </div>
 
   <!-- ==================== 导航 4：🎁 约定 ==================== -->
-  <div class="card" id="tabPromiseView" style="display:none;">
+  <div class="card" id="tabPromiseView" style="display: none;">
     <div class="badge promise-top-badge">🎁 我们的甜蜜约定</div>
 
     <div class="sub-tabs">
       <button class="sub-tab-btn active" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">
-        🎟️ 兑换券(<span id="couponAvailCount">23</span>)
+        🎟️ 兑换券(<span id="couponAvailCount">24</span>)
       </button>
       <button class="sub-tab-btn" id="subTabEventBtn" onclick="switchPromiseSubTab('event')">
-        ✨ 事件(<span id="eventDoneRatio">49/103</span>)
+        ✨ 事件(<span id="eventDoneRatio">50/104</span>)
       </button>
       <button class="sub-tab-btn" id="subTabShopMgrBtn" onclick="switchPromiseSubTab('shopmgr')">
         🏪 商店管理
@@ -1198,8 +1323,8 @@
     <!-- 子面板 A：恋爱兑换券 -->
     <div id="subPanelCoupon" class="subpanel-fade">
       <div class="coupon-add-box">
-        <div class="coupon-perspective-bar her" id="couponPerspectiveBar">
-          <span id="couponPerspectiveText">♀️ 当前视角：她发券给他</span>
+        <div class="coupon-perspective-bar" id="couponPerspectiveBar">
+          <span id="couponPerspectiveText">♂️ 当前视角：他发券给她</span>
           <span style="font-size:10.5px; opacity:0.8;">专属发券</span>
         </div>
         <input type="text" id="newCouponInput" placeholder="特权券名称，如：周末专属按摩券...">
@@ -1212,7 +1337,7 @@
       <div class="coupon-toolbar">
         <div class="coupon-ctrl-group">
           <button class="coupon-mini-ctrl purple" id="couponSortBtn" onclick="cycleCouponSort()">↕️ 时间新→旧</button>
-          <button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">🗂️ 大图标</button>
+          <button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">📋 精简行</button>
         </div>
         <div class="coupon-ctrl-group">
           <button class="coupon-mini-ctrl" id="couponMaskToggleBtn" onclick="toggleCouponMask()">🙈 隐藏</button>
@@ -1220,7 +1345,7 @@
         </div>
       </div>
 
-      <div class="coupon-grid" id="couponListContainer"></div>
+      <div class="coupon-grid list-mode" id="couponListContainer"></div>
     </div>
 
     <!-- 子面板 B：专属事件 -->
@@ -1228,7 +1353,7 @@
       <div class="event-dashboard">
         <div class="event-dash-row">
           <span>💖 共同愿望达成进度</span>
-          <span id="eventPercentText" style="color:#db2777;">49/103 (48%)</span>
+          <span id="eventPercentText" style="color:#db2777;">50/104 (48%)</span>
         </div>
         <div class="event-progress-bar" style="margin-bottom:0;">
           <div class="event-progress-fill" id="eventProgressFill" style="width: 48%;"></div>
@@ -1237,7 +1362,7 @@
 
       <div class="event-add-row">
         <input type="text" id="newEventInput" placeholder="添加新事件，如：一起去武汉看樱花...">
-        <button class="event-add-btn" onclick="addCustomEvent()">+ 添加</button>
+        <button class="event-add-btn" type="button" onclick="addCustomEvent()">+ 添加</button>
       </div>
 
       <div class="event-toolbar">
@@ -1248,10 +1373,14 @@
       <div class="event-list" id="eventListContainer"></div>
     </div>
 
-    <!-- 子面板 C：商店管理 -->
+    <!-- 子面板 C（V3.2 升级）：商店管理（每日任务 / 长期任务 + 上架兑换卡券） -->
     <div id="subPanelShopMgr" style="display:none; text-align:left;">
       <div class="coupon-add-box">
-        <div class="compose-row-label" id="mgrTaskLabel">📋 发布给他的任务（完成得噜噜币）</div>
+        <div class="compose-row-label" id="mgrTaskLabel">📋 发布给她的任务（完成得噜噜币）</div>
+        <select id="newShopTaskType">
+          <option value="daily">📅 每日任务（每天可完成领币一次）</option>
+          <option value="long">🎯 长期任务（单次完成领币）</option>
+        </select>
         <div class="meet-form-row-date" style="margin-bottom:8px;">
           <input type="text" id="newShopTaskTitle" placeholder="任务内容，如：早睡打卡 / 夸我三句">
           <input type="number" id="newShopTaskCoins" min="1" max="9999" value="10" placeholder="噜噜币">
@@ -1260,7 +1389,7 @@
       </div>
 
       <div class="coupon-add-box">
-        <div class="compose-row-label" id="mgrGoodLabel">🎁 上架他可用噜噜币兑换的卡券</div>
+        <div class="compose-row-label" id="mgrGoodLabel">🎁 上架她可用噜噜币兑换的卡券</div>
         <div class="meet-form-row-date" style="margin-bottom:8px;">
           <input type="text" id="newShopGoodName" placeholder="卡券名称，如：奶茶免单券">
           <input type="number" id="newShopGoodPrice" min="1" max="9999" value="20" placeholder="所需币">
@@ -1273,21 +1402,21 @@
 
       <div class="section-head">
         <span>📋 我发布的任务</span>
-        <span class="section-pill" id="mgrTaskCount">0 条</span>
+        <span class="section-pill" id="mgrTaskCount">3 条</span>
       </div>
-      <div id="mgrTasksList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px; max-height:150px; overflow-y:auto;"></div>
+      <div id="mgrTasksList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px; max-height:170px; overflow-y:auto;"></div>
 
       <div class="section-head">
         <span>🎁 我上架的兑换卡券</span>
-        <span class="section-pill" id="mgrGoodCount">0 件</span>
+        <span class="section-pill" id="mgrGoodCount">13 件</span>
       </div>
       <div id="mgrGoodsList" class="shop-goods-grid" style="max-height:220px; overflow-y:auto;"></div>
     </div>
   </div>
 
   <!-- ==================== 导航 5：✈️ 旅行 ==================== -->
-  <div class="card" id="tabTravelView" style="display:none;">
-    <div id="travelHomeStage">
+  <div class="card" id="tabTravelView" style="display: none;">
+    <div id="travelHomeStage" style="display: block;">
       <div class="global-packing-card">
         <div class="global-packing-head" onclick="toggleGlobalPackingBody()">
           <div class="global-packing-title">🎒 旅行必带物品清单</div>
@@ -1395,11 +1524,11 @@
   </div>
 
   <!-- ==================== 导航 6：🍽️ 菜单 ==================== -->
-  <div class="card" id="tabMenuView" style="display:none;">
+  <div class="card" id="tabMenuView" style="display: none;">
     <div class="env-header-banner">
       <div>
         <div class="env-banner-title">🍽️ 专属私房菜单</div>
-        <div class="env-banner-sub" id="menuHeaderSub">选好想吃的菜，一键通知他来做菜</div>
+        <div class="env-banner-sub" id="menuHeaderSub">选好想吃的菜，一键通知她来做菜</div>
       </div>
       <div class="menu-head-btns">
         <button class="menu-hist-btn" id="toggleOrderHistBtn" onclick="toggleOrderHistDrawer()">📜 记录</button>
@@ -1457,17 +1586,17 @@
         <div class="menu-cart-left" onclick="toggleCartDetailDrawer()">
           <div class="cart-icon-wrap">
             🛒
-            <span class="cart-badge-num" id="todayOrderCount">0</span>
+            <span class="cart-badge-num" id="todayOrderCount" style="display: none;">0</span>
           </div>
           <div class="cart-summary-txt" id="cartSummaryText">购物车空空的，点右侧 + 选菜</div>
         </div>
-        <button class="cart-submit-btn" id="confirmOrderBtn" onclick="confirmTodayOrder()">通知他做菜</button>
+        <button class="cart-submit-btn" id="confirmOrderBtn" onclick="confirmTodayOrder()">通知她做菜</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== 导航 7：ℹ️ 关于 ==================== -->
-  <div class="card" id="tabAboutView" style="display:none;">
+  <div class="card" id="tabAboutView" style="display: none;">
     <div class="badge">ℹ️ 关于 · DWLapp 版本历程</div>
     <p style="font-size:12px; color:#9ca3af; margin:8px 0 6px;">端到端加密 · 苏州 ↔ 武汉 专属纪念空间</p>
     <div class="about-list" id="aboutVersionList"></div>
@@ -1511,8 +1640,8 @@
       </div>
     </div>
     <div class="role-selector">
-      <div class="role-chip" id="noteRoleHim" onclick="selectRole(this, '他的悄悄话')">♂️ 他的悄悄话</div>
-      <div class="role-chip active" id="noteRoleHer" onclick="selectRole(this, '她的悄悄话')">♀️ 她的悄悄话</div>
+      <div class="role-chip active" id="noteRoleHim" onclick="selectRole(this, '他的悄悄话')">♂️ 他的悄悄话</div>
+      <div class="role-chip" id="noteRoleHer" onclick="selectRole(this, '她的悄悄话')">♀️ 她的悄悄话</div>
       <div class="role-chip" id="noteRoleBoth" onclick="selectRole(this, '共同印记')">💑 共同印记</div>
     </div>
     <textarea id="noteInput" rows="2" placeholder="写下这一天想对彼此说的话、车票信息或心情..."></textarea>
@@ -1532,7 +1661,7 @@
     <button class="nav-item" id="navBtnAbout" onclick="switchMainTab('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">关于</span></button>
   </nav>
 <script>
-    const APP_VERSION = '3.1.5';
+    const APP_VERSION = '3.2';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -1545,7 +1674,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "3IAzDL+uaz52uoIgmPEcD0C2gk1/HeqsHa/Fg1gpE0rjhJdjidBinYOOZX8MdMBXczTK9uxTuZJeCtddhYrMVpA=";
+    const ENCRYPTED_BUNDLE = "WpTFdFd8/PNK/3lKDhyoh7zs6JxKqJZMLgeBpX7Z0yhtdKRhJkVjeWSacsXA6jycUIE/98iM1Iduk8obSrMPGnA=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
@@ -1584,7 +1713,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_1_5';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_2';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -1595,8 +1724,18 @@
     let timeCapsules = [];
     const DEFAULT_COUPONS = [];
 
-    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.1.5 全量保留） ==========
+    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.2 全量保留） ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V3.2',
+        date: '2026-11-29',
+        items: [
+          '商店管理发布任务支持区分「每日任务（每天可领币一次）」与「长期任务（单次完成领币）」',
+          '首页右侧将「🏪 商店」与「📋 任务」独立拆分展示，均以居中弹窗清晰呈现',
+          '首页右侧新增「🎡 随机噜噜币转盘」，每次消耗 10 噜噜币，随机奖励 1 ~ 20 个噜噜币',
+          '修复部分手机浏览器在新增专属事件时因动画合成层冲突导致的白屏 Bug'
+        ]
+      },
       {
         ver: 'V3.1.5',
         date: '2026-11-29',
@@ -1844,10 +1983,10 @@
       const shopName = isHer ? '噜妹商店' : '噜噜商店';
       const tabBtn = document.getElementById('floatingShopTabBtn');
       const shopTitle = document.getElementById('shopModalTitle');
-      const shopTaskSec = document.getElementById('shopTaskSecTitle');
+      const taskTitle = document.getElementById('taskModalTitle');
       if (tabBtn) tabBtn.textContent = `🏪 ${shopName}`;
       if (shopTitle) shopTitle.textContent = `🏪 ${shopName}`;
-      if (shopTaskSec) shopTaskSec.textContent = `📋 ${partner}发布的任务（完成领噜噜币）`;
+      if (taskTitle) taskTitle.textContent = `📋 ${partner}发布的任务`;
 
       const menuSub = document.getElementById('menuHeaderSub');
       const orderBtn = document.getElementById('confirmOrderBtn');
@@ -1868,13 +2007,17 @@
       updateInboxBadge();
       renderShyUI();
       renderShopModal();
+      renderTaskModal();
+      renderWheelCoins();
     }
 
     function openRoleSwitcher() {
       const chk = document.getElementById('rememberRoleChk');
       if (chk) chk.checked = localStorage.getItem(REMEMBER_ROLE_KEY) === '1';
       closeShopModal();
-      const dock = document.getElementById('floatingShopDock');
+      closeTaskModal();
+      closeWheelModal();
+      const dock = document.getElementById('floatingSideDock');
       if (dock) dock.style.display = 'none';
       [
         'tabMeetView', 'tabEnvelopeView', 'tabHomeView', 'tabPromiseView',
@@ -1919,6 +2062,8 @@
       saveShopCoins(coinsObj, false);
 
       renderShopModal();
+      renderTaskModal();
+      renderWheelCoins();
       openInboxModal();
       spawnFxParticles(['🪙', '🎁', '💖', '✨']);
       showToast('🎉 成功领取 100 噜噜币！已存入噜妹商店');
@@ -1974,12 +2119,12 @@
     }
 
     function ensureVersionBroadcast() {
-      // V3.1.5 公共更新公告（双端可见）
+      // V3.2 公共更新公告（双端可见）
       recordInboxEvent(
         '📢 系统公告',
-        `空间已升级至 V${APP_VERSION}：商店入口已回归首页右侧，点击即开与信箱同款的居中弹窗 ✨`,
+        `空间已升级至 V${APP_VERSION}：任务支持每日/长期分类，右侧独立展示商店、任务与幸运转盘 ✨`,
         'all',
-        3150000000001
+        3200000000001
       );
       // V3.1.1 女视角专属 100 噜噜币补偿邮件（保留未领取入口）
       recordInboxEvent(
@@ -2123,7 +2268,7 @@
       pushToCloud();
     }
 
-    // ========== 噜噜币 & 商店管理 & 首页居中商店弹窗引擎 ==========
+    // ========== V3.2 噜噜币、每日/长期任务、独立商店弹窗 & 幸运转盘引擎 ==========
     function getShopCoins() {
       try {
         const raw = JSON.parse(localStorage.getItem(SHOP_COINS_KEY) || '{}');
@@ -2143,29 +2288,40 @@
     function getShopGoods() { try { return JSON.parse(localStorage.getItem(SHOP_GOODS_KEY) || '[]'); } catch (e) { return []; } }
     function saveShopGoods(list, syncCloud = true) { localStorage.setItem(SHOP_GOODS_KEY, JSON.stringify(list)); if (syncCloud) pushToCloud(); }
 
+    function isTaskDoneForToday(task) {
+      if (!task) return false;
+      if (task.type === 'daily') return task.lastDoneDate === getTodayStr();
+      return Boolean(task.done);
+    }
+
     function addShopTask() {
+      const typeSel = document.getElementById('newShopTaskType');
       const titleInput = document.getElementById('newShopTaskTitle');
       const coinInput = document.getElementById('newShopTaskCoins');
+      const taskType = (typeSel && typeSel.value === 'daily') ? 'daily' : 'long';
       const title = titleInput.value.trim();
       const coins = Math.max(1, parseInt(coinInput.value, 10) || 10);
       if (!title) return alert('请先输入任务内容哦~');
 
+      const typeLabel = taskType === 'daily' ? '每日任务' : '长期任务';
       const list = getShopTasks();
       list.unshift({
         id: Date.now() * 100 + Math.floor(Math.random() * 100),
         creator: activeUserRole,
         target: getPartnerRole(),
+        type: taskType,
         title,
         coins,
         done: false,
+        lastDoneDate: '',
         doneAt: '',
         createdAt: getTodayStr()
       });
-      recordInboxEvent('🪙 新任务发布', `${getMyName()}发布了新任务「${title}」，完成可得 ${coins} 噜噜币`);
+      recordInboxEvent('🪙 新任务发布', `${getMyName()}发布了【${typeLabel}】「${title}」，完成可得 ${coins} 噜噜币`);
       saveShopTasks(list, true);
       titleInput.value = '';
       renderShopMgr();
-      showToast(`🪙 已发布给${getPartnerName()}的任务（奖励 ${coins} 币）`);
+      showToast(`🪙 已发布${typeLabel}（奖励 ${coins} 币）`);
     }
 
     function deleteShopTask(id) {
@@ -2224,15 +2380,25 @@
         if (myTasks.length === 0) {
           tList.innerHTML = `<div class="empty-notes" style="padding:10px 0;">还没有发布给${getPartnerName()}的任务 🪙</div>`;
         } else {
-          tList.innerHTML = myTasks.map(t => `
-            <div class="shop-item-card">
-              <div class="shop-item-info">
-                <div class="shop-item-name">${escapeHtml(t.title)}</div>
-                <div class="shop-item-sub">🪙 +${t.coins} 噜噜币 · ${t.done ? `✅ ${getPartnerName()}已完成` : '⏳ 待完成'}</div>
+          tList.innerHTML = myTasks.map(t => {
+            const isDaily = t.type === 'daily';
+            const doneNow = isTaskDoneForToday(t);
+            const tagHtml = isDaily
+              ? `<span class="task-type-tag daily">每日</span>`
+              : `<span class="task-type-tag long">长期</span>`;
+            const statusTxt = isDaily
+              ? (doneNow ? `✅ ${getPartnerName()}今日已完成` : '⏳ 今日待完成')
+              : (doneNow ? `✅ ${getPartnerName()}已完成` : '⏳ 待完成');
+            return `
+              <div class="shop-item-card">
+                <div class="shop-item-info">
+                  <div class="shop-item-name">${tagHtml}<span>${escapeHtml(t.title)}</span></div>
+                  <div class="shop-item-sub">🪙 +${t.coins} 噜噜币 · ${statusTxt}</div>
+                </div>
+                <span class="note-del" onclick="deleteShopTask(${t.id})" title="删除">✕</span>
               </div>
-              <span class="note-del" onclick="deleteShopTask(${t.id})" title="删除">✕</span>
-            </div>
-          `).join('');
+            `;
+          }).join('');
         }
       }
 
@@ -2259,6 +2425,7 @@
       }
     }
 
+    // 1. 商店弹窗（纯商品兑换）
     function openShopModal() {
       renderShopModal();
       const mask = document.getElementById('shopModalMask');
@@ -2275,34 +2442,12 @@
       const balEl = document.getElementById('myCoinBalance');
       if (balEl) balEl.textContent = String(coins);
 
-      const tasksForMe = getShopTasks().filter(t => t.target === activeUserRole);
       const goodsForMe = getShopGoods().filter(g => g.target === activeUserRole);
-
-      const tWrap = document.getElementById('shopModalTasksList');
       const gWrap = document.getElementById('shopModalGoodsList');
-
-      if (tWrap) {
-        if (tasksForMe.length === 0) {
-          tWrap.innerHTML = `<div class="empty-notes" style="padding:8px 0;">${getPartnerName()}还没有给你发布任务哦~</div>`;
-        } else {
-          tWrap.innerHTML = tasksForMe.map(t => `
-            <div class="shop-item-card">
-              <div class="shop-item-info">
-                <div class="shop-item-name">${escapeHtml(t.title)}</div>
-                <div class="shop-item-sub">奖励：🪙 +${t.coins} 噜噜币</div>
-              </div>
-              ${t.done
-                ? `<button class="shop-buy-btn done" disabled>已领取</button>`
-                : `<button class="shop-buy-btn" onclick="completeShopTask(${t.id})">完成领币</button>`
-              }
-            </div>
-          `).join('');
-        }
-      }
 
       if (gWrap) {
         if (goodsForMe.length === 0) {
-          gWrap.innerHTML = `<div class="empty-notes" style="grid-column:1 / -1; padding:8px 0;">${getPartnerName()}还没有上架可兑换卡券~</div>`;
+          gWrap.innerHTML = `<div class="empty-notes" style="grid-column:1 / -1; padding:14px 0;">${getPartnerName()}还没有上架可兑换卡券~</div>`;
         } else {
           gWrap.innerHTML = goodsForMe.map(g => `
             <div class="shop-good-card">
@@ -2320,22 +2465,85 @@
       }
     }
 
+    // 2. 任务弹窗（每日任务 + 长期任务）
+    function openTaskModal() {
+      renderTaskModal();
+      const mask = document.getElementById('taskModalMask');
+      if (mask) mask.style.display = 'flex';
+    }
+
+    function closeTaskModal() {
+      const mask = document.getElementById('taskModalMask');
+      if (mask) mask.style.display = 'none';
+    }
+
+    function renderTaskModal() {
+      const coins = getShopCoins()[activeUserRole] || 0;
+      const balEl = document.getElementById('taskCoinBalance');
+      if (balEl) balEl.textContent = String(coins);
+
+      const tasksForMe = getShopTasks().filter(t => t.target === activeUserRole);
+      const dailyList = tasksForMe.filter(t => t.type === 'daily');
+      const longList = tasksForMe.filter(t => t.type !== 'daily');
+
+      const dWrap = document.getElementById('taskModalDailyList');
+      const lWrap = document.getElementById('taskModalLongList');
+
+      const renderTaskCard = (t) => {
+        const doneNow = isTaskDoneForToday(t);
+        const btnDoneTxt = t.type === 'daily' ? '今日已领' : '已领取';
+        return `
+          <div class="shop-item-card">
+            <div class="shop-item-info">
+              <div class="shop-item-name">${escapeHtml(t.title)}</div>
+              <div class="shop-item-sub">奖励：🪙 +${t.coins} 噜噜币</div>
+            </div>
+            ${doneNow
+              ? `<button class="shop-buy-btn done" disabled>${btnDoneTxt}</button>`
+              : `<button class="shop-buy-btn" onclick="completeShopTask(${t.id})">完成领币</button>`
+            }
+          </div>
+        `;
+      };
+
+      if (dWrap) {
+        dWrap.innerHTML = dailyList.length === 0
+          ? `<div class="empty-notes" style="padding:8px 0;">${getPartnerName()}还没有发布每日任务哦~</div>`
+          : dailyList.map(renderTaskCard).join('');
+      }
+      if (lWrap) {
+        lWrap.innerHTML = longList.length === 0
+          ? `<div class="empty-notes" style="padding:8px 0;">${getPartnerName()}还没有发布长期任务哦~</div>`
+          : longList.map(renderTaskCard).join('');
+      }
+    }
+
     function completeShopTask(taskId) {
       const tasks = getShopTasks();
       const target = tasks.find(t => t.id === taskId && t.target === activeUserRole);
-      if (!target || target.done) return;
+      if (!target || isTaskDoneForToday(target)) return;
       if (!confirm(`确认已完成任务「${target.title}」并领取 ${target.coins} 噜噜币吗？`)) return;
 
-      target.done = true;
-      target.doneAt = getTodayStr();
+      const today = getTodayStr();
+      if (target.type === 'daily') {
+        target.lastDoneDate = today;
+        target.doneAt = today;
+      } else {
+        target.done = true;
+        target.doneAt = today;
+      }
+
       const coinsObj = getShopCoins();
       coinsObj[activeUserRole] = (coinsObj[activeUserRole] || 0) + Number(target.coins || 0);
 
       saveShopTasks(tasks, false);
       saveShopCoins(coinsObj, false);
-      recordInboxEvent('🪙 任务完成', `${getMyName()}完成了任务「${target.title}」，获得 ${target.coins} 噜噜币`);
+      const tType = target.type === 'daily' ? '每日任务' : '长期任务';
+      recordInboxEvent('🪙 任务完成', `${getMyName()}完成了${tType}「${target.title}」，获得 ${target.coins} 噜噜币`);
       pushToCloud();
+      renderTaskModal();
       renderShopModal();
+      renderWheelCoins();
       spawnFxParticles(['🪙', '✨', '💖', '🎉']);
       showToast(`🪙 恭喜获得 +${target.coins} 噜噜币！`);
     }
@@ -2365,9 +2573,93 @@
       recordInboxEvent('🏪 商店兑换', `${getMyName()}花费 ${good.price} 噜噜币兑换了「${good.name}」`);
       pushToCloud();
       renderShopModal();
+      renderTaskModal();
+      renderWheelCoins();
       renderCouponsList();
       spawnFxParticles(['🎁', '🎟️', '🪙', '💖']);
       showToast(`🎉 兑换成功！「${good.name}」已存入约定兑换券`);
+    }
+
+    // 3. 随机噜噜币转盘弹窗（10 币一次，随机奖励 1 ~ 20 币）
+    let isWheelSpinning = false;
+    let wheelCurrentDeg = 0;
+
+    function renderWheelCoins() {
+      const coins = getShopCoins()[activeUserRole] || 0;
+      const el = document.getElementById('wheelCoinBalance');
+      if (el) el.textContent = String(coins);
+    }
+
+    function openWheelModal() {
+      renderWheelCoins();
+      const banner = document.getElementById('wheelResultBanner');
+      if (banner && !isWheelSpinning) {
+        banner.textContent = '点击转盘中心或下方按钮，试试今天的手气吧 🍀';
+      }
+      const mask = document.getElementById('wheelModalMask');
+      if (mask) mask.style.display = 'flex';
+    }
+
+    function closeWheelModal() {
+      if (isWheelSpinning) return showToast('🎡 转盘正在旋转中，请稍候...');
+      const mask = document.getElementById('wheelModalMask');
+      if (mask) mask.style.display = 'none';
+    }
+
+    function spinCoinWheel() {
+      if (isWheelSpinning) return;
+      const coinsObj = getShopCoins();
+      const myCoins = Number(coinsObj[activeUserRole] || 0);
+      if (myCoins < 10) {
+        return showToast(`🪙 噜噜币不足 10 个（当前 ${myCoins}），先去完成任务领币吧~`);
+      }
+
+      isWheelSpinning = true;
+      coinsObj[activeUserRole] = myCoins - 10;
+      saveShopCoins(coinsObj, false);
+      renderWheelCoins();
+      renderShopModal();
+      renderTaskModal();
+
+      const spinBtn = document.getElementById('wheelSpinBtn');
+      const hubBtn = document.getElementById('wheelHubBtn');
+      const banner = document.getElementById('wheelResultBanner');
+      const disc = document.getElementById('wheelSpinnerDisc');
+      if (spinBtn) spinBtn.disabled = true;
+      if (hubBtn) hubBtn.disabled = true;
+      if (banner) banner.textContent = '🎡 幸运转盘旋转中，祝你好运...';
+
+      const reward = 1 + Math.floor(Math.random() * 20); // 1 ~ 20 随机
+      const segIdx = Math.floor((reward - 1) / 2);       // 0 ~ 9 对应 10 个扇区
+      const segCenterAngle = segIdx * 36 + 18;
+      const targetMod = (360 - segCenterAngle + 360) % 360;
+      const curMod = ((wheelCurrentDeg % 360) + 360) % 360;
+      const delta = (targetMod - curMod + 360) % 360;
+      wheelCurrentDeg += 1800 + delta; // 至少转 5 圈
+
+      if (disc) disc.style.transform = `rotate(${wheelCurrentDeg}deg)`;
+
+      setTimeout(() => {
+        const latestCoins = getShopCoins();
+        latestCoins[activeUserRole] = Number(latestCoins[activeUserRole] || 0) + reward;
+        saveShopCoins(latestCoins, false);
+
+        const net = reward - 10;
+        const netTxt = net > 0 ? `净赚 +${net} 币！🎉` : (net === 0 ? '刚好回本！✨' : `小亏 ${Math.abs(net)} 币，再接再厉~`);
+        if (banner) banner.textContent = `🎉 恭喜抽中 ${reward} 噜噜币！（${netTxt}）`;
+
+        recordInboxEvent('🎡 幸运转盘', `${getMyName()}花 10 币玩转盘，抽中了 ${reward} 噜噜币`);
+        pushToCloud();
+        renderWheelCoins();
+        renderShopModal();
+        renderTaskModal();
+        if (reward >= 10) spawnFxParticles(['🪙', '🎉', '✨', '💖']);
+        showToast(`🎡 抽中 ${reward} 噜噜币！`);
+
+        isWheelSpinning = false;
+        if (spinBtn) spinBtn.disabled = false;
+        if (hubBtn) hubBtn.disabled = false;
+      }, 3250);
     }
 
     // ========== 原生高精度农历与生日识别引擎 ==========
@@ -2844,6 +3136,8 @@
             updateHeartHintsUI();
             renderShyUI();
             renderShopModal();
+            renderTaskModal();
+            renderWheelCoins();
             renderCalendar();
             updateCityProgress();
             updatePromiseCounters();
@@ -2876,7 +3170,7 @@
         }
       }
     }
-// ========== 可滑动七栏导航切换控制 ==========
+// ========== 可滑动七栏导航切换控制（V3.2 联动右侧商店/任务/转盘三入口） ==========
     let currentMainTab = 'home';
 
     function switchMainTab(tabName) {
@@ -2915,9 +3209,14 @@
 
       const noteEl = document.getElementById('noteView');
       if (noteEl) noteEl.style.display = 'none';
-      const shopDock = document.getElementById('floatingShopDock');
-      if (shopDock) shopDock.style.display = (tabName === 'home') ? 'flex' : 'none';
-      if (tabName !== 'home') closeShopModal();
+
+      const sideDock = document.getElementById('floatingSideDock');
+      if (sideDock) sideDock.style.display = (tabName === 'home') ? 'flex' : 'none';
+      if (tabName !== 'home') {
+        closeShopModal();
+        closeTaskModal();
+        if (!isWheelSpinning) closeWheelModal();
+      }
 
       if (tabName === 'meet') {
         if (!document.getElementById('meetHistDate').value) {
@@ -2931,6 +3230,8 @@
         updateInboxBadge();
         updateHeartHintsUI();
         renderShopModal();
+        renderTaskModal();
+        renderWheelCoins();
       } else if (tabName === 'envelope') {
         renderShyUI();
         renderCapsulesList();
@@ -4323,7 +4624,7 @@
     document.getElementById('newCouponInput').addEventListener('keypress', e => { if (e.key === 'Enter') addCustomCoupon(); });
     document.getElementById('newCouponDescInput').addEventListener('keypress', e => { if (e.key === 'Enter') addCustomCoupon(); });
 
-    // ========== ✨ 专属事件清单 ==========
+    // ========== ✨ 专属事件清单（V3.2 修复部分手机浏览器新增事件白屏 Bug） ==========
     let eventCollapsed = localStorage.getItem(EVENT_COLLAPSED_KEY) === '1';
 
     function applyEventCollapseUI() {
@@ -4337,11 +4638,22 @@
       eventCollapsed = !eventCollapsed;
       localStorage.setItem(EVENT_COLLAPSED_KEY, eventCollapsed ? '1' : '0');
       applyEventCollapseUI();
-      if (!eventCollapsed) triggerElAnim(document.getElementById('eventListContainer'), 'subpanel-fade');
     }
 
-    function getAllEvents() { try { return JSON.parse(localStorage.getItem(EVENTS_STORAGE_KEY) || '[]'); } catch (e) { return []; } }
-    function saveAllEvents(list, syncCloud = true) { localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(list)); updatePromiseCounters(); if (syncCloud) pushToCloud(); }
+    function getAllEvents() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(EVENTS_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAllEvents(list, syncCloud = true) {
+      try { localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      updatePromiseCounters();
+      if (syncCloud) setTimeout(() => pushToCloud(), 80);
+    }
 
     function updatePromiseCounters() {
       const availCoupons = getAllCoupons().filter(c => !c.used).length;
@@ -4349,7 +4661,7 @@
       if (cEl) cEl.textContent = availCoupons;
 
       const evList = getAllEvents();
-      const doneCount = evList.filter(item => item.done).length;
+      const doneCount = evList.filter(item => item && item.done).length;
       const total = evList.length;
       const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
 
@@ -4362,24 +4674,47 @@
     }
 
     function addCustomEvent() {
-      const input = document.getElementById('newEventInput');
-      const title = input.value.trim();
-      if (!title) return alert('先输入想一起完成的事件吧~');
-      const list = getAllEvents();
-      list.unshift({ id: Date.now(), title, done: false, createdAt: getTodayStr(), doneAt: '' });
-      recordInboxEvent('✨ 专属事件', `${getMyName()}新增共同愿望：${title}`);
-      saveAllEvents(list, true);
-      input.value = '';
-      if (eventCollapsed) { eventCollapsed = false; localStorage.setItem(EVENT_COLLAPSED_KEY, '0'); applyEventCollapseUI(); }
-      renderEventsList();
-      showToast(`✨ 已添加专属事件：${title}`);
+      try {
+        const input = document.getElementById('newEventInput');
+        if (!input) return;
+        const title = input.value.trim();
+        if (!title) return showToast('先输入想一起完成的事件吧~');
+
+        input.blur();
+        const list = getAllEvents();
+        list.unshift({
+          id: Date.now() * 100 + Math.floor(Math.random() * 100),
+          title,
+          done: false,
+          createdAt: getTodayStr(),
+          doneAt: ''
+        });
+        recordInboxEvent('✨ 专属事件', `${getMyName()}新增共同愿望：${title}`);
+        input.value = '';
+        if (eventCollapsed) {
+          eventCollapsed = false;
+          localStorage.setItem(EVENT_COLLAPSED_KEY, '0');
+          applyEventCollapseUI();
+        }
+        saveAllEvents(list, true);
+        renderEventsList();
+        showToast(`✨ 已添加专属事件：${title}`);
+      } catch (err) {
+        console.error('addCustomEvent error:', err);
+        showToast('⚠️ 添加失败，请重试');
+      }
     }
 
-    document.getElementById('newEventInput').addEventListener('keypress', e => { if (e.key === 'Enter') addCustomEvent(); });
+    document.getElementById('newEventInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCustomEvent();
+      }
+    });
 
     function toggleEventDone(eventId) {
       const list = getAllEvents();
-      const target = list.find(item => item.id === eventId);
+      const target = list.find(item => item && item.id === eventId);
       if (target) {
         const becomesDone = !target.done;
         target.done = becomesDone;
@@ -4393,7 +4728,7 @@
 
     function deleteEvent(eventId) {
       if (!confirm('确定要删除这条事件吗？')) return;
-      saveAllEvents(getAllEvents().filter(item => item.id !== eventId), true);
+      saveAllEvents(getAllEvents().filter(item => item && item.id !== eventId), true);
       renderEventsList();
       showToast('🗑️ 已删除该事件');
     }
@@ -4402,7 +4737,8 @@
       updatePromiseCounters();
       applyEventCollapseUI();
       const container = document.getElementById('eventListContainer');
-      const list = getAllEvents();
+      if (!container) return;
+      const list = getAllEvents().filter(Boolean);
       if (list.length === 0) {
         container.innerHTML = `<div class="empty-notes">还没有添加任何事件，写下你们的第一个约定吧 ✨</div>`;
         return;
@@ -4415,8 +4751,8 @@
         <div class="event-item ${item.done ? 'done' : ''}">
           <input type="checkbox" class="event-checkbox" ${item.done ? 'checked' : ''} onchange="toggleEventDone(${item.id})">
           <div class="event-content" onclick="toggleEventDone(${item.id})">
-            <div class="event-title">${escapeHtml(item.title)}</div>
-            <div class="event-sub">${item.done ? `✅ 完成于 ${item.doneAt}` : `⏳ 创建于 ${item.createdAt}`}</div>
+            <div class="event-title">${escapeHtml(item.title || '')}</div>
+            <div class="event-sub">${item.done ? `✅ 完成于 ${escapeHtml(item.doneAt || '')}` : `⏳ 创建于 ${escapeHtml(item.createdAt || '')}`}</div>
           </div>
           <span class="note-del" onclick="deleteEvent(${item.id})" title="删除">✕</span>
         </div>
@@ -4883,8 +5219,11 @@
     function openNoteView(dateStr) {
       selectedDateStr = dateStr;
       closeShopModal();
-      const shopDock = document.getElementById('floatingShopDock');
-      if (shopDock) shopDock.style.display = 'none';
+      closeTaskModal();
+      if (!isWheelSpinning) closeWheelModal();
+      const sideDock = document.getElementById('floatingSideDock');
+      if (sideDock) sideDock.style.display = 'none';
+
       const [y, m, d] = dateStr.split('-').map(Number);
       const lunar = getLunarInfo(y, m - 1, d);
       document.getElementById('selectedDateLabel').textContent = dateStr === '2026-03-12' ? `${dateStr} · 💖纪念日` : dateStr;
@@ -5022,8 +5361,8 @@
       if (clonedTitle) clonedTitle.textContent = '系统登录 · Portal';
 
       [
-        'cloudRetryBar', 'fxStageOverlay', 'updateModalMask', 'inboxModalMask', 'shopModalMask',
-        'floatingShopDock',
+        'cloudRetryBar', 'fxStageOverlay', 'updateModalMask', 'inboxModalMask',
+        'shopModalMask', 'taskModalMask', 'wheelModalMask', 'floatingSideDock',
         'quoteEditModalMask', 'couponEditModalMask', 'meetEditModalMask',
         'introOverlay', 'denyView', 'loginView', 'roleSelectView',
         'tabMeetView', 'tabEnvelopeView', 'tabHomeView', 'tabPromiseView',
@@ -5048,7 +5387,7 @@
       [
         'calYearSelect', 'calMonthSelect', 'calDaysGrid', 'meetHistoryList', 'capsuleListContainer',
         'couponListContainer', 'eventListContainer', 'mgrTasksList', 'mgrGoodsList',
-        'shopModalTasksList', 'shopModalGoodsList',
+        'shopModalGoodsList', 'taskModalDailyList', 'taskModalLongList',
         'tripCardsGrid', 'globalPackingListContainer', 'packingListContainer', 'travelListContainer',
         'dishListContainer', 'todayOrderPills', 'orderHistListContainer',
         'aboutVersionList', 'inboxListContainer', 'noteListContainer'
@@ -5075,7 +5414,7 @@
       const nfcUrl = `https://swdlink.github.io/DWLapp/?key=${NFC_KEY}`;
       const box = document.getElementById('nfcLinkBox');
       box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V3.1.5 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V3.2 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
     }
 
     // ========== 登录验证与端到端加密解锁 ==========
