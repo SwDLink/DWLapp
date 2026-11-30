@@ -64,7 +64,7 @@
       100% { transform: translate(20px, 25px) scale(1.1); }
     }
 
-    /* ========== 普通伪装登录页 / 门禁页专属极简样式 ========== */
+    /* ========== 普通伪装登录页 / 门禁页 / 指纹锁屏页专属极简样式 ========== */
     .card-plain {
       position: relative; z-index: 1;
       background: #ffffff; border: 1px solid #e5e7eb;
@@ -98,6 +98,20 @@
     }
     .btn-plain:hover { background: #1f2937; }
     .btn-plain:active { transform: scale(0.975); }
+    .btn-plain-sub {
+      display: block; width: 100%; padding: 9px; margin-top: 10px;
+      border: 1px solid #e5e7eb; border-radius: 9px; cursor: pointer;
+      background: #f9fafb; color: #4b5563;
+      font-size: 12.5px; font-weight: 600;
+    }
+    .btn-plain-sub:active { transform: scale(0.975); }
+    .bio-center-box { text-align: center; padding: 10px 0 18px; }
+    .bio-icon-circle {
+      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 12px;
+      background: #f3f4f6; border: 1.5px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+    }
     .plain-err {
       color: #dc2626; font-size: 12.5px; margin-bottom: 12px;
       background: #fef2f2; border: 1px solid #fecaca;
@@ -221,6 +235,7 @@
     .btn-green { background: #16a34a; box-shadow: none; }
     .btn-danger { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; box-shadow: none; }
     .btn-ghost { background: rgba(243, 244, 246, 0.85); color: #6b7280; font-size: 12px; padding: 10px; box-shadow: none; }
+    .btn-bio-on { background: linear-gradient(135deg, #f0fdf4, #dcfce7); color: #15803d; border: 1px solid #86efac; }
 
     /* ========== 轻提示 Toast ========== */
     #toastTip {
@@ -339,7 +354,7 @@
     }
     .floating-side-tab:active { transform: scale(0.94); }
 
-    /* ========== V3.4 菜单页左下角绝对/固定定位悬浮购物车 ========== */
+    /* ========== 菜单页左下角悬浮购物车 ========== */
     .floating-cart-fab {
       position: fixed; left: calc(16px + env(safe-area-inset-left)); bottom: calc(86px + env(safe-area-inset-bottom));
       z-index: 125; display: none; align-items: center; gap: 6px;
@@ -517,8 +532,8 @@
     .time-txt { display: block; font-size: 11px; color: #9ca3af; margin-top: 3px; }
     .timer-grid-ymd .time-txt { font-size: 10px; }
 
-    /* ========== 年/月下拉选择恋爱农历日历 ========== */
-    .cal-box { background: rgba(255, 255, 255, 0.84); border: 1px solid #f3e8ff; border-radius: 18px; padding: clamp(10px, 3vw, 14px); margin-bottom: 10px; user-select: none; }
+    /* ========== V3.5 左右滑动 + 下拉选择恋爱农历日历 ========== */
+    .cal-box { background: rgba(255, 255, 255, 0.84); border: 1px solid #f3e8ff; border-radius: 18px; padding: clamp(10px, 3vw, 14px); margin-bottom: 10px; user-select: none; touch-action: pan-y; overflow: hidden; }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
     .cal-select-group { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
     .cal-select { width: auto; height: 34px; margin-bottom: 0; padding: 0 8px; border-radius: 10px; border: 1.5px solid #fbcfe8; background: #fff; color: #374151; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -526,6 +541,10 @@
     .cal-today-btn:active { transform: scale(0.92); }
     .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 11px; color: #9ca3af; padding-bottom: 6px; font-weight: 600; border-bottom: 1px solid #fce7f3; margin-bottom: 6px; }
     .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-slide-next { animation: calSlideNext 0.26s var(--ease-spring); }
+    .cal-slide-prev { animation: calSlidePrev 0.26s var(--ease-spring); }
+    @keyframes calSlideNext { from { opacity: 0.25; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+    @keyframes calSlidePrev { from { opacity: 0.25; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
     .cal-day { min-height: 46px; border-radius: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #374151; cursor: pointer; position: relative; background: rgba(255, 255, 255, 0.72); transition: transform 0.16s var(--ease-spring), background 0.16s; padding: 3px 1px 6px; }
     .cal-day:active { transform: scale(0.9); background: #fce7f3; }
     .cal-day.empty { background: transparent; cursor: default; pointer-events: none; }
@@ -604,7 +623,7 @@
     .travel-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .travel-time-tag { display: inline-block; font-size: 10.5px; font-weight: 700; color: #7e22ce; background: #f3e8ff; padding: 2px 7px; border-radius: 6px; margin-top: 3px; }
 
-    /* ========== 菜单点菜页样式（V3.4 9分类 + 菜品编辑 + 悬浮购物车弹窗） ========== */
+    /* ========== 菜单点菜页样式 ========== */
     .menu-head-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .menu-hist-btn { background: #fff; color: #db2777; border: 1px solid #fbcfe8; padding: 7px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     .menu-cat-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 14px; padding: 5px; margin-bottom: 12px; }
@@ -690,7 +709,7 @@
     @keyframes letterUnfold { 0% { opacity: 0; transform: translateY(-10px) scaleY(0.84); } 100% { opacity: 1; transform: none; } }
     .cap-footer-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #fbcfe8; font-size: 11px; color: #9ca3af; }
 
-    /* ========== 导航【🎁 约定】三子栏（兑换券 / 事件 / 商店管理） ========== */
+    /* ========== 导航【🎁 约定】三子栏 ========== */
     .promise-top-badge { margin-bottom: 14px; }
     .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: transparent; margin-bottom: 14px; gap: 7px; }
     .sub-tab-btn { border: 1.5px solid #fbcfe8; background: #fdf2f8; padding: 9px 4px; border-radius: 13px; font-size: 12px; font-weight: 700; color: #6b7280; cursor: pointer; white-space: nowrap; }
@@ -846,6 +865,7 @@
       background: #334155; color: #f472b6;
     }
     body.dark-mode .btn-ghost { background: #1e293b; color: #cbd5e1; }
+    body.dark-mode .btn-bio-on { background: rgba(22, 163, 74, 0.2); color: #86efac; border-color: #166534; }
     body.dark-mode .theme-pill { background: #1e293b; color: #fde047; border-color: #475569; }
     body.dark-mode .role-choice-btn { background: #1e293b; border-color: #3b82f6; }
     body.dark-mode .role-choice-btn.her-btn { background: #1e293b; border-color: #ec4899; }
@@ -858,7 +878,7 @@
   <div class="romantic-bg-layer"></div>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
-  <div id="toastTip" class="">🛒 已加入购物车：鱼香肉丝</div>
+  <div id="toastTip"></div>
 
   <!-- 云端上传超时 / 失败重传提示条 -->
   <div id="cloudRetryBar" style="display: none;">
@@ -870,17 +890,16 @@
   <!-- 专属仪式感全屏动画舞台 -->
   <div id="fxStageOverlay" style="display:none;"></div>
 
-  <!-- V3.4 更新提示弹窗 -->
-  <div class="modal-mask" id="updateModalMask" style="display: none;">
+  <!-- V3.5 更新提示弹窗 -->
+  <div class="modal-mask" id="updateModalMask" style="display:none;">
     <div class="update-modal">
-      <span class="update-badge">✨ 菜单全面升级 · V3.4</span>
-      <div class="update-title">点菜备注、食材做法编辑与左下角悬浮购物车</div>
+      <span class="update-badge">✨ 安全与交互升级 · V3.5</span>
+      <div class="update-title">手机指纹/面容解锁 &amp; 日历左右滑动</div>
       <ul class="update-list">
-        <li><strong>🛒 左下角悬浮购物车</strong>：菜单页左下角固定展示购物车入口，点击查看已点菜品及点菜备注，一键通知对方做菜。</li>
-        <li><strong>✍️ 加购时填写点菜备注</strong>：点击菜品右侧 <strong>+</strong> 时可填写本次口味备注；录入菜单页原备注栏改为「所需食材」，且添菜后保持展开方便连续录入。</li>
-        <li><strong>🍽️ 分类扩容 &amp; 菜品编辑</strong>：新增「主食、汤、水果」三大分类；点击任意菜品即可编辑菜名、分类、所需食材、做法与备注。</li>
+        <li><strong>👆 本机指纹 / 面容解锁</strong>：首页底部新增生物识别开关，开启后每次碰一下 NFC 需先通过手机指纹或 Face ID 验证才可进入空间。</li>
+        <li><strong>📅 日历支持左右滑动</strong>：首页日历支持手机触屏左右滑动及鼠标拖拽切换月份，同时完整保留年/月下拉菜单。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.4 体验 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.5 体验 💖</button>
     </div>
   </div>
 
@@ -903,10 +922,10 @@
     </div>
   </div>
 
-  <!-- V3.4【🍽️ 点菜加购备注】弹窗（点击 + 时触发） -->
-  <div class="modal-mask" id="dishOrderNoteModalMask" style="display: none;" onclick="if(event.target===this) closeDishOrderNoteModal()">
+  <!-- 【🍽️ 点菜加购备注】弹窗 -->
+  <div class="modal-mask" id="dishOrderNoteModalMask" style="display:none;" onclick="if(event.target===this) closeDishOrderNoteModal()">
     <div class="update-modal">
-      <div class="update-title" id="orderNoteDishTitle">🍽️ 点菜：鱼香肉丝</div>
+      <div class="update-title" id="orderNoteDishTitle">🍽️ 添加点菜备注</div>
       <label class="modal-field-label" for="orderNoteInput">本次点菜备注（可选，不填可直接加购）</label>
       <input type="text" id="orderNoteInput" maxlength="40" placeholder="如：微辣、多放葱花、少糖去冰...">
       <div style="display:flex; gap:8px; margin-top:4px;">
@@ -916,7 +935,7 @@
     </div>
   </div>
 
-  <!-- V3.4【✏️ 编辑菜品详情（所需食材 / 做法 / 备注）】弹窗 -->
+  <!-- 【✏️ 编辑菜品详情】弹窗 -->
   <div class="modal-mask" id="dishEditModalMask" style="display:none;" onclick="if(event.target===this) closeDishEditModal()">
     <div class="update-modal">
       <div class="update-title">✏️ 编辑菜品详情</div>
@@ -952,8 +971,8 @@
     </div>
   </div>
 
-  <!-- V3.4【🛒 已点菜品购物车】弹窗（点击左下角悬浮购物车打开） -->
-  <div class="modal-mask" id="menuCartModalMask" style="display: none;" onclick="if(event.target===this) closeMenuCartModal()">
+  <!-- 【🛒 已点菜品购物车】弹窗 -->
+  <div class="modal-mask" id="menuCartModalMask" style="display:none;" onclick="if(event.target===this) closeMenuCartModal()">
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" style="margin-bottom:0;">🛒 已点菜品清单</div>
@@ -984,7 +1003,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" id="shopModalTitle" style="margin-bottom:0;">🏪 噜噜商店</div>
-        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">61</span></span>
+        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">25</span></span>
       </div>
       <div class="shop-modal-body">
         <div>
@@ -1001,7 +1020,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" id="taskModalTitle" style="margin-bottom:0;">📋 她发布的任务</div>
-        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">61</span></span>
+        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">25</span></span>
       </div>
       <div class="shop-modal-body">
         <div>
@@ -1022,7 +1041,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <div class="update-title" style="margin-bottom:0;">🎡 幸运噜噜币转盘</div>
-        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">61</span></span>
+        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">25</span></span>
       </div>
       <div style="font-size:11.5px; color:#9ca3af; margin-bottom:8px;">每次消耗 10 噜噜币，随机奖励 1 ~ 20 个噜噜币 ✨</div>
       <div class="wheel-stage">
@@ -1058,10 +1077,10 @@
     <button class="floating-side-tab tab-wheel" id="floatingWheelTabBtn" onclick="openWheelModal()">🎡 转盘</button>
   </div>
 
-  <!-- V3.4 菜单页左下角悬浮购物车按钮 -->
+  <!-- 菜单页左下角悬浮购物车按钮 -->
   <button class="floating-cart-fab" id="floatingMenuCartBtn" onclick="openMenuCartModal()" style="display: none;">
     <span>🛒 购物车</span>
-    <span class="floating-cart-badge" id="todayOrderCount" style="display: none;">0</span>
+    <span class="floating-cart-badge" id="todayOrderCount">0</span>
   </button>
 
   <!-- 【🎲 编辑情话盲盒】弹窗 -->
@@ -1169,9 +1188,28 @@
     <div class="plain-footer">Encrypted Session · Web Portal</div>
   </div>
 
+  <!-- 状态 2.5（V3.5 新增）：本机指纹 / 面容锁屏验证 -->
+  <div class="card-plain" id="bioLockView" style="display:none;">
+    <div class="plain-logo-row">
+      <div class="plain-logo-box">P</div>
+      <div>
+        <div class="plain-brand-name">安全验证</div>
+        <div class="plain-brand-sub">Biometric Verification · 已开启设备锁</div>
+      </div>
+    </div>
+    <div class="bio-center-box">
+      <div class="bio-icon-circle">👆</div>
+      <div style="font-size:13.5px; color:#374151; font-weight:600;">请验证本机指纹或面容 ID 以解锁</div>
+    </div>
+    <div class="plain-err" id="bioErrMsg">生物识别未通过或已取消，请重试。</div>
+    <button class="btn-plain" id="bioUnlockBtn" onclick="verifyBiometric()">👆 指纹 / 面容解锁</button>
+    <button class="btn-plain-sub" onclick="fallbackToPassword()">改用账号密码登录</button>
+    <div class="plain-footer">WebAuthn Hardware Security · Portal</div>
+  </div>
+
   <!-- 状态 3：双视角选择 -->
-  <div class="card role-select-card" id="roleSelectView" style="display: none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.4</div>
+  <div class="card role-select-card" id="roleSelectView" style="display:none;">
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.5</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、发券身份与商店体验</div>
     <div class="role-btn-grid">
@@ -1193,17 +1231,17 @@
   </div>
 
   <!-- ==================== 导航 1：⏳ 见面 ==================== -->
-  <div class="card" id="tabMeetView" style="display: none;">
+  <div class="card" id="tabMeetView" style="display:none;">
     <div class="badge">⏳ 见面计时器 · 相聚印记</div>
     <div class="meet-hero-grid">
       <div class="meet-hero-card">
         <div class="meet-hero-label">距上次见面已过</div>
-        <div class="meet-hero-num" id="sinceLastMeetDays">16 天</div>
-        <div class="meet-hero-sub" id="sinceLastMeetDate">上次：2026-11-13 · 葛仙村</div>
+        <div class="meet-hero-num" id="sinceLastMeetDays">--</div>
+        <div class="meet-hero-sub" id="sinceLastMeetDate">暂无历史记录</div>
       </div>
       <div class="meet-hero-card">
         <div class="meet-hero-label">累计相见次数</div>
-        <div class="meet-hero-num" id="totalMeetCount">17 次</div>
+        <div class="meet-hero-num" id="totalMeetCount">0 次</div>
         <div class="meet-hero-sub" id="nextMeetMiniHint">可在首页日历设下次行程</div>
       </div>
     </div>
@@ -1225,12 +1263,12 @@
     </div>
     <div class="section-head">
       <span>🗓️ 历史相见时光轴（点击任意行编辑）</span>
-      <span class="section-pill" id="meetHistCountLabel">共 17 条</span>
+      <span class="section-pill" id="meetHistCountLabel">共 0 条</span>
     </div>
     <div class="meet-history-list" id="meetHistoryList"></div>
-    <div class="pager-bar" id="meetPagerBar" style="display: flex;">
-      <button class="pager-btn" id="meetPrevPageBtn" onclick="changeMeetPage(-1)" disabled="">‹ 上一页</button>
-      <span class="pager-info" id="meetPageInfo">第 1 / 5 页</span>
+    <div class="pager-bar" id="meetPagerBar" style="display:none;">
+      <button class="pager-btn" id="meetPrevPageBtn" onclick="changeMeetPage(-1)">‹ 上一页</button>
+      <span class="pager-info" id="meetPageInfo">第 1 / 1 页</span>
       <button class="pager-btn" id="meetNextPageBtn" onclick="changeMeetPage(1)">下一页 ›</button>
     </div>
   </div>
@@ -1251,7 +1289,7 @@
         </div>
         <button class="shy-heart-btn" onclick="triggerShyHeart()" title="点击增加 10~20 点害羞值">💓</button>
       </div>
-      <div class="shy-hint full" id="shyHintText">💓 害羞值已爆表！尝试一下骑乘式吧~</div>
+      <div class="shy-hint full" id="shyHintText">💓 害羞值已爆表！尝试一下指交吧~</div>
     </div>
 
     <div class="env-header-banner">
@@ -1315,9 +1353,9 @@
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
-          🛠️ <strong>本地打包导出 (V3.4)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
+          🛠️ <strong>本地打包导出 (V3.5)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
         </p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.4)】</button>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.5)】</button>
         <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
@@ -1328,11 +1366,11 @@
     <div class="top-bar-row">
       <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()" title="切换暗色/亮色模式">☀️</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.4 更新说明">V3.4</span>
-      <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 已同步</div>
+      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.5 更新说明">V3.5</span>
+      <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 云端</div>
       <button class="inbox-pill" id="inboxOpenBtn" onclick="openInboxModal()" title="查看专属更新信箱">
         🔔 信箱
-        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">60</span>
+        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">70</span>
       </button>
     </div>
 
@@ -1365,22 +1403,22 @@
         <button class="timer-switch-btn" id="timerModeSwitchBtn" onclick="toggleTimerMode()">🔄 切换年月日</button>
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
-        <div class="time-unit"><span class="time-num" id="tDays">262</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">22</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">11</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">21</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tDays">263</span><span class="time-txt">天</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">20</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">56</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">12</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">8</span><span class="time-txt">月</span></div>
-        <div class="time-unit"><span class="time-num" id="tyDays">17</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">22</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">11</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">21</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyDays">18</span><span class="time-txt">日</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">20</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">56</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">12</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
-    <div class="cal-box">
+    <div class="cal-box" id="calSwipeBox">
       <div class="cal-header">
         <div class="cal-select-group">
           <select class="cal-select" id="calYearSelect" onchange="onCalSelectChange()" title="选择年份"></select>
@@ -1400,20 +1438,21 @@
       </div>
     </div>
 
+    <button class="btn btn-ghost" id="bioToggleBtn" onclick="toggleBiometricLock()" style="margin-bottom:8px;">👆 开启本机指纹 / 面容解锁</button>
     <button class="btn btn-ghost" onclick="logout()">退出并重新锁定本机</button>
     <div class="status" id="netStatus"></div>
   </div>
 
   <!-- ==================== 导航 4：🎁 约定 ==================== -->
-  <div class="card" id="tabPromiseView" style="display: none;">
+  <div class="card" id="tabPromiseView" style="display:none;">
     <div class="badge promise-top-badge">🎁 我们的甜蜜约定</div>
 
     <div class="sub-tabs">
       <button class="sub-tab-btn active" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">
-        🎟️ 兑换券(<span id="couponAvailCount">24</span>)
+        🎟️ 兑换券(<span id="couponAvailCount">25</span>)
       </button>
       <button class="sub-tab-btn" id="subTabEventBtn" onclick="switchPromiseSubTab('event')">
-        ✨ 事件(<span id="eventDoneRatio">50/104</span>)
+        ✨ 事件(<span id="eventDoneRatio">51/104</span>)
       </button>
       <button class="sub-tab-btn" id="subTabShopMgrBtn" onclick="switchPromiseSubTab('shopmgr')">
         🏪 商店管理
@@ -1437,7 +1476,7 @@
       <div class="coupon-toolbar">
         <div class="coupon-ctrl-group">
           <button class="coupon-mini-ctrl purple" id="couponSortBtn" onclick="cycleCouponSort()">↕️ 时间新→旧</button>
-          <button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">📋 精简行</button>
+          <button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">🗂️ 大图标</button>
         </div>
         <div class="coupon-ctrl-group">
           <button class="coupon-mini-ctrl" id="couponMaskToggleBtn" onclick="toggleCouponMask()">🙈 隐藏</button>
@@ -1445,7 +1484,7 @@
         </div>
       </div>
 
-      <div class="coupon-grid list-mode" id="couponListContainer"></div>
+      <div class="coupon-grid" id="couponListContainer"></div>
     </div>
 
     <!-- 子面板 B：专属事件 -->
@@ -1453,10 +1492,10 @@
       <div class="event-dashboard">
         <div class="event-dash-row">
           <span>💖 共同愿望达成进度</span>
-          <span id="eventPercentText" style="color:#db2777;">50/104 (48%)</span>
+          <span id="eventPercentText" style="color:#db2777;">51/104 (49%)</span>
         </div>
         <div class="event-progress-bar" style="margin-bottom:0;">
-          <div class="event-progress-fill" id="eventProgressFill" style="width: 48%;"></div>
+          <div class="event-progress-fill" id="eventProgressFill" style="width: 49%;"></div>
         </div>
       </div>
 
@@ -1502,21 +1541,21 @@
 
       <div class="section-head">
         <span>📋 我发布的任务</span>
-        <span class="section-pill" id="mgrTaskCount">8 条</span>
+        <span class="section-pill" id="mgrTaskCount">0 条</span>
       </div>
       <div id="mgrTasksList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px; max-height:170px; overflow-y:auto;"></div>
 
       <div class="section-head">
         <span>🎁 我上架的兑换卡券</span>
-        <span class="section-pill" id="mgrGoodCount">18 件</span>
+        <span class="section-pill" id="mgrGoodCount">0 件</span>
       </div>
       <div id="mgrGoodsList" class="shop-goods-grid" style="max-height:220px; overflow-y:auto;"></div>
     </div>
   </div>
 
   <!-- ==================== 导航 5：✈️ 旅行 ==================== -->
-  <div class="card" id="tabTravelView" style="display: none;">
-    <div id="travelHomeStage" style="display: block;">
+  <div class="card" id="tabTravelView" style="display:none;">
+    <div id="travelHomeStage">
       <div class="global-packing-card">
         <div class="global-packing-head" onclick="toggleGlobalPackingBody()">
           <div class="global-packing-title">🎒 旅行必带物品清单</div>
@@ -1623,8 +1662,8 @@
     </div>
   </div>
 
-  <!-- ==================== 导航 6：🍽️ 菜单（V3.4 全面升级） ==================== -->
-  <div class="card" id="tabMenuView" style="display: none;">
+  <!-- ==================== 导航 6：🍽️ 菜单 ==================== -->
+  <div class="card" id="tabMenuView" style="display:none;">
     <div class="env-header-banner">
       <div>
         <div class="env-banner-title">🍽️ 专属私房菜单</div>
@@ -1639,7 +1678,7 @@
     <div class="order-hist-drawer" id="orderHistDrawer" style="display:none;">
       <div class="section-head" style="margin-bottom:4px;">
         <span>📜 历史点菜记录</span>
-        <span class="section-pill" id="orderHistCountLabel">共 2 单</span>
+        <span class="section-pill" id="orderHistCountLabel">共 0 单</span>
       </div>
       <div class="order-hist-list" id="orderHistListContainer"></div>
     </div>
@@ -1682,7 +1721,7 @@
   </div>
 
   <!-- ==================== 导航 7：ℹ️ 关于 ==================== -->
-  <div class="card" id="tabAboutView" style="display: none;">
+  <div class="card" id="tabAboutView" style="display:none;">
     <div class="badge">ℹ️ 关于 · DWLapp 版本历程</div>
     <p style="font-size:12px; color:#9ca3af; margin:8px 0 6px;">端到端加密 · 苏州 ↔ 武汉 专属纪念空间</p>
     <div class="about-list" id="aboutVersionList"></div>
@@ -1747,7 +1786,7 @@
     <button class="nav-item" id="navBtnAbout" onclick="switchMainTab('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">关于</span></button>
   </nav>
 <script>
-    const APP_VERSION = '3.4';
+    const APP_VERSION = '3.5';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -1760,10 +1799,12 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "I41xS+miK02PQCaNVZRDeXvmAhONIaGrl5XwxC29w89MpkWgqtHD0m/LUo2ZsDRdif1GlVtIHzRBeTEKuqNn5bY=";
+    const ENCRYPTED_BUNDLE = "0cU7jxh7ULxAvcITcyFThvISdhnyoxgalGqSr/TQbbl2KItPTd0RxHWgfEKzif5+znJsYojYCtaSB8h2Ih00FUo=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
+    const BIO_LOCK_ENABLED_KEY = 'dwlapp_bio_lock_enabled_v3_5';
+    const BIO_CRED_ID_KEY = 'dwlapp_bio_cred_id_v3_5';
     const USER_ROLE_KEY = 'dwlapp_love_user_role_v3';
     const REMEMBER_ROLE_KEY = 'dwlapp_love_remember_role_v3';
     const DARK_MODE_KEY = 'dwlapp_love_dark_mode_v3_1';
@@ -1800,7 +1841,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_4';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_5';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -1811,8 +1852,16 @@
     let timeCapsules = [];
     const DEFAULT_COUPONS = [];
 
-    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.4 全量保留） ==========
+    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.5 全量保留） ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V3.5',
+        date: '2026-11-30',
+        items: [
+          '新增 WebAuthn 本机指纹 / 面容 ID 解锁功能，开启后每次碰 NFC 需先通过手机生物识别验证才可进入空间',
+          '首页日历恢复左右滑动及鼠标拖拽切换月份（带滑动动画），同时完整保留顶部年/月下拉选择'
+        ]
+      },
       {
         ver: 'V3.4',
         date: '2026-11-29',
@@ -2006,6 +2055,102 @@
       `).join('');
     }
 
+    // ========== V3.5 WebAuthn 本机指纹 / 面容 ID 解锁引擎 ==========
+    function isBiometricEnabled() {
+      return localStorage.getItem(BIO_LOCK_ENABLED_KEY) === '1' && Boolean(localStorage.getItem(BIO_CRED_ID_KEY));
+    }
+
+    function updateBioToggleUI() {
+      const btn = document.getElementById('bioToggleBtn');
+      if (!btn) return;
+      if (isBiometricEnabled()) {
+        btn.textContent = '✅ 已开启本机指纹 / 面容解锁（点击关闭）';
+        btn.classList.add('btn-bio-on');
+      } else {
+        btn.textContent = '👆 开启本机指纹 / 面容解锁';
+        btn.classList.remove('btn-bio-on');
+      }
+    }
+
+    async function toggleBiometricLock() {
+      if (isBiometricEnabled()) {
+        if (!confirm('确定关闭本机的指纹 / 面容解锁吗？')) return;
+        localStorage.removeItem(BIO_LOCK_ENABLED_KEY);
+        localStorage.removeItem(BIO_CRED_ID_KEY);
+        updateBioToggleUI();
+        showToast('已关闭本机指纹 / 面容解锁');
+        return;
+      }
+
+      if (IS_LOCAL || window.location.protocol !== 'https:') {
+        return alert('指纹 / 面容解锁仅在 HTTPS 线上网页（GitHub Pages）中可用哦，请导出上传后在手机浏览器里开启~');
+      }
+      if (!window.PublicKeyCredential || !navigator.credentials) {
+        return alert('当前浏览器不支持指纹 / 面容解锁，请使用系统自带浏览器（Safari / Chrome）打开。');
+      }
+
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userId = crypto.getRandomValues(new Uint8Array(16));
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'DWLapp Portal', id: window.location.hostname },
+            user: { id: userId, name: 'dwl_member', displayName: '专属空间成员' },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+            timeout: 60000
+          }
+        });
+        if (!cred || !cred.rawId) throw new Error('No credential');
+        localStorage.setItem(BIO_CRED_ID_KEY, toB64(new Uint8Array(cred.rawId)));
+        localStorage.setItem(BIO_LOCK_ENABLED_KEY, '1');
+        updateBioToggleUI();
+        showToast('✅ 已开启本机指纹 / 面容解锁！下次碰 NFC 将先验证');
+      } catch (err) {
+        console.error('Biometric register error:', err);
+        showToast('⚠️ 未完成指纹绑定（已取消或设备不支持）');
+      }
+    }
+
+    async function verifyBiometric() {
+      const errEl = document.getElementById('bioErrMsg');
+      const btn = document.getElementById('bioUnlockBtn');
+      if (errEl) errEl.style.display = 'none';
+
+      const credIdB64 = localStorage.getItem(BIO_CRED_ID_KEY);
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!credIdB64 || !saved) return fallbackToPassword();
+
+      if (btn) { btn.disabled = true; btn.textContent = '正在等待指纹 / 面容验证...'; }
+      try {
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            rpId: window.location.hostname,
+            allowCredentials: [{ type: 'public-key', id: fromB64(credIdB64) }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        if (!assertion) throw new Error('Canceled');
+        const { k, u, p } = JSON.parse(saved);
+        document.getElementById('bioLockView').style.display = 'none';
+        await unlockOnline(k, u, p, true);
+      } catch (err) {
+        console.error('Biometric verify error:', err);
+        if (errEl) errEl.style.display = 'block';
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '👆 指纹 / 面容解锁'; }
+      }
+    }
+
+    function fallbackToPassword() {
+      document.getElementById('bioLockView').style.display = 'none';
+      document.getElementById('loginView').style.display = 'block';
+    }
+
     // ========== 暗色模式控制 ==========
     function applyDarkModeUI() {
       const isDark = localStorage.getItem(DARK_MODE_KEY) === '1';
@@ -2107,6 +2252,7 @@
       }
 
       updateInboxBadge();
+      updateBioToggleUI();
       renderShyUI();
       renderShopModal();
       renderTaskModal();
@@ -2224,12 +2370,12 @@
     }
 
     function ensureVersionBroadcast() {
-      // V3.4 公共更新公告（双端可见）
+      // V3.5 公共更新公告（双端可见）
       recordInboxEvent(
         '📢 系统公告',
-        `空间已升级至 V${APP_VERSION}：菜单新增主食/汤/水果分类、左下角悬浮购物车、加购填备注与菜品食材做法编辑 ✨`,
+        `空间已升级至 V${APP_VERSION}：新增本机指纹/面容解锁开关，首页日历恢复左右滑动切月 ✨`,
         'all',
-        3400000000001
+        3500000000001
       );
       // V3.1.1 女视角专属 100 噜噜币补偿邮件（保留未领取入口）
       recordInboxEvent(
@@ -3390,7 +3536,7 @@
         }
       }
     }
-// ========== 可滑动七栏导航切换控制（V3.4 联动右侧三入口 & 菜单左下角悬浮购物车） ==========
+// ========== 可滑动七栏导航切换控制（联动右侧三入口 & 菜单左下角悬浮购物车） ==========
     let currentMainTab = 'home';
 
     function switchMainTab(tabName) {
@@ -3457,6 +3603,7 @@
         updateCityProgress();
         updateInboxBadge();
         updateHeartHintsUI();
+        updateBioToggleUI();
         renderShopModal();
         renderTaskModal();
         renderWheelCoins();
@@ -4126,7 +4273,7 @@
       }).join('');
     }
 
-    // ========== V3.4 🍽️ 专属私房菜单（9分类 / 所需食材 / 加购填备注 / 详情编辑 / 左下角悬浮购物车） ==========
+    // ========== 🍽️ 专属私房菜单（9分类 / 所需食材 / 加购填备注 / 详情编辑 / 左下角悬浮购物车） ==========
     const MENU_CAT_LABELS = {
       meat: '🥩 荤菜', veg: '🥬 素菜', staple: '🍚 主食', soup: '🍲 汤',
       snack: '🍢 小吃', drink: '🧋 饮品', sweet: '🍰 甜点', fruit: '🍓 水果', main: '🥩 荤菜'
@@ -4138,7 +4285,6 @@
     function getAllDishes() { try { return JSON.parse(localStorage.getItem(MENU_DISHES_KEY) || '[]'); } catch (e) { return []; } }
     function saveAllDishes(list, syncCloud = true) { localStorage.setItem(MENU_DISHES_KEY, JSON.stringify(list)); if (syncCloud) pushToCloud(); }
 
-    // 兼容旧版纯数字 dishId 与 V3.4 对象 { uid, dishId, note }
     function getTodayOrders() {
       try {
         const raw = JSON.parse(localStorage.getItem(MENU_ORDERS_KEY) || '[]');
@@ -4196,7 +4342,6 @@
       btn.textContent = isOpening ? '收起' : '+ 添菜';
     }
 
-    // V3.4：录入菜单改为「所需食材」，且添加完菜后不收起录入界面
     function addCustomDish() {
       const nameEl = document.getElementById('newDishName');
       const catEl = document.getElementById('newDishCat');
@@ -4234,7 +4379,6 @@
       showToast('🗑️ 已删除该菜品');
     }
 
-    // V3.4：点击任意菜品弹窗编辑（菜名 / 分类 / 所需食材 / 做法 / 备注）
     function openDishEditModal(id) {
       const target = getAllDishes().find(d => d.id === id);
       if (!target) return;
@@ -4291,7 +4435,6 @@
       triggerElAnim(document.getElementById('dishListContainer'), 'subpanel-fade');
     }
 
-    // V3.4：点击 + 弹出点菜备注框
     function openDishOrderNoteModal(dishId) {
       const dish = getAllDishes().find(d => d.id === dishId);
       if (!dish) return;
@@ -5357,6 +5500,7 @@
       ensureVersionBroadcast();
       applyPerspectiveUI();
       applyTimerModeUI();
+      updateBioToggleUI();
       updateElapsedTimer();
       if (!timerInterval) timerInterval = setInterval(updateElapsedTimer, 1000);
       updateQuoteLabel();
@@ -5408,7 +5552,7 @@
       }
     }
 
-    // ========== 年/月下拉选择恋爱农历日历 ==========
+    // ========== V3.5 左右滑动 + 年/月下拉选择恋爱农历日历 ==========
     let currentCalDate = new Date();
     let selectedDateStr = '';
     let currentAuthor = '他的悄悄话';
@@ -5446,12 +5590,65 @@
       triggerElAnim(document.getElementById('calDaysGrid'), 'subpanel-fade');
     }
 
+    function stepCalMonth(delta) {
+      const next = new Date(currentCalDate.getFullYear(), currentCalDate.getMonth() + delta, 1);
+      const maxYear = Math.max(2035, new Date().getFullYear() + 5);
+      if (next.getFullYear() < 2026 || next.getFullYear() > maxYear) return;
+      currentCalDate = next;
+      renderCalendar();
+      const grid = document.getElementById('calDaysGrid');
+      if (grid) {
+        grid.classList.remove('cal-slide-next', 'cal-slide-prev', 'subpanel-fade');
+        void grid.offsetWidth;
+        grid.classList.add(delta > 0 ? 'cal-slide-next' : 'cal-slide-prev');
+      }
+    }
+
     function resetCalToToday() {
       currentCalDate = new Date();
       initCalSelectOptions();
       renderCalendar();
       triggerElAnim(document.getElementById('calDaysGrid'), 'subpanel-fade');
     }
+
+    // 绑定日历左右滑动（支持手机触屏 & 电脑鼠标拖拽）
+    (function bindCalSwipe() {
+      const box = document.getElementById('calSwipeBox');
+      if (!box) return;
+      let startX = 0, startY = 0, isDragging = false;
+
+      box.addEventListener('touchstart', e => {
+        if (e.target.closest('select, button')) return;
+        const t = e.changedTouches[0];
+        startX = t.clientX; startY = t.clientY;
+      }, { passive: true });
+
+      box.addEventListener('touchend', e => {
+        if (!startX && !startY) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        startX = 0; startY = 0;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepCalMonth(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      box.addEventListener('mousedown', e => {
+        if (e.target.closest('select, button')) return;
+        isDragging = true; startX = e.clientX; startY = e.clientY;
+      });
+      box.addEventListener('mouseup', e => {
+        if (!isDragging) return;
+        isDragging = false;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepCalMonth(dx < 0 ? 1 : -1);
+        }
+      });
+      box.addEventListener('mouseleave', () => { isDragging = false; });
+    })();
 
     function getAllNotes() { try { return JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || '{}'); } catch (e) { return {}; } }
     function saveAllNotes(data) { localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(data)); }
@@ -5707,7 +5904,7 @@
         'dishOrderNoteModalMask', 'dishEditModalMask', 'menuCartModalMask', 'floatingMenuCartBtn',
         'inboxModalMask', 'shopModalMask', 'taskModalMask', 'wheelModalMask', 'floatingSideDock',
         'quoteEditModalMask', 'couponEditModalMask', 'meetEditModalMask',
-        'introOverlay', 'denyView', 'loginView', 'roleSelectView',
+        'introOverlay', 'denyView', 'loginView', 'bioLockView', 'roleSelectView',
         'tabMeetView', 'tabEnvelopeView', 'tabHomeView', 'tabPromiseView',
         'tabTravelView', 'tabMenuView', 'tabAboutView',
         'travelDetailStage', 'newTripFormBox', 'packingDrawerBox', 'globalPackingBody',
@@ -5757,7 +5954,7 @@
       const nfcUrl = `https://swdlink.github.io/DWLapp/?key=${NFC_KEY}`;
       const box = document.getElementById('nfcLinkBox');
       box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V3.4 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V3.5 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
     }
 
     // ========== 登录验证与端到端加密解锁 ==========
@@ -5789,6 +5986,7 @@
       }
 
       document.getElementById('loginView').style.display = 'none';
+      document.getElementById('bioLockView').style.display = 'none';
       startTimerAndIntro(withIntro);
     }
 
@@ -5832,6 +6030,10 @@
         try {
           const { k, u, p } = JSON.parse(saved);
           if (k === nfcKey) {
+            if (isBiometricEnabled()) {
+              document.getElementById('bioLockView').style.display = 'block';
+              return;
+            }
             await unlockOnline(k, u, p, true);
             return;
           }
