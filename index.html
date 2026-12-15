@@ -268,7 +268,7 @@
     @keyframes lockHeartIn { 0% { opacity: 0; transform: scale(0.3); } 70% { opacity: 1; transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
     .intro-title { font-size: clamp(19px, 5.2vw, 23px); font-weight: 600; letter-spacing: 1.5px; background: linear-gradient(to right, #fbcfe8, #ffffff, #e9d5ff); -webkit-background-clip: text; color: transparent; opacity: 0; transform: translateY(12px); animation: slideUpFade 0.65s ease 0.75s forwards; }
     .intro-sub { font-size: clamp(13px, 3.6vw, 14px); color: #f5d0fe; margin-top: 10px; opacity: 0; transform: translateY(10px); animation: slideUpFade 0.65s ease 1.05s forwards; }
-    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.18); } 45% { transform: scale(0.96); } 65% { transform: scale(1.12); } }
+    @keyframes heartBeat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 25% { transform: translate(-50%, -50%) scale(1.18); } 45% { transform: translate(-50%, -50%) scale(0.96); } 65% { transform: translate(-50%, -50%) scale(1.12); } }
     @keyframes slideUpFade { to { opacity: 1; transform: translateY(0); } }
 
     /* ========== 仪式感全屏动画舞台 ========== */
@@ -303,6 +303,7 @@
 
     /* ========== 弹窗通用遮罩 ========== */
     .modal-mask { position: fixed; inset: 0; z-index: 950; background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: none; justify-content: center; align-items: center; padding: 20px; animation: fadeInModal 0.25s ease forwards; }
+    #customConfirmModalMask { z-index: 970; }
     @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
     .update-modal { background: #fff; border: 1.5px solid #fbcfe8; border-radius: 24px; padding: 20px 18px 16px; width: 100%; max-width: 380px; text-align: left; box-shadow: 0 20px 50px rgba(236, 72, 153, 0.25); animation: popUpModal 0.28s var(--ease-spring); }
     @keyframes popUpModal { from { transform: scale(0.92) translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -499,18 +500,33 @@
     .shy-hint { font-size: 11.5px; color: #9ca3af; margin-top: 6px; line-height: 1.45; }
     .shy-hint.full { color: #be123c; font-weight: 700; }
 
-    /* ========== 首页：双城奔赴进度条 + 互动爱心 ========== */
+    /* ========== 首页：双城奔赴进度条 + 互动爱心（V3.6 修复对齐与重叠） ========== */
     .city-tracker { background: linear-gradient(135deg, #fdf4ff 0%, #fff1f2 100%); border: 1px solid #f5d0fe; border-radius: 18px; padding: 12px 14px 10px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(168, 85, 247, 0.06); position: relative; overflow: visible; }
     .city-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 4px; }
     .city-tag { font-size: 13px; font-weight: 700; color: #374151; display: flex; align-items: center; gap: 3px; white-space: nowrap; }
     .city-status { font-size: 11px; font-weight: 600; color: #db2777; background: rgba(255, 255, 255, 0.9); padding: 3px 10px; border-radius: 99px; border: 1px solid #fbcfe8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .track-bar-wrap { position: relative; height: 32px; display: flex; align-items: center; overflow: visible; }
+    .track-bar-wrap { position: relative; height: 34px; display: flex; align-items: center; overflow: visible; }
     .track-line-bg { width: 100%; height: 6px; background: #f3e8ff; border-radius: 99px; position: relative; overflow: hidden; }
-    .track-fill-left { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ec4899, #f43f5e); border-radius: 99px; transition: width 0.6s var(--ease-spring); }
-    .track-fill-right { position: absolute; right: 0; top: 0; bottom: 0; background: linear-gradient(270deg, #a855f7, #ec4899); border-radius: 99px; transition: width 0.6s var(--ease-spring); }
-    .heart-btn-runner { position: absolute; top: 50%; transform: translate(-50%, -50%); border: none; background: transparent; cursor: pointer; font-size: 21px; line-height: 1; padding: 5px; transition: left 0.6s var(--ease-spring), transform 0.18s var(--ease-spring); filter: drop-shadow(0 2px 5px rgba(236, 72, 153, 0.4)); z-index: 4; }
-    .heart-btn-runner:active { transform: translate(-50%, -50%) scale(1.32); }
-    .heart-merged-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border: none; background: transparent; cursor: pointer; font-size: 24px; z-index: 5; animation: heartBeat 1.2s ease-in-out infinite; }
+    .track-fill-left { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ec4899, #f43f5e); border-radius: 99px; transition: width 0.55s var(--ease-spring); }
+    .track-fill-right { position: absolute; right: 0; top: 0; bottom: 0; background: linear-gradient(270deg, #a855f7, #ec4899); border-radius: 99px; transition: width 0.55s var(--ease-spring); }
+    .heart-btn-runner {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      border: none; background: transparent; cursor: pointer;
+      width: 30px; height: 30px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; line-height: 1;
+      transition: left 0.55s var(--ease-spring), transform 0.18s var(--ease-spring);
+      filter: drop-shadow(0 2px 5px rgba(236, 72, 153, 0.4)); z-index: 4;
+    }
+    .heart-btn-runner:active { transform: translate(-50%, -50%) scale(1.28); }
+    .heart-merged-center {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      border: none; background: transparent; cursor: pointer;
+      width: 34px; height: 34px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; line-height: 1; z-index: 5;
+      animation: heartBeat 1.2s ease-in-out infinite;
+    }
     .miss-bubble { position: absolute; z-index: 30; pointer-events: none; background: linear-gradient(135deg, #ec4899, #a855f7); color: #fff; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 99px; white-space: nowrap; box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35); transform: translate(-50%, -100%); animation: missBubbleFloat 1.55s var(--ease-spring) forwards; }
     .miss-bubble.her-style { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
     @keyframes missBubbleFloat { 0% { opacity: 0; transform: translate(-50%, -40%) scale(0.6); } 20% { opacity: 1; transform: translate(-50%, -115%) scale(1.06); } 75% { opacity: 1; transform: translate(-50%, -135%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -170%) scale(0.92); } }
@@ -532,7 +548,7 @@
     .time-txt { display: block; font-size: 11px; color: #9ca3af; margin-top: 3px; }
     .timer-grid-ymd .time-txt { font-size: 10px; }
 
-    /* ========== V3.5 左右滑动 + 下拉选择恋爱农历日历 ========== */
+    /* ========== 左右滑动 + 下拉选择恋爱农历日历 ========== */
     .cal-box { background: rgba(255, 255, 255, 0.84); border: 1px solid #f3e8ff; border-radius: 18px; padding: clamp(10px, 3vw, 14px); margin-bottom: 10px; user-select: none; touch-action: pan-y; overflow: hidden; }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
     .cal-select-group { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
@@ -890,16 +906,28 @@
   <!-- 专属仪式感全屏动画舞台 -->
   <div id="fxStageOverlay" style="display:none;"></div>
 
-  <!-- V3.5 更新提示弹窗 -->
-  <div class="modal-mask" id="updateModalMask" style="display:none;">
+  <!-- V3.6 应用内自定义确认弹窗（彻底取代原生 confirm，防止连点出现“关闭网页”） -->
+  <div class="modal-mask" id="customConfirmModalMask" style="display:none;" onclick="if(event.target===this) closeAppConfirm(false)">
+    <div class="update-modal" style="max-width:340px;">
+      <div class="update-title" id="appConfirmTitle">✨ 确认操作</div>
+      <div id="appConfirmMsg" style="font-size:13.5px; color:#4b5563; line-height:1.55; margin-bottom:16px; word-break:break-word;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" style="width:38%; margin-bottom:0;" onclick="closeAppConfirm(false)">取消</button>
+        <button class="btn" id="appConfirmOkBtn" style="flex:1; margin-bottom:0;" onclick="closeAppConfirm(true)">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- V3.6 更新提示弹窗 -->
+  <div class="modal-mask" id="updateModalMask" style="display: none;">
     <div class="update-modal">
-      <span class="update-badge">✨ 安全与交互升级 · V3.5</span>
-      <div class="update-title">手机指纹/面容解锁 &amp; 日历左右滑动</div>
+      <span class="update-badge">✨ 体验修复 · V3.6</span>
+      <div class="update-title">双城爱心靠近修复 &amp; 连领任务弹窗优化</div>
       <ul class="update-list">
-        <li><strong>👆 本机指纹 / 面容解锁</strong>：首页底部新增生物识别开关，开启后每次碰一下 NFC 需先通过手机指纹或 Face ID 验证才可进入空间。</li>
-        <li><strong>📅 日历支持左右滑动</strong>：首页日历支持手机触屏左右滑动及鼠标拖拽切换月份，同时完整保留年/月下拉菜单。</li>
+        <li><strong>💞 修复双城爱心显示 Bug</strong>：重构每日靠近的进度与安全间距算法，两颗心按天平滑靠近不再重叠错位，见面当天精准合并。</li>
+        <li><strong>🪙 修复连领任务变「关闭网页」Bug</strong>：改用应用内自定义确认弹窗替代浏览器原生弹窗，连续领取任意多次奖励始终显示「取消 / 确定」。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.5 体验 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V3.6 体验 💖</button>
     </div>
   </div>
 
@@ -1003,7 +1031,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" id="shopModalTitle" style="margin-bottom:0;">🏪 噜噜商店</div>
-        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">25</span></span>
+        <span class="shop-coin-badge">🪙 <span id="myCoinBalance">265</span></span>
       </div>
       <div class="shop-modal-body">
         <div>
@@ -1020,7 +1048,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <div class="update-title" id="taskModalTitle" style="margin-bottom:0;">📋 她发布的任务</div>
-        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">25</span></span>
+        <span class="shop-coin-badge">🪙 <span id="taskCoinBalance">265</span></span>
       </div>
       <div class="shop-modal-body">
         <div>
@@ -1041,7 +1069,7 @@
     <div class="update-modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <div class="update-title" style="margin-bottom:0;">🎡 幸运噜噜币转盘</div>
-        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">25</span></span>
+        <span class="shop-coin-badge">🪙 <span id="wheelCoinBalance">265</span></span>
       </div>
       <div style="font-size:11.5px; color:#9ca3af; margin-bottom:8px;">每次消耗 10 噜噜币，随机奖励 1 ~ 20 个噜噜币 ✨</div>
       <div class="wheel-stage">
@@ -1188,7 +1216,7 @@
     <div class="plain-footer">Encrypted Session · Web Portal</div>
   </div>
 
-  <!-- 状态 2.5（V3.5 新增）：本机指纹 / 面容锁屏验证 -->
+  <!-- 状态 2.5：本机指纹 / 面容锁屏验证 -->
   <div class="card-plain" id="bioLockView" style="display:none;">
     <div class="plain-logo-row">
       <div class="plain-logo-box">P</div>
@@ -1209,7 +1237,7 @@
 
   <!-- 状态 3：双视角选择 -->
   <div class="card role-select-card" id="roleSelectView" style="display:none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.5</div>
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V3.6</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、发券身份与商店体验</div>
     <div class="role-btn-grid">
@@ -1289,7 +1317,7 @@
         </div>
         <button class="shy-heart-btn" onclick="triggerShyHeart()" title="点击增加 10~20 点害羞值">💓</button>
       </div>
-      <div class="shy-hint full" id="shyHintText">💓 害羞值已爆表！尝试一下指交吧~</div>
+      <div class="shy-hint full" id="shyHintText">💓 害羞值已爆表！尝试一下后入式吧~</div>
     </div>
 
     <div class="env-header-banner">
@@ -1353,9 +1381,9 @@
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">
-          🛠️ <strong>本地打包导出 (V3.5)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
+          🛠️ <strong>本地打包导出 (V3.6)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。
         </p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.5)】</button>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V3.6)】</button>
         <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
@@ -1366,11 +1394,11 @@
     <div class="top-bar-row">
       <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()" title="点击切换他/她视角">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()" title="切换暗色/亮色模式">☀️</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.5 更新说明">V3.5</span>
-      <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 云端</div>
+      <span class="ver-pill" onclick="openUpdateModal(true)" title="点击查看 V3.6 更新说明">V3.6</span>
+      <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)" title="点击立即从云端同步">☁️ 已同步</div>
       <button class="inbox-pill" id="inboxOpenBtn" onclick="openInboxModal()" title="查看专属更新信箱">
         🔔 信箱
-        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">70</span>
+        <span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">56</span>
       </button>
     </div>
 
@@ -1385,8 +1413,8 @@
           <div class="track-fill-left" id="trackFillLeft" style="width: 8%;"></div>
           <div class="track-fill-right" id="trackFillRight" style="width: 8%;"></div>
         </div>
-        <button class="heart-btn-runner" id="heartLeft" style="left: 8%; display: inline-block;" onclick="triggerMissBubble('suzhou', this)" title="点击发送：他想你了">💗</button>
-        <button class="heart-btn-runner" id="heartRight" style="left: 92%; display: inline-block;" onclick="triggerMissBubble('wuhan', this)" title="点击发送：她想你了">💜</button>
+        <button class="heart-btn-runner" id="heartLeft" style="left: 8%; display: flex;" onclick="triggerMissBubble('suzhou', this)" title="点击发送：他想你了">💗</button>
+        <button class="heart-btn-runner" id="heartRight" style="left: 92%; display: flex;" onclick="triggerMissBubble('wuhan', this)" title="点击发送：她想你了">💜</button>
         <button class="heart-merged-center" id="heartMerged" style="display:none;" onclick="triggerMissBubble('both', this)" title="相聚零距离">💞</button>
       </div>
       <div class="heart-hint-row">
@@ -1403,18 +1431,18 @@
         <button class="timer-switch-btn" id="timerModeSwitchBtn" onclick="toggleTimerMode()">🔄 切换年月日</button>
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
-        <div class="time-unit"><span class="time-num" id="tDays">263</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">20</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">56</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">12</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tDays">278</span><span class="time-txt">天</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">22</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">51</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">32</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMonths">8</span><span class="time-txt">月</span></div>
-        <div class="time-unit"><span class="time-num" id="tyDays">18</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">20</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">56</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">12</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMonths">9</span><span class="time-txt">月</span></div>
+        <div class="time-unit"><span class="time-num" id="tyDays">3</span><span class="time-txt">日</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">22</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">51</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">32</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1449,10 +1477,10 @@
 
     <div class="sub-tabs">
       <button class="sub-tab-btn active" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">
-        🎟️ 兑换券(<span id="couponAvailCount">25</span>)
+        🎟️ 兑换券(<span id="couponAvailCount">22</span>)
       </button>
       <button class="sub-tab-btn" id="subTabEventBtn" onclick="switchPromiseSubTab('event')">
-        ✨ 事件(<span id="eventDoneRatio">51/104</span>)
+        ✨ 事件(<span id="eventDoneRatio">52/106</span>)
       </button>
       <button class="sub-tab-btn" id="subTabShopMgrBtn" onclick="switchPromiseSubTab('shopmgr')">
         🏪 商店管理
@@ -1492,7 +1520,7 @@
       <div class="event-dashboard">
         <div class="event-dash-row">
           <span>💖 共同愿望达成进度</span>
-          <span id="eventPercentText" style="color:#db2777;">51/104 (49%)</span>
+          <span id="eventPercentText" style="color:#db2777;">52/106 (49%)</span>
         </div>
         <div class="event-progress-bar" style="margin-bottom:0;">
           <div class="event-progress-fill" id="eventProgressFill" style="width: 49%;"></div>
@@ -1786,7 +1814,7 @@
     <button class="nav-item" id="navBtnAbout" onclick="switchMainTab('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">关于</span></button>
   </nav>
 <script>
-    const APP_VERSION = '3.5';
+    const APP_VERSION = '3.6';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -1799,7 +1827,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "0cU7jxh7ULxAvcITcyFThvISdhnyoxgalGqSr/TQbbl2KItPTd0RxHWgfEKzif5+znJsYojYCtaSB8h2Ih00FUo=";
+    const ENCRYPTED_BUNDLE = "yRRP2mp2+j/fss/i/h9XqAd02oyWhNZ2Tz1osmk0eHpAKSde1GlOvUOMrFk6dCqHy7XoI1kjIh4iXr8xnxy95JE=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
@@ -1841,7 +1869,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_5';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v3_6';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -1852,8 +1880,16 @@
     let timeCapsules = [];
     const DEFAULT_COUPONS = [];
 
-    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.5 全量保留） ==========
+    // ========== 完整历代版本更新日志数据（V2.0 ~ V3.6 全量保留） ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V3.6',
+        date: '2026-12-15',
+        items: [
+          '修复首页双城爱心随着见面日期临近靠近时的显示与重叠 Bug，按天平滑靠近并在见面当天精准合二为一',
+          '彻底修复连续领取任务奖励时，第 3 次弹窗按钮由「取消 / 确定」变为「确认 / 关闭网页」的浏览器拦截 Bug（全面升级为应用内自定义确认弹窗）'
+        ]
+      },
       {
         ver: 'V3.5',
         date: '2026-11-30',
@@ -2055,7 +2091,35 @@
       `).join('');
     }
 
-    // ========== V3.5 WebAuthn 本机指纹 / 面容 ID 解锁引擎 ==========
+    // ========== V3.6 应用内自定义确认弹窗引擎（彻底避免手机浏览器连续 confirm 弹出“关闭网页”） ==========
+    let appConfirmResolver = null;
+
+    function showAppConfirm(msg, title = '✨ 确认操作', okText = '确定') {
+      return new Promise(resolve => {
+        if (appConfirmResolver) appConfirmResolver(false);
+        appConfirmResolver = resolve;
+        const mask = document.getElementById('customConfirmModalMask');
+        const titleEl = document.getElementById('appConfirmTitle');
+        const msgEl = document.getElementById('appConfirmMsg');
+        const okBtn = document.getElementById('appConfirmOkBtn');
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = msg;
+        if (okBtn) okBtn.textContent = okText;
+        if (mask) mask.style.display = 'flex';
+      });
+    }
+
+    function closeAppConfirm(result) {
+      const mask = document.getElementById('customConfirmModalMask');
+      if (mask) mask.style.display = 'none';
+      if (appConfirmResolver) {
+        const fn = appConfirmResolver;
+        appConfirmResolver = null;
+        fn(Boolean(result));
+      }
+    }
+
+    // ========== WebAuthn 本机指纹 / 面容 ID 解锁引擎 ==========
     function isBiometricEnabled() {
       return localStorage.getItem(BIO_LOCK_ENABLED_KEY) === '1' && Boolean(localStorage.getItem(BIO_CRED_ID_KEY));
     }
@@ -2074,7 +2138,7 @@
 
     async function toggleBiometricLock() {
       if (isBiometricEnabled()) {
-        if (!confirm('确定关闭本机的指纹 / 面容解锁吗？')) return;
+        if (!(await showAppConfirm('确定关闭本机的指纹 / 面容解锁吗？', '🔒 关闭设备锁'))) return;
         localStorage.removeItem(BIO_LOCK_ENABLED_KEY);
         localStorage.removeItem(BIO_CRED_ID_KEY);
         updateBioToggleUI();
@@ -2370,12 +2434,12 @@
     }
 
     function ensureVersionBroadcast() {
-      // V3.5 公共更新公告（双端可见）
+      // V3.6 公共更新公告（双端可见）
       recordInboxEvent(
         '📢 系统公告',
-        `空间已升级至 V${APP_VERSION}：新增本机指纹/面容解锁开关，首页日历恢复左右滑动切月 ✨`,
+        `空间已升级至 V${APP_VERSION}：修复双城爱心靠近显示 Bug，并彻底解决连领任务奖励弹出「关闭网页」的问题 ✨`,
         'all',
-        3500000000001
+        3600000000001
       );
       // V3.1.1 女视角专属 100 噜噜币补偿邮件（保留未领取入口）
       recordInboxEvent(
@@ -2447,8 +2511,8 @@
       if (mask) mask.style.display = 'none';
     }
 
-    function clearInboxLogs() {
-      if (!confirm(`确定清空${getMyName()}信箱中收到的普通私人消息吗？（公共消息与未领取补偿将保留）`)) return;
+    async function clearInboxLogs() {
+      if (!(await showAppConfirm(`确定清空${getMyName()}信箱中收到的普通私人消息吗？（公共消息与未领取补偿将保留）`, '🗑️ 清空信箱'))) return;
       const remaining = getInboxLogs().filter(item => {
         if (item.rewardType === 'comp_311_100' && !isComp311Claimed()) return true;
         return item.to !== activeUserRole;
@@ -2627,7 +2691,7 @@
       pushToCloud();
     }
 
-    // ========== 噜噜币、每日/长期任务、独立商店弹窗 & 幸运转盘引擎 ==========
+    // ========== 噜噜币、每日/长期任务、独立商店弹窗 & 幸运转盘引擎（V3.6 全面接入自定义确认弹窗） ==========
     function getShopCoins() {
       try {
         const raw = JSON.parse(localStorage.getItem(SHOP_COINS_KEY) || '{}');
@@ -2660,7 +2724,7 @@
       const taskType = (typeSel && typeSel.value === 'daily') ? 'daily' : 'long';
       const title = titleInput.value.trim();
       const coins = Math.max(1, parseInt(coinInput.value, 10) || 10);
-      if (!title) return alert('请先输入任务内容哦~');
+      if (!title) return showToast('请先输入任务内容哦~');
 
       const typeLabel = taskType === 'daily' ? '每日任务' : '长期任务';
       const list = getShopTasks();
@@ -2683,8 +2747,8 @@
       showToast(`🪙 已发布${typeLabel}（奖励 ${coins} 币）`);
     }
 
-    function deleteShopTask(id) {
-      if (!confirm('确定删除这条任务吗？')) return;
+    async function deleteShopTask(id) {
+      if (!(await showAppConfirm('确定删除这条任务吗？', '🗑️ 删除任务'))) return;
       saveShopTasks(getShopTasks().filter(t => t.id !== id), true);
       renderShopMgr();
       showToast('🗑️ 已删除该任务');
@@ -2697,7 +2761,7 @@
       const name = nameInput.value.trim();
       const price = Math.max(1, parseInt(priceInput.value, 10) || 20);
       const desc = descInput.value.trim() || '商店噜噜币兑换专属卡券';
-      if (!name) return alert('请先输入卡券名称哦~');
+      if (!name) return showToast('请先输入卡券名称哦~');
 
       const list = getShopGoods();
       list.unshift({
@@ -2717,8 +2781,8 @@
       showToast(`🎁 已上架「${name}」（${price} 噜噜币）`);
     }
 
-    function deleteShopGood(id) {
-      if (!confirm('确定下架这张兑换卡券吗？')) return;
+    async function deleteShopGood(id) {
+      if (!(await showAppConfirm('确定下架这张兑换卡券吗？', '🗑️ 下架卡券'))) return;
       saveShopGoods(getShopGoods().filter(g => g.id !== id), true);
       renderShopMgr();
       showToast('🗑️ 已下架该卡券');
@@ -2875,46 +2939,62 @@
       }
     }
 
-    function completeShopTask(taskId) {
+    async function completeShopTask(taskId) {
       const tasks = getShopTasks();
       const target = tasks.find(t => t.id === taskId && t.target === activeUserRole);
       if (!target || isTaskDoneForToday(target)) return;
-      if (!confirm(`确认已完成任务「${target.title}」并领取 ${target.coins} 噜噜币吗？`)) return;
+      const ok = await showAppConfirm(
+        `确认已完成任务「${target.title}」并领取 ${target.coins} 噜噜币吗？`,
+        '🪙 领取任务奖励',
+        '确定领币'
+      );
+      if (!ok) return;
+
+      const latestTasks = getShopTasks();
+      const latestTarget = latestTasks.find(t => t.id === taskId && t.target === activeUserRole);
+      if (!latestTarget || isTaskDoneForToday(latestTarget)) return;
 
       const today = getTodayStr();
-      if (target.type === 'daily') {
-        target.lastDoneDate = today;
-        target.doneAt = today;
+      if (latestTarget.type === 'daily') {
+        latestTarget.lastDoneDate = today;
+        latestTarget.doneAt = today;
       } else {
-        target.done = true;
-        target.doneAt = today;
+        latestTarget.done = true;
+        latestTarget.doneAt = today;
       }
 
       const coinsObj = getShopCoins();
-      coinsObj[activeUserRole] = (coinsObj[activeUserRole] || 0) + Number(target.coins || 0);
+      coinsObj[activeUserRole] = (coinsObj[activeUserRole] || 0) + Number(latestTarget.coins || 0);
 
-      saveShopTasks(tasks, false);
+      saveShopTasks(latestTasks, false);
       saveShopCoins(coinsObj, false);
-      const tType = target.type === 'daily' ? '每日任务' : '长期任务';
-      recordInboxEvent('🪙 任务完成', `${getMyName()}完成了${tType}「${target.title}」，获得 ${target.coins} 噜噜币`);
+      const tType = latestTarget.type === 'daily' ? '每日任务' : '长期任务';
+      recordInboxEvent('🪙 任务完成', `${getMyName()}完成了${tType}「${latestTarget.title}」，获得 ${latestTarget.coins} 噜噜币`);
       pushToCloud();
       renderTaskModal();
       renderShopModal();
       renderWheelCoins();
       spawnFxParticles(['🪙', '✨', '💖', '🎉']);
-      showToast(`🪙 恭喜获得 +${target.coins} 噜噜币！`);
+      showToast(`🪙 恭喜获得 +${latestTarget.coins} 噜噜币！`);
     }
 
-    function redeemShopGood(goodId) {
+    async function redeemShopGood(goodId) {
       const good = getShopGoods().find(g => g.id === goodId && g.target === activeUserRole);
       if (!good) return;
       const coinsObj = getShopCoins();
       const myCoins = coinsObj[activeUserRole] || 0;
       if (myCoins < good.price) return showToast(`🪙 噜噜币不足哦（当前 ${myCoins}，需要 ${good.price}）`);
-      if (!confirm(`确定花费 ${good.price} 噜噜币兑换「${good.name}」吗？（兑换后将自动存入恋爱兑换券）`)) return;
+      const ok = await showAppConfirm(
+        `确定花费 ${good.price} 噜噜币兑换「${good.name}」吗？（兑换后将自动存入恋爱兑换券）`,
+        '🎁 确认兑换卡券',
+        '确定兑换'
+      );
+      if (!ok) return;
 
-      coinsObj[activeUserRole] = myCoins - good.price;
-      saveShopCoins(coinsObj, false);
+      const latestCoins = getShopCoins();
+      if ((latestCoins[activeUserRole] || 0) < good.price) return showToast('🪙 噜噜币不足哦');
+      latestCoins[activeUserRole] -= good.price;
+      saveShopCoins(latestCoins, false);
 
       const coupons = getAllCoupons();
       coupons.unshift({
@@ -3688,8 +3768,8 @@
       const placeVal = document.getElementById('meetHistPlace').value.trim();
       const noteVal = document.getElementById('meetHistNote').value.trim();
 
-      if (!dateVal) return alert('请选择这次见面的日期哦~');
-      if (!placeVal && !noteVal) return alert('至少填一下地点或一句回忆吧~');
+      if (!dateVal) return showToast('请选择这次见面的日期哦~');
+      if (!placeVal && !noteVal) return showToast('至少填一下地点或一句回忆吧~');
 
       const list = getMeetHistory();
       list.push({
@@ -3761,7 +3841,7 @@
       const days = Math.max(1, Math.min(365, parseInt(document.getElementById('modalMeetDays').value, 10) || 1));
       const p = document.getElementById('modalMeetPlace').value.trim();
       const n = document.getElementById('modalMeetNote').value.trim();
-      if (!d) return alert('相见起始日期不能为空哦~');
+      if (!d) return showToast('相见起始日期不能为空哦~');
 
       const list = getMeetHistory();
       const target = list.find(i => i.id === editingMeetModalId);
@@ -3780,9 +3860,9 @@
       }
     }
 
-    function deleteMeetFromModal() {
+    async function deleteMeetFromModal() {
       if (!editingMeetModalId) return;
-      if (!confirm('确定要删除这条相见记录吗？')) return;
+      if (!(await showAppConfirm('确定要删除这条相见记录吗？', '🗑️ 删除记录'))) return;
       saveMeetHistory(getMeetHistory().filter(item => item.id !== editingMeetModalId), true);
       closeMeetEditModal();
       renderMeetHistory();
@@ -3902,7 +3982,7 @@
     function addGlobalPackingItem() {
       const input = document.getElementById('globalPackingInput');
       const name = input.value.trim();
-      if (!name) return alert('先输入旅行必带物品名称吧~');
+      if (!name) return showToast('先输入旅行必带物品名称吧~');
       const list = getGlobalPacking();
       list.unshift({ id: Date.now(), name, done: false });
       recordInboxEvent('🎒 必带物品', `${getMyName()}新增必带物品：${name}`);
@@ -3975,9 +4055,9 @@
       const place = document.getElementById('newTripPlace').value.trim();
       const date = document.getElementById('newTripDate').value;
       const duration = document.getElementById('newTripDuration').value.trim();
-      if (!place) return alert('请先填写这次要去的地方哦~');
-      if (!date) return alert('请选择出发日期~');
-      if (!duration) return alert('请填写计划时长（如：3天2晚）~');
+      if (!place) return showToast('请先填写这次要去的地方哦~');
+      if (!date) return showToast('请选择出发日期~');
+      if (!duration) return showToast('请填写计划时长（如：3天2晚）~');
 
       const newTrip = { id: Date.now(), place, date, duration, packing: [], items: [] };
       const list = getAllTrips();
@@ -3993,9 +4073,9 @@
       openTripDetail(newTrip.id);
     }
 
-    function deleteTrip(event, tripId) {
+    async function deleteTrip(event, tripId) {
       event.stopPropagation();
-      if (!confirm('确定要删除这次旅行记录及全部攻略吗？')) return;
+      if (!(await showAppConfirm('确定要删除这次旅行记录及全部攻略吗？', '🗑️ 删除旅程'))) return;
       saveAllTrips(getAllTrips().filter(t => t.id !== tripId), true);
       renderTripCards();
     }
@@ -4068,7 +4148,7 @@
     function addPackingItem() {
       const input = document.getElementById('newPackingInput');
       const name = input.value.trim();
-      if (!name) return alert('先输入要带的物品名称吧~');
+      if (!name) return showToast('先输入要带的物品名称吧~');
       const trips = getAllTrips();
       const trip = trips.find(t => t.id === activeTripId);
       if (!trip) return;
@@ -4154,7 +4234,7 @@
     function addTravelItem() {
       const input = document.getElementById('newTravelInput');
       const text = input.value.trim();
-      if (!text) return alert('先输入一条攻略内容吧~');
+      if (!text) return showToast('先输入一条攻略内容吧~');
       const trips = getAllTrips();
       const trip = trips.find(t => t.id === activeTripId);
       if (!trip) return;
@@ -4174,9 +4254,9 @@
       const name = document.getElementById('stayNameInput').value.trim();
       const checkIn = document.getElementById('stayCheckIn').value;
       const checkOut = document.getElementById('stayCheckOut').value;
-      if (!name) return alert('请输入酒店或民宿名称~');
-      if (!checkIn || !checkOut) return alert('请先选择入住时间和离开时间哦~');
-      if (checkOut < checkIn) return alert('离开时间不能早于入住时间哦~');
+      if (!name) return showToast('请输入酒店或民宿名称~');
+      if (!checkIn || !checkOut) return showToast('请先选择入住时间和离开时间哦~');
+      if (checkOut < checkIn) return showToast('离开时间不能早于入住时间哦~');
 
       const trips = getAllTrips();
       const trip = trips.find(t => t.id === activeTripId);
@@ -4196,8 +4276,8 @@
       const name = document.getElementById('goNameInput').value.trim();
       const departTime = document.getElementById('goDepartTime').value;
       const arriveTime = document.getElementById('goArriveTime').value;
-      if (!name) return alert('请输入车次或交通方式~');
-      if (!departTime || !arriveTime) return alert('请先选择发车时间和到达时间哦~');
+      if (!name) return showToast('请输入车次或交通方式~');
+      if (!departTime || !arriveTime) return showToast('请先选择发车时间和到达时间哦~');
 
       const trips = getAllTrips();
       const trip = trips.find(t => t.id === activeTripId);
@@ -4225,8 +4305,8 @@
       if (target) { target.done = !target.done; saveAllTrips(trips, true); renderTravelList(); }
     }
 
-    function deleteTravelItem(itemId) {
-      if (!confirm('确定要删除这条攻略吗？')) return;
+    async function deleteTravelItem(itemId) {
+      if (!(await showAppConfirm('确定要删除这条攻略吗？', '🗑️ 删除攻略'))) return;
       const trips = getAllTrips();
       const trip = trips.find(t => t.id === activeTripId);
       if (!trip || !Array.isArray(trip.items)) return;
@@ -4349,7 +4429,7 @@
       const name = nameEl.value.trim();
       const cat = catEl.value;
       const ingredients = ingEl.value.trim();
-      if (!name) return alert('请填写菜品名称哦~');
+      if (!name) return showToast('请填写菜品名称哦~');
 
       const list = getAllDishes();
       list.unshift({
@@ -4370,8 +4450,8 @@
       showToast(`🍽️ 「${name}」已加入菜单，可继续录入下一道~`);
     }
 
-    function deleteDish(id) {
-      if (!confirm('确定要从菜单中删除这道菜吗？')) return;
+    async function deleteDish(id) {
+      if (!(await showAppConfirm('确定要从菜单中删除这道菜吗？', '🗑️ 删除菜品'))) return;
       saveAllDishes(getAllDishes().filter(d => d.id !== id), false);
       saveTodayOrders(getTodayOrders().filter(o => o.dishId !== id), true);
       renderTodayOrders();
@@ -4403,7 +4483,7 @@
       const ingredients = document.getElementById('editDishIngredients').value.trim();
       const method = document.getElementById('editDishMethod').value.trim();
       const note = document.getElementById('editDishNote').value.trim();
-      if (!name) return alert('菜品名称不能为空哦~');
+      if (!name) return showToast('菜品名称不能为空哦~');
 
       const list = getAllDishes();
       const target = list.find(d => d.id === editingDishId);
@@ -4499,9 +4579,9 @@
       if (mask) mask.style.display = 'none';
     }
 
-    function clearTodayOrders() {
+    async function clearTodayOrders() {
       if (getTodayOrders().length === 0) return;
-      if (!confirm('确定清空购物车中的已选菜品吗？')) return;
+      if (!(await showAppConfirm('确定清空购物车中的已选菜品吗？', '🗑️ 清空购物车'))) return;
       saveTodayOrders([], true);
       renderTodayOrders();
       renderMenuDishes();
@@ -4510,7 +4590,7 @@
 
     function confirmTodayOrder() {
       const orders = getTodayOrders();
-      if (orders.length === 0) return alert('购物车还是空的哦，先点菜品右侧的 + 选几道菜吧~');
+      if (orders.length === 0) return showToast('购物车还是空的哦，先点菜品右侧的 + 选几道菜吧~');
 
       const dishes = getAllDishes();
       const dishSummaryList = orders.map(o => {
@@ -4648,7 +4728,7 @@
     function addUserQuote() {
       const input = document.getElementById('userNewQuoteInput');
       const val = input.value.trim();
-      if (!val) return alert('先输入一句想放进盲盒的情话吧~');
+      if (!val) return showToast('先输入一句想放进盲盒的情话吧~');
 
       const delList = getDeletedQuotes().filter(q => q !== val);
       localStorage.setItem(DELETED_QUOTES_KEY, JSON.stringify(delList));
@@ -4696,7 +4776,7 @@
       const all = getAllMergedQuotes();
       const oldText = all[currentQuoteIdx];
       const newText = document.getElementById('editQuoteTextarea').value.trim();
-      if (!newText) return alert('情话内容不能为空哦~');
+      if (!newText) return showToast('情话内容不能为空哦~');
       if (newText === oldText) return closeQuoteEditModal();
 
       addDeletedQuote(oldText);
@@ -4715,11 +4795,11 @@
       pushToCloud();
     }
 
-    function deleteCurrentQuote() {
+    async function deleteCurrentQuote() {
       const all = getAllMergedQuotes();
       if (all.length === 0 || currentQuoteIdx < 0 || !all[currentQuoteIdx]) return;
       const target = all[currentQuoteIdx];
-      if (!confirm('确定要删除当前这句盲盒情话吗？（将同步从云端移除）')) return;
+      if (!(await showAppConfirm('确定要删除当前这句盲盒情话吗？（将同步从云端移除）', '🗑️ 删除情话'))) return;
 
       addDeletedQuote(target);
       saveUserQuotes(getUserQuotes().filter(q => q !== target));
@@ -4771,8 +4851,8 @@
       const unlockDate = document.getElementById('userCapDate').value || getTodayStr();
       const title = document.getElementById('userCapTitle').value.trim();
       const content = document.getElementById('userCapBody').value.trim();
-      if (!title) return alert('给这封信起个温暖的标题吧~');
-      if (!content) return alert('信纸还是空的哦，写下想说的话再寄出吧~');
+      if (!title) return showToast('给这封信起个温暖的标题吧~');
+      if (!content) return showToast('信纸还是空的哦，写下想说的话再寄出吧~');
 
       const btn = document.getElementById('sendUserLetterBtn');
       const box = document.getElementById('composeLetterBox');
@@ -4801,7 +4881,7 @@
 
     async function deleteCapsuleAny(event, capId) {
       event.stopPropagation();
-      if (!confirm('确定要删除这封长信 / 时光胶囊吗？（删除后也将同步到云端）')) return;
+      if (!(await showAppConfirm('确定要删除这封长信 / 时光胶囊吗？（删除后也将同步到云端）', '🗑️ 删除信件'))) return;
       addDeletedCapsuleId(capId);
       saveUserCapsules(getUserCapsules().filter(c => c.id !== capId));
       renderCapsulesList();
@@ -4866,7 +4946,7 @@
     }
 
     function toggleCapsuleOpen(capId, isUnlocked, remainDays) {
-      if (!isUnlocked) return alert(`这封时间胶囊还在时光里酝酿哦，还差 ${remainDays} 天才能拆开呢 ⏳`);
+      if (!isUnlocked) return showToast(`这封时间胶囊还在时光里酝酿哦，还差 ${remainDays} 天才能拆开 ⏳`);
       const cardEl = document.getElementById(`capCard_${capId}`);
       const bodyEl = document.getElementById(`capBody_${capId}`);
       const badgeEl = document.getElementById(`capBadge_${capId}`);
@@ -4980,7 +5060,7 @@
       if (!editingCouponId) return;
       const newName = document.getElementById('editCouponNameInput').value.trim();
       const newDesc = document.getElementById('editCouponDescInput').value.trim();
-      if (!newName) return alert('特权券名称不能为空哦~');
+      if (!newName) return showToast('特权券名称不能为空哦~');
 
       const list = getAllCoupons();
       const target = list.find(c => c.id === editingCouponId);
@@ -5049,8 +5129,8 @@
       }).join('');
     }
 
-    function useCoupon(id) {
-      if (!confirm('确认现在核销使用这张恋爱兑换券吗？（使用后将永久留存且不可删除）')) return;
+    async function useCoupon(id) {
+      if (!(await showAppConfirm('确认现在核销使用这张恋爱兑换券吗？（使用后将永久留存且不可删除）', '🎟️ 确认核销', '确定核销'))) return;
       const list = getAllCoupons();
       const target = list.find(c => c.id === id);
       if (target && !target.used) {
@@ -5068,11 +5148,11 @@
       }
     }
 
-    function deleteCoupon(id) {
+    async function deleteCoupon(id) {
       const list = getAllCoupons();
       const target = list.find(c => c.id === id);
       if (target && target.used) return showToast('🔒 已核销的兑换券作为纪念不可删除哦');
-      if (!confirm('确定要删除这张未核销的恋爱兑换券吗？')) return;
+      if (!(await showAppConfirm('确定要删除这张未核销的恋爱兑换券吗？', '🗑️ 删除兑换券'))) return;
       addDeletedCouponId(id);
       saveAllCoupons(list.filter(c => c.id !== id), true);
       renderCouponsList();
@@ -5084,7 +5164,7 @@
       const descInput = document.getElementById('newCouponDescInput');
       const name = nameInput.value.trim();
       const customDesc = descInput.value.trim();
-      if (!name) return alert('先输入特权券名称吧~');
+      if (!name) return showToast('先输入特权券名称吧~');
       const list = getAllCoupons();
       list.unshift({
         id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
@@ -5208,8 +5288,8 @@
       }
     }
 
-    function deleteEvent(eventId) {
-      if (!confirm('确定要删除这条事件吗？')) return;
+    async function deleteEvent(eventId) {
+      if (!(await showAppConfirm('确定要删除这条事件吗？', '🗑️ 删除事件'))) return;
       saveAllEvents(getAllEvents().filter(item => item && item.id !== eventId), true);
       renderEventsList();
       showToast('🗑️ 已删除该事件');
@@ -5246,7 +5326,7 @@
       container.innerHTML = html;
     }
 
-    // ========== 双城进度条 + 互动爱心 ==========
+    // ========== V3.6 双城进度条 + 互动爱心（彻底修复靠近位置与合并显示 Bug） ==========
     function getHeartMissState() {
       const today = getTodayStr();
       try {
@@ -5318,11 +5398,12 @@
       const heartL = document.getElementById('heartLeft');
       const heartR = document.getElementById('heartRight');
       const heartM = document.getElementById('heartMerged');
+      if (!statusEl || !fillL || !fillR || !heartL || !heartR || !heartM) return;
 
       if (!cfg || !cfg.startDate) {
         statusEl.textContent = '点击日历设定见面行程';
         fillL.style.width = '8%'; fillR.style.width = '8%';
-        heartL.style.display = 'inline-block'; heartR.style.display = 'inline-block';
+        heartL.style.display = 'flex'; heartR.style.display = 'flex';
         heartL.style.left = '8%'; heartR.style.left = '92%';
         heartM.style.display = 'none';
         return;
@@ -5335,7 +5416,8 @@
       if (currentMeetDay > 0) {
         statusEl.textContent = totalDays > 1 ? `💞 相聚第 ${currentMeetDay}/${totalDays} 天 · 苏州与武汉零距离` : `💞 今日相见 · 苏州与武汉零距离`;
         fillL.style.width = '50%'; fillR.style.width = '50%';
-        heartL.style.display = 'none'; heartR.style.display = 'none'; heartM.style.display = 'inline-block';
+        heartL.style.display = 'none'; heartR.style.display = 'none';
+        heartM.style.display = 'flex';
         return;
       }
 
@@ -5346,33 +5428,56 @@
       if (now > meetEndMs) {
         statusEl.textContent = `✨ 上次相聚 (${cfg.startDate}) · 期待下次奔赴`;
         fillL.style.width = '50%'; fillR.style.width = '50%';
-        heartL.style.display = 'none'; heartR.style.display = 'none'; heartM.style.display = 'inline-block';
+        heartL.style.display = 'none'; heartR.style.display = 'none';
+        heartM.style.display = 'flex';
         return;
       }
 
-      const diffMs = Math.max(0, meetStartMs - now);
-      const remainDays = diffMs / 86400000;
-      const totalSpanMs = Math.max(86400000, meetStartMs - (cfg.setAt || (meetStartMs - 14 * 86400000)));
-      const timeProgress = Math.min(1, Math.max(0, 1 - diffMs / totalSpanMs));
-      const proximityBoost = remainDays <= 7 ? (1 - remainDays / 7) * 0.35 : 0;
-      const combinedRatio = Math.min(1, timeProgress * 0.65 + proximityBoost + (remainDays < 1 ? 0.25 : 0));
-      const pct = (8 + combinedRatio * 39.5).toFixed(1);
+      // V3.6 按“天”平滑靠近：从设定日(或至少14天前)到见面日，每天稳步拉近，安全上限 41%（两心合并前保持 18% 间距不重叠）
+      const todayMidnightMs = new Date(`${todayStr}T00:00:00`).getTime();
+      const remainCalendarDays = Math.max(1, Math.round((meetStartMs - todayMidnightMs) / 86400000));
 
+      let setMidnightMs = meetStartMs - 14 * 86400000;
+      if (cfg.setDate) {
+        const parsedSet = new Date(`${cfg.setDate}T00:00:00`).getTime();
+        if (!isNaN(parsedSet) && parsedSet < meetStartMs) setMidnightMs = parsedSet;
+      } else if (cfg.setAt) {
+        const sd = new Date(cfg.setAt);
+        const parsedSet = new Date(sd.getFullYear(), sd.getMonth(), sd.getDate()).getTime();
+        if (!isNaN(parsedSet) && parsedSet < meetStartMs) setMidnightMs = parsedSet;
+      }
+
+      const totalWaitDays = Math.max(1, Math.round((meetStartMs - setMidnightMs) / 86400000));
+      const elapsedDays = Math.max(0, totalWaitDays - remainCalendarDays);
+      const dayRatio = Math.min(1, Math.max(0, elapsedDays / totalWaitDays));
+      const pctNum = Math.min(41, Math.max(8, 8 + dayRatio * 33));
+      const pct = pctNum.toFixed(1);
+      const rightPct = (100 - pctNum).toFixed(1);
+
+      const diffMs = Math.max(0, meetStartMs - now);
       const diffSec = Math.floor(diffMs / 1000);
       const d = Math.floor(diffSec / 86400);
       const h = Math.floor((diffSec % 86400) / 3600);
       const m = Math.floor((diffSec % 3600) / 60);
 
       statusEl.textContent = d > 0 ? `距见面(${totalDays}天) 还有 ${d}天${h}时` : `距见面还有 ${h}时${m}分`;
-      fillL.style.width = `${pct}%`; fillR.style.width = `${pct}%`;
-      heartL.style.display = 'inline-block'; heartR.style.display = 'inline-block';
-      heartL.style.left = `${pct}%`; heartR.style.left = `${100 - parseFloat(pct)}%`;
+      fillL.style.width = `${pct}%`;
+      fillR.style.width = `${pct}%`;
+      heartL.style.display = 'flex';
+      heartR.style.display = 'flex';
+      heartL.style.left = `${pct}%`;
+      heartR.style.left = `${rightPct}%`;
       heartM.style.display = 'none';
     }
 
     function setMeetDuration(daysCount) {
       const d = Math.max(1, Math.min(365, parseInt(daysCount, 10) || 1));
-      localStorage.setItem(MEET_CONFIG_KEY, JSON.stringify({ startDate: selectedDateStr, days: d, setAt: Date.now() }));
+      localStorage.setItem(MEET_CONFIG_KEY, JSON.stringify({
+        startDate: selectedDateStr,
+        days: d,
+        setDate: getTodayStr(),
+        setAt: Date.now()
+      }));
       recordInboxEvent('✈️ 见面行程', `${getMyName()}设定见面行程：${selectedDateStr} 起共 ${d} 天`);
       refreshMeetSetupUI();
       updateCityProgress();
@@ -5385,7 +5490,7 @@
       if (val !== null && val.trim() !== '') {
         const num = parseInt(val.trim(), 10);
         if (num > 0) setMeetDuration(num);
-        else alert('请输入大于 0 的数字哦~');
+        else showToast('请输入大于 0 的数字哦~');
       }
     }
 
@@ -5552,7 +5657,7 @@
       }
     }
 
-    // ========== V3.5 左右滑动 + 年/月下拉选择恋爱农历日历 ==========
+    // ========== 左右滑动 + 年/月下拉选择恋爱农历日历 ==========
     let currentCalDate = new Date();
     let selectedDateStr = '';
     let currentAuthor = '他的悄悄话';
@@ -5611,7 +5716,6 @@
       triggerElAnim(document.getElementById('calDaysGrid'), 'subpanel-fade');
     }
 
-    // 绑定日历左右滑动（支持手机触屏 & 电脑鼠标拖拽）
     (function bindCalSwipe() {
       const box = document.getElementById('calSwipeBox');
       if (!box) return;
@@ -5805,7 +5909,7 @@
 
     async function saveNote() {
       const text = document.getElementById('noteInput').value.trim();
-      if (!text) return alert('先写点什么再保存吧~');
+      if (!text) return showToast('先写点什么再保存吧~');
 
       const btn = document.getElementById('saveNoteBtn');
       btn.disabled = true;
@@ -5834,7 +5938,7 @@
     }
 
     async function deleteNote(noteId) {
-      if (!confirm('确定要删除这条留言吗？（删除后也将同步到云端）')) return;
+      if (!(await showAppConfirm('确定要删除这条留言吗？（删除后也将同步到云端）', '🗑️ 删除留言'))) return;
       addDeletedId(noteId);
       const all = getAllNotes();
       if (all[selectedDateStr]) {
@@ -5900,7 +6004,7 @@
       if (clonedTitle) clonedTitle.textContent = '系统登录 · Portal';
 
       [
-        'cloudRetryBar', 'fxStageOverlay', 'updateModalMask', 'shyTextModalMask',
+        'cloudRetryBar', 'fxStageOverlay', 'customConfirmModalMask', 'updateModalMask', 'shyTextModalMask',
         'dishOrderNoteModalMask', 'dishEditModalMask', 'menuCartModalMask', 'floatingMenuCartBtn',
         'inboxModalMask', 'shopModalMask', 'taskModalMask', 'wheelModalMask', 'floatingSideDock',
         'quoteEditModalMask', 'couponEditModalMask', 'meetEditModalMask',
@@ -5954,7 +6058,7 @@
       const nfcUrl = `https://swdlink.github.io/DWLapp/?key=${NFC_KEY}`;
       const box = document.getElementById('nfcLinkBox');
       box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V3.5 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V3.6 完整加密版 index.html</strong><br><br>写入 NT3H2111 的专属网址：<br><strong>${nfcUrl}</strong>`;
     }
 
     // ========== 登录验证与端到端加密解锁 ==========
