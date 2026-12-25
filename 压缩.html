@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DWLapp 素材批量压缩工具（离线版）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      background: #f8fafc; color: #1e293b; padding: 28px 16px;
+      display: flex; justify-content: center;
+    }
+    .wrap { width: 100%; max-width: 760px; }
+    h1 { font-size: 20px; margin-bottom: 6px; color: #0f172a; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      background: #fff; padding: 14px 16px; border-radius: 14px;
+      border: 1px solid #e2e8f0; margin-bottom: 16px; font-size: 13px;
+    }
+    .controls label { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #334155; }
+    .controls input {
+      width: 74px; padding: 5px 8px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 13px; text-align: center;
+    }
+    .dropzone {
+      border: 2px dashed #ec4899; background: #fdf2f8; border-radius: 18px;
+      padding: 36px 20px; text-align: center; cursor: pointer;
+      transition: all 0.2s ease; margin-bottom: 18px;
+    }
+    .dropzone.dragover { background: #fce7f3; border-color: #db2777; transform: scale(1.01); }
+    .dropzone-title { font-size: 16px; font-weight: 700; color: #be185d; margin-bottom: 6px; }
+    .dropzone-sub { font-size: 12.5px; color: #9d174d; opacity: 0.8; }
+    .toolbar {
+      display: none; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; gap: 10px;
+    }
+    .stats { font-size: 13px; font-weight: 600; color: #475569; }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px;
+      font-weight: 700; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-ghost { background: #e2e8f0; color: #334155; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item {
+      display: flex; align-items: center; gap: 12px; background: #fff;
+      padding: 10px 14px; border-radius: 12px; border: 1px solid #e2e8f0;
+    }
+    .thumb {
+      width: 46px; height: 46px; border-radius: 8px; object-fit: contain;
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #fff 0% 50%) 50% / 10px 10px;
+      border: 1px solid #e2e8f0; flex-shrink: 0;
+    }
+    .info { flex: 1; min-width: 0; }
+    .fname { font-size: 13.5px; font-weight: 700; color: #0f172a; word-break: break-all; }
+    .meta { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .saved { color: #16a34a; font-weight: 700; }
+    .dl-btn {
+      border: 1px solid #fbcfe8; background: #fdf2f8; color: #db2777;
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🗜️ DWLapp 图片批量压缩工具</h1>
+    <p class="sub">纯本地浏览器离线压缩，保留原文件名；PNG 自动保透明底，JPG 自动高压缩。</p>
+
+    <div class="controls">
+      <label>背景图最大宽(px): <input type="number" id="bgMaxW" value="1080" min="400" max="2560"></label>
+      <label>贴纸最大边(px): <input type="number" id="pngMaxW" value="512" min="128" max="1024"></label>
+      <label>JPG 质量(0.1~1): <input type="number" id="jpgQ" value="0.78" step="0.05" min="0.3" max="1"></label>
+    </div>
+
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+      <div class="dropzone-title">📂 点击选择，或把 15 张图片直接拖到这里</div>
+      <div class="dropzone-sub">支持同时拖入所有 bg_*.jpg 和 sticker_*.png</div>
+      <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <span class="stats" id="statsText"></span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" onclick="clearAll()">清空</button>
+        <button class="btn" onclick="downloadAll()">⬇️ 一键全部下载</button>
+      </div>
+    </div>
+
+    <div class="list" id="resultList"></div>
+  </div>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const resultList = document.getElementById('resultList');
+    const toolbar = document.getElementById('toolbar');
+    const statsText = document.getElementById('statsText');
+
+    let compressedFiles = [];
+
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', e => { handleFiles(e.target.files); fileInput.value = ''; });
+
+    function fmtSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+
+      const bgMaxW = Math.max(400, parseInt(document.getElementById('bgMaxW').value, 10) || 1080);
+      const pngMaxW = Math.max(128, parseInt(document.getElementById('pngMaxW').value, 10) || 512);
+      const jpgQ = Math.min(1, Math.max(0.3, parseFloat(document.getElementById('jpgQ').value) || 0.78));
+
+      for (const file of files) {
+        try {
+          const res = await compressOne(file, bgMaxW, pngMaxW, jpgQ);
+          compressedFiles.push(res);
+          renderList();
+        } catch (err) {
+          console.error('压缩失败:', file.name, err);
+        }
+      }
+    }
+
+    function compressOne(file, bgMaxW, pngMaxW, jpgQ) {
+      return new Promise((resolve, reject) => {
+        const isPng = file.name.toLowerCase().endsWith('.png') || file.type === 'image/png';
+        const maxSide = isPng ? pngMaxW : bgMaxW;
+        const mime = isPng ? 'image/png' : 'image/jpeg';
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!isPng) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+
+            canvas.toBlob(blob => {
+              if (!blob) return reject(new Error('toBlob failed'));
+              const url = URL.createObjectURL(blob);
+              resolve({
+                name: file.name,
+                origSize: file.size,
+                newSize: blob.size,
+                w, h, url, blob
+              });
+            }, mime, isPng ? undefined : jpgQ);
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderList() {
+      toolbar.style.display = compressedFiles.length ? 'flex' : 'none';
+      const totalOrig = compressedFiles.reduce((s, f) => s + f.origSize, 0);
+      const totalNew = compressedFiles.reduce((s, f) => s + f.newSize, 0);
+      const ratio = totalOrig ? Math.round((1 - totalNew / totalOrig) * 100) : 0;
+      statsText.textContent = `已处理 ${compressedFiles.length} 张 · ${fmtSize(totalOrig)} → ${fmtSize(totalNew)}（减小 ${ratio}%）`;
+
+      resultList.innerHTML = compressedFiles.map((f, i) => {
+        const pct = Math.round((1 - f.newSize / f.origSize) * 100);
+        return `
+          <div class="item">
+            <img class="thumb" src="${f.url}" alt="">
+            <div class="info">
+              <div class="fname">${f.name}</div>
+              <div class="meta">
+                ${f.w}×${f.h} · ${fmtSize(f.origSize)} → <strong>${fmtSize(f.newSize)}</strong>
+                <span class="saved">(${pct >= 0 ? '省 ' + pct + '%' : '原图更小'})</span>
+              </div>
+            </div>
+            <button class="dl-btn" onclick="downloadOne(${i})">下载</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadOne(idx) {
+      const f = compressedFiles[idx];
+      if (!f) return;
+      const a = document.createElement('a');
+      a.href = f.url;
+      a.download = f.name;
+      a.click();
+    }
+
+    function downloadAll() {
+      compressedFiles.forEach((_, idx) => {
+        setTimeout(() => downloadOne(idx), idx * 260);
+      });
+    }
+
+    function clearAll() {
+      compressedFiles.forEach(f => URL.revokeObjectURL(f.url));
+      compressedFiles = [];
+      renderList();
+    }
+  </script>
+</body>
+</html>
