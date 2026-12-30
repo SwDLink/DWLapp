@@ -1279,7 +1279,7 @@
           <div id="modalPregLineChart">
         <svg class="preg-chart-svg" viewBox="0 0 310 112" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="pregLineArea_94606" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="pregLineArea_45951" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32"></stop>
               <stop offset="100%" stop-color="#ec4899" stop-opacity="0.02"></stop>
             </linearGradient>
@@ -1293,7 +1293,7 @@
           <text x="22" y="93.0" text-anchor="end" font-size="8.5" fill="#9ca3af">0%</text>
 
           <!-- 面积与折线 -->
-          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_94606)"></path>
+          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_45951)"></path>
           <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
 
           <!-- 排卵日高峰垂直虚线与小花点 -->
@@ -1494,7 +1494,7 @@
 
   <button class="floating-cart-fab" id="floatingMenuCartBtn" onclick="openMenuCartModal()" style="display: none;">
     <span>🛒 购物车</span>
-    <span class="floating-cart-badge" id="todayOrderCount" style="display: none;">0</span>
+    <span class="floating-cart-badge" id="todayOrderCount">0</span>
   </button>
 
   <div class="modal-mask" id="quoteEditModalMask" style="display:none;" onclick="if(event.target===this) closeQuoteEditModal()">
@@ -1696,7 +1696,7 @@
       <div class="dev-panel" id="devPanel" style="display: none;">
         <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">🛠️ <strong>本地打包导出 (V5.0.4)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。</p>
         <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V5.0.4)】</button>
-        <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
+        <div class="dev-box" id="nfcLinkBox" style="display: none;"><strong>✅ 已下载 V5.0 完整加密版 index.html</strong><br><br>写入 NFC 网址：<br><strong>https://swdlink.github.io/DWLapp/?key=M4kX9pT2vL7nQ5wR8jB3hF6dS1cG0yZ2</strong></div>
       </div>
     </div>
   </div>
@@ -1742,17 +1742,17 @@
       </div>
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
         <div class="time-unit"><span class="time-num" id="tDays">293</span><span class="time-txt">天</span></div>
-        <div class="time-unit"><span class="time-num" id="tHours">20</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">57</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">16</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tHours">21</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">11</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">24</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">9</span><span class="time-txt">月</span></div>
         <div class="time-unit"><span class="time-num" id="tyDays">18</span><span class="time-txt">日</span></div>
-        <div class="time-unit"><span class="time-num" id="tyHours">20</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">57</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">16</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyHours">21</span><span class="time-txt">时</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">11</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">24</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1827,7 +1827,7 @@
         <div id="homePregLineChart">
         <svg class="preg-chart-svg" viewBox="0 0 310 112" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="pregLineArea_31870" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="pregLineArea_1737" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32"></stop>
               <stop offset="100%" stop-color="#ec4899" stop-opacity="0.02"></stop>
             </linearGradient>
@@ -1841,7 +1841,7 @@
           <text x="22" y="93.0" text-anchor="end" font-size="8.5" fill="#9ca3af">0%</text>
 
           <!-- 面积与折线 -->
-          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_31870)"></path>
+          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_1737)"></path>
           <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
 
           <!-- 排卵日高峰垂直虚线与小花点 -->
@@ -1900,7 +1900,7 @@
   </div>
 
   <!-- ==================== 导航 4（V5.0.1 图2风格）：🌸 记录 ==================== -->
-  <div class="card tab-anim-enter" id="tabPeriodView" style="display: none;">
+  <div class="card" id="tabPeriodView" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
       <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:2px;"><img src="./assets/sticker_mood_hug.png" class="page-deco-sticker" style="width:36px; height:36px;" alt="" onerror="this.style.display='none'"><div class="badge" style="margin-bottom:0;">🌸 经期与每日记录</div></div>
       <button class="cycle-mini-btn" onclick="openCycleAnalysisModal()">📊 分析</button>
@@ -1928,8 +1928,8 @@
     <!-- 图2风格分析横幅 -->
     <div class="meiyou-promo-bar" style="margin-bottom:10px; text-align:left;">
       <div>
-        <div class="meiyou-promo-title" id="recDateBannerTitle">今天 · 2026-12-30（黄体期）</div>
-        <div class="meiyou-promo-sub" id="recDateBannerSub">点击下方各行右侧「+」号展开记录，完成后点底部保存</div>
+        <div class="meiyou-promo-title" id="recDateBannerTitle">当前选中：今天</div>
+        <div class="meiyou-promo-sub" id="recDateBannerSub">点击下方各行右侧「+」号即可展开记录</div>
       </div>
       <button class="meiyou-promo-btn" onclick="openCycleAnalysisModal()">去查看</button>
     </div>
@@ -1946,8 +1946,8 @@
           </div>
           <div class="rec-row-right">
             <div class="rec-yn-seg">
-              <button type="button" id="recPeriodYesBtn" onclick="setRecPeriodStatus(true)" class="">是</button>
-              <button type="button" id="recPeriodNoBtn" onclick="setRecPeriodStatus(false)" class="">否</button>
+              <button type="button" id="recPeriodYesBtn" onclick="setRecPeriodStatus(true)">是</button>
+              <button type="button" id="recPeriodNoBtn" onclick="setRecPeriodStatus(false)">否</button>
             </div>
           </div>
         </div>
@@ -1955,31 +1955,31 @@
           <!-- 经量（5滴水滴 + 可视化流量指标条） -->
           <div class="rec-sub-row" style="flex-direction:column; align-items:stretch; gap:4px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <div class="rec-sub-label"><span>💧 流量</span><span class="rec-sub-val-tag" id="recFlowLevelText">未选</span></div>
-              <div class="rec-rating-group" id="recFlowDrops"><button type="button" class="rec-drop-btn " onclick="setRecField('flow', 1)" title="极少">💧</button><button type="button" class="rec-drop-btn " onclick="setRecField('flow', 2)" title="较少">💧</button><button type="button" class="rec-drop-btn " onclick="setRecField('flow', 3)" title="适中">💧</button><button type="button" class="rec-drop-btn " onclick="setRecField('flow', 4)" title="偏多">💧</button><button type="button" class="rec-drop-btn " onclick="setRecField('flow', 5)" title="量大">💧</button></div>
+              <div class="rec-sub-label"><span>💧 流量</span><span class="rec-sub-val-tag" id="recFlowLevelText">适中</span></div>
+              <div class="rec-rating-group" id="recFlowDrops"></div>
             </div>
             <div class="flow-meter-wrap" id="recFlowMeterWrap">
               <div class="flow-meter-top">
                 <span>经期流量指标</span>
-                <strong id="recFlowMetricDesc">未记录流量指标</strong>
+                <strong id="recFlowMetricDesc">适中 · 约 15~30ml/天</strong>
               </div>
-              <div class="flow-meter-segs" id="recFlowMeterSegs"><div class="flow-meter-seg " onclick="setRecField('flow', 1)" style="cursor:pointer;"></div><div class="flow-meter-seg " onclick="setRecField('flow', 2)" style="cursor:pointer;"></div><div class="flow-meter-seg " onclick="setRecField('flow', 3)" style="cursor:pointer;"></div><div class="flow-meter-seg " onclick="setRecField('flow', 4)" style="cursor:pointer;"></div><div class="flow-meter-seg " onclick="setRecField('flow', 5)" style="cursor:pointer;"></div></div>
+              <div class="flow-meter-segs" id="recFlowMeterSegs"></div>
             </div>
           </div>
           <!-- 痛经（5级闪电） -->
           <div class="rec-sub-row">
             <div class="rec-sub-label"><span>⚡ 痛经</span><span class="rec-sub-val-tag" id="recPainLevelText">无痛</span></div>
-            <div class="rec-rating-group" id="recPainBolts"><button type="button" class="rec-bolt-btn " onclick="setRecPainLevel(1)" title="轻微">⚡</button><button type="button" class="rec-bolt-btn " onclick="setRecPainLevel(2)" title="轻度">⚡</button><button type="button" class="rec-bolt-btn " onclick="setRecPainLevel(3)" title="中度">⚡</button><button type="button" class="rec-bolt-btn " onclick="setRecPainLevel(4)" title="较重">⚡</button><button type="button" class="rec-bolt-btn " onclick="setRecPainLevel(5)" title="剧痛">⚡</button></div>
+            <div class="rec-rating-group" id="recPainBolts"></div>
           </div>
           <!-- 经血颜色（5色圆点） -->
           <div class="rec-sub-row">
-            <div class="rec-sub-label"><span>🎨 颜色</span><span class="rec-sub-val-tag" id="recColorText">未选</span></div>
-            <div class="rec-color-group" id="recBloodColors"><button type="button" class="rec-color-dot " style="background:#fda4af;" onclick="toggleRecField('bloodColor','light_red')" title="淡红"></button><button type="button" class="rec-color-dot " style="background:#ef4444;" onclick="toggleRecField('bloodColor','bright_red')" title="鲜红"></button><button type="button" class="rec-color-dot " style="background:#991b1b;" onclick="toggleRecField('bloodColor','dark_red')" title="暗红"></button><button type="button" class="rec-color-dot " style="background:#92400e;" onclick="toggleRecField('bloodColor','brown')" title="棕褐"></button><button type="button" class="rec-color-dot " style="background:#451a2b;" onclick="toggleRecField('bloodColor','black_red')" title="黑红"></button></div>
+            <div class="rec-sub-label"><span>🎨 颜色</span><span class="rec-sub-val-tag" id="recColorText">鲜红</span></div>
+            <div class="rec-color-group" id="recBloodColors"></div>
           </div>
           <!-- 经血质地/血块 -->
           <div class="rec-sub-row" style="flex-direction:column; align-items:flex-start; gap:6px;">
             <div class="rec-sub-label"><span>🫧 质地 / 血块</span></div>
-            <div class="rec-chip-wrap" id="recClotChips"><button type="button" class="rec-chip " onclick="toggleRecField('clot','正常无块')">正常无块</button><button type="button" class="rec-chip " onclick="toggleRecField('clot','稀薄')">稀薄</button><button type="button" class="rec-chip " onclick="toggleRecField('clot','黏稠')">黏稠</button><button type="button" class="rec-chip " onclick="toggleRecField('clot','少量血块')">少量血块</button><button type="button" class="rec-chip " onclick="toggleRecField('clot','较多血块')">较多血块</button></div>
+            <div class="rec-chip-wrap" id="recClotChips"></div>
           </div>
         </div>
       </div>
@@ -1997,7 +1997,7 @@
           </div>
         </div>
         <div class="rec-drawer" id="recDrawer_love">
-          <div class="rec-chip-wrap" id="recLoveChips"><button type="button" class="rec-chip " onclick="toggleRecField('love','protected')">🛡️ 有防护</button><button type="button" class="rec-chip " onclick="toggleRecField('love','unprotected')">💕 无防护</button><button type="button" class="rec-chip " onclick="toggleRecField('love','cuddle')">✨ 温柔贴贴</button></div>
+          <div class="rec-chip-wrap" id="recLoveChips"></div>
         </div>
       </div>
 
@@ -2014,7 +2014,7 @@
           </div>
         </div>
         <div class="rec-drawer" id="recDrawer_symptoms">
-          <div class="rec-chip-wrap" id="recSymptomChips"><button type="button" class="rec-chip " onclick="toggleRecSymptom('痛经')">痛经</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('腰酸')">腰酸</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('怕冷')">怕冷</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('胸胀')">胸胀</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('头痛')">头痛</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('疲惫嗜睡')">疲惫嗜睡</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('冒痘')">冒痘</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('水肿')">水肿</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('腹胀')">腹胀</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('食欲大增')">食欲大增</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('分泌物多')">分泌物多</button><button type="button" class="rec-chip " onclick="toggleRecSymptom('失眠')">失眠</button></div>
+          <div class="rec-chip-wrap" id="recSymptomChips"></div>
         </div>
       </div>
 
@@ -2026,12 +2026,12 @@
             <span class="rec-row-title">心情</span>
           </div>
           <div class="rec-row-right" onclick="event.stopPropagation()">
-            <div class="rec-mood-quick" id="recMoodQuickBar"><button type="button" class="rec-mood-qbtn " onclick="toggleRecField('mood','happy')" title="😊 开心">😊</button><button type="button" class="rec-mood-qbtn " onclick="toggleRecField('mood','sweet')" title="🥰 甜蜜">🥰</button><button type="button" class="rec-mood-qbtn " onclick="toggleRecField('mood','calm')" title="😌 平静">😌</button><button type="button" class="rec-mood-qbtn " onclick="toggleRecField('mood','sleepy')" title="😴 犯困">😴</button><button type="button" class="rec-mood-qbtn " onclick="toggleRecField('mood','sad')" title="🥺 委屈">🥺</button></div>
+            <div class="rec-mood-quick" id="recMoodQuickBar"></div>
             <button type="button" class="rec-plus-btn" id="recPlus_mood" onclick="toggleRecDrawer('mood')">+</button>
           </div>
         </div>
         <div class="rec-drawer" id="recDrawer_mood">
-          <div class="rec-chip-wrap" id="recMoodChips"><button type="button" class="rec-chip " onclick="toggleRecField('mood','happy')">😊 开心</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','sweet')">🥰 甜蜜</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','calm')">😌 平静</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','sleepy')">😴 犯困</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','sad')">🥺 委屈</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','angry')">😤 烦躁</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','cry')">😭 想哭</button><button type="button" class="rec-chip " onclick="toggleRecField('mood','anxious')">🤯 焦虑</button></div>
+          <div class="rec-chip-wrap" id="recMoodChips"></div>
         </div>
       </div>
 
@@ -2060,7 +2060,7 @@
   </div>
 
   <!-- ==================== 导航 5：🎁 约定 ==================== -->
-  <div class="card tab-anim-enter" id="tabPromiseView" style="display: none;">
+  <div class="card" id="tabPromiseView" style="display:none;">
     <div class="badge promise-top-badge">🎁 我们的甜蜜约定</div>
     <div class="sub-tabs">
       <button class="sub-tab-btn active" id="subTabCouponBtn" onclick="switchPromiseSubTab('coupon')">🎟️ 兑换券(<span id="couponAvailCount">26</span>)</button>
@@ -2074,10 +2074,10 @@
         <div class="event-add-row" style="margin-bottom:0;"><input type="text" id="newCouponDescInput" placeholder="自定义小字说明"><button class="event-add-btn" onclick="addCustomCoupon()">+ 发券</button></div>
       </div>
       <div class="coupon-toolbar">
-        <div class="coupon-ctrl-group"><button class="coupon-mini-ctrl" id="couponSortBtn" onclick="cycleCouponSort()">↕️ 时间新→旧</button><button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">📋 精简行</button></div>
+        <div class="coupon-ctrl-group"><button class="coupon-mini-ctrl" id="couponSortBtn" onclick="cycleCouponSort()">↕️ 时间新→旧</button><button class="coupon-mini-ctrl" id="couponViewCycleBtn" onclick="cycleCouponViewMode()">🗂️ 大图标</button></div>
         <div class="coupon-ctrl-group"><button class="coupon-mini-ctrl" id="couponMaskToggleBtn" onclick="toggleCouponMask()">🙈 隐藏</button><button class="coupon-mini-ctrl" id="couponCollapseBtn" onclick="toggleCouponCollapse()">收起 ▴</button></div>
       </div>
-      <div class="coupon-grid list-mode" id="couponListContainer"></div>
+      <div class="coupon-grid" id="couponListContainer"></div>
     </div>
     <div id="subPanelEvent" style="display:none;">
       <div class="event-dashboard">
@@ -2100,20 +2100,20 @@
         <div class="meet-form-row-date" style="margin-bottom:8px;"><input type="text" id="newShopGoodName" placeholder="卡券名称"><input type="number" id="newShopGoodPrice" min="1" max="9999" value="20"></div>
         <div class="event-add-row" style="margin-bottom:0;"><input type="text" id="newShopGoodDesc" placeholder="卡券说明（可选）"><button class="event-add-btn" onclick="addShopGood()">+ 上架</button></div>
       </div>
-      <div class="section-head"><span>📋 我发布的任务</span><span class="section-pill" id="mgrTaskCount">6 条</span></div>
+      <div class="section-head"><span>📋 我发布的任务</span><span class="section-pill" id="mgrTaskCount">0 条</span></div>
       <div id="mgrTasksList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px; max-height:170px; overflow-y:auto;"></div>
-      <div class="section-head"><span>🎁 我上架的兑换卡券</span><span class="section-pill" id="mgrGoodCount">15 件</span></div>
+      <div class="section-head"><span>🎁 我上架的兑换卡券</span><span class="section-pill" id="mgrGoodCount">0 件</span></div>
       <div id="mgrGoodsList" class="shop-goods-grid" style="max-height:220px; overflow-y:auto;"></div>
     </div>
   </div>
 
   <!-- ==================== 导航 6：✈️ 旅行 ==================== -->
-  <div class="card tab-anim-enter" id="tabTravelView" style="display: none;">
-    <div id="travelHomeStage" style="display: block;">
+  <div class="card" id="tabTravelView" style="display:none;">
+    <div id="travelHomeStage">
       <div class="global-packing-card">
         <div class="global-packing-head" onclick="toggleGlobalPackingBody()">
           <div class="global-packing-title">🎒 旅行必带物品清单</div>
-          <div class="section-head-right"><span class="section-pill" id="globalPackingCountLabel">11/25</span><span style="font-size:11px; color:#b45309; font-weight:700;" id="globalPackingToggleHint">展开 ▾</span></div>
+          <div class="section-head-right"><span class="section-pill" id="globalPackingCountLabel">0/0</span><span style="font-size:11px; color:#b45309; font-weight:700;" id="globalPackingToggleHint">展开 ▾</span></div>
         </div>
         <div class="global-packing-body" id="globalPackingBody" style="display:none;">
           <div class="event-add-row" style="margin-bottom:6px;"><input type="text" id="globalPackingInput" placeholder="添加必带物品..."><button class="event-add-btn" onclick="addGlobalPackingItem()">+ 添加</button></div>
@@ -2130,7 +2130,7 @@
         <div class="meet-form-row"><input type="date" id="newTripDate"><input type="text" id="newTripDuration" placeholder="时长（如：3天2晚）"></div>
         <div style="display:flex; gap:8px; margin-top:4px;"><button class="btn btn-ghost" style="width:32%; margin-bottom:0;" onclick="toggleNewTripForm()">取消</button><button class="btn" style="flex:1; margin-bottom:0;" onclick="createAndEnterTrip()">✈️ 创建并进入攻略</button></div>
       </div>
-      <div class="section-head"><span>📍 去过 / 计划去的地方</span><span class="section-pill" id="tripTotalCountLabel">共 2 站</span></div>
+      <div class="section-head"><span>📍 去过 / 计划去的地方</span><span class="section-pill" id="tripTotalCountLabel">共 0 站</span></div>
       <div class="trip-cards-grid" id="tripCardsGrid"></div>
     </div>
     <div id="travelDetailStage" style="display:none;">
@@ -2168,13 +2168,13 @@
   </div>
 
   <!-- ==================== 导航 7：🍽️ 菜单 ==================== -->
-  <div class="card tab-anim-enter" id="tabMenuView" style="display: none;">
+  <div class="card" id="tabMenuView" style="display:none;">
     <div class="env-header-banner">
       <div class="banner-left-with-sticker"><img src="./assets/sticker_food_bento.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'"><div><div class="env-banner-title">🍽️ 专属私房菜单</div><div class="env-banner-sub">点菜品可编辑食材/做法，点 + 加购并填备注</div></div></div>
       <div class="menu-head-btns"><button class="menu-hist-btn" onclick="toggleOrderHistDrawer()">📜 记录</button><button class="write-letter-toggle-btn" id="toggleAddDishBtn" onclick="toggleAddDishForm()">+ 添菜</button></div>
     </div>
     <div class="order-hist-drawer" id="orderHistDrawer" style="display:none;">
-      <div class="section-head" style="margin-bottom:4px;"><span>📜 历史点菜记录</span><span class="section-pill" id="orderHistCountLabel">共 2 单</span></div>
+      <div class="section-head" style="margin-bottom:4px;"><span>📜 历史点菜记录</span><span class="section-pill" id="orderHistCountLabel">共 0 单</span></div>
       <div class="order-hist-list" id="orderHistListContainer"></div>
     </div>
     <div class="compose-letter-box" id="addDishFormBox" style="display:none;">
@@ -2304,7 +2304,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "XbS+BDMOtM3PxwIEJrn6AoX3KivPS3I9V9Bi8DQ8PD/7dqPFwF12D+baGaZ7uhLQVZk9QIUK2oDFTskv4vFtMp8=";
+    const ENCRYPTED_BUNDLE = "5QI/FXnrMkJtkfqqjXs1NTBpDsm8HtI5SSuwiAUQIyaVMW43esUQ7T/yBxQ6dBQVSx8pfhdmKilzo8rj8Ntx7LI=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
