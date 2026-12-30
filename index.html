@@ -933,7 +933,7 @@
     body.dark-mode .rec-plus-btn { background: #0f172a; }
 
 
-    /* ========== V5.0.4 首页日历经期色彩反馈 ========== */
+    /* ========== V5.0.5 首页日历经期色彩反馈 ========== */
     .cal-day.cal-p-actual { background: #f43f5e !important; color: #ffffff !important; box-shadow: 0 3px 10px rgba(244, 63, 94, 0.28); }
     .cal-day.cal-p-actual .cal-solar, .cal-day.cal-p-actual .cal-lunar { color: #ffffff !important; font-weight: 800; }
     .cal-day.cal-p-actual .cal-dot-unread { background: #ffffff; }
@@ -954,7 +954,7 @@
     body.dark-mode .cal-day.cal-p-fertile { background: rgba(168, 85, 247, 0.16) !important; }
     body.dark-mode .cal-day.cal-p-safe .cal-solar { color: #4ade80 !important; }
 
-    /* ========== V5.0.4 圆环中心卵泡发育动态形象 ========== */
+    /* ========== V5.0.5 圆环中心卵泡发育动态形象 ========== */
     .meiyou-ring-stage { position: relative; width: 248px; height: 248px; margin: 4px auto 8px; }
     .ring-mascot-center {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -985,7 +985,7 @@
     .follicle-stage-pill.phase-luteal { background: #fffbeb; border-color: #fde68a; color: #b45309; }
     body.dark-mode .follicle-stage-pill { background: #1e293b; border-color: #475569; color: #f8fafc; }
 
-    /* ========== V5.0.4 怀孕几率折线图卡片 ========== */
+    /* ========== V5.0.5 怀孕几率折线图卡片 ========== */
     .preg-chart-card {
       background: linear-gradient(180deg, #fffcfd 0%, #fff5f7 100%);
       border: 1px solid #fce7f3; border-radius: 16px;
@@ -1003,7 +1003,7 @@
     body.dark-mode .preg-chart-card { background: #1e293b; border-color: #334155; }
     body.dark-mode .preg-chart-head { color: #f8fafc; }
 
-    /* ========== V5.0.4 记录页经期细化子行（5滴流量 / 5闪电痛经 / 经血颜色） ========== */
+    /* ========== V5.0.5 记录页经期细化子行（5滴流量 / 5闪电痛经 / 经血颜色） ========== */
     .rec-period-subrows {
       display: none; border-top: 1px dashed #fce7f3;
       background: #fffafb; padding: 4px 14px 10px 34px;
@@ -1037,7 +1037,7 @@
     body.dark-mode .rec-sub-label { color: #e2e8f0; }
 
   
-    /* ========== V5.0.4 过渡动画强化 + 皮肤/背景 Bug 修复 + 新贴纸样式 ========== */
+    /* ========== V5.0.5 过渡动画强化 + 皮肤/背景 Bug 修复 + 新贴纸样式 ========== */
     .romantic-bg-layer {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
       width: 100vw; height: 100lvh; min-height: 100dvh;
@@ -1128,7 +1128,7 @@
     body.dark-mode .rec-yn-seg { background: #0f172a !important; border-color: #334155 !important; }
     body.dark-mode .rec-tex-chip { background: #1e293b !important; border-color: #475569 !important; color: #e2e8f0 !important; }
 
-    /* V5.0.4 新增页面专属 3D 装饰贴纸 */
+    /* V5.0.5 新增页面专属 3D 装饰贴纸 */
     .page-deco-sticker {
       width: 44px; height: 44px; object-fit: contain; flex-shrink: 0;
       filter: drop-shadow(0 4px 10px var(--accent-shadow-soft));
@@ -1139,7 +1139,7 @@
     .banner-left-with-sticker { display: flex; align-items: center; gap: 9px; min-width: 0; }
 
 
-    /* ========== V5.0.4 显示 Bug 修复 + 流量指标 + 播放器起止 UI ========== */
+    /* ========== V5.0.5 显示 Bug 修复 + 流量指标 + 播放器起止 UI ========== */
     /* 修复 V5.0.3 误设 display:flex 未设 flex-direction:column 导致的横向溢出 Bug */
     .rec-period-subrows.open {
       display: flex !important;
@@ -1218,6 +1218,26 @@
       background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3;
     }
 
+
+    /* ========== V5.0.5 日历 7 列绝对等宽修复 + 缺失关键帧补全 ========== */
+    .cal-weekdays, .cal-days, .pcal-grid {
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    }
+    .cal-day, .pcal-cell {
+      min-width: 0 !important;
+      width: 100% !important;
+      overflow: hidden;
+    }
+    .cal-lunar {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @keyframes mascotFloatGentle {
+      0% { transform: translateY(0px) rotate(-2deg); }
+      100% { transform: translateY(-5px) rotate(2deg); }
+    }
+
   </style>
 </head>
 
@@ -1279,7 +1299,7 @@
           <div id="modalPregLineChart">
         <svg class="preg-chart-svg" viewBox="0 0 310 112" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="pregLineArea_45951" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="pregLineArea_15950" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32"></stop>
               <stop offset="100%" stop-color="#ec4899" stop-opacity="0.02"></stop>
             </linearGradient>
@@ -1293,7 +1313,7 @@
           <text x="22" y="93.0" text-anchor="end" font-size="8.5" fill="#9ca3af">0%</text>
 
           <!-- 面积与折线 -->
-          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_45951)"></path>
+          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_15950)"></path>
           <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
 
           <!-- 排卵日高峰垂直虚线与小花点 -->
@@ -1313,6 +1333,7 @@
           <text x="157.0" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#9333ea">🌸排卵日</text>
           <text x="237.6" y="107" text-anchor="middle" font-size="9" font-weight="600" fill="#d97706">黄体期</text>
         </svg>
+        <div class="preg-ref-note">📚 曲线参考 Wilcox 等 (NEJM, 1995) 排卵窗受孕概率研究；因个体排卵存在波动，仅供参考，不作避孕依据。</div>
       </div>
         </div>
       </div>
@@ -1356,17 +1377,16 @@
   </div>
 
   <!-- V5.0 更新提示弹窗 -->
-  <div class="modal-mask" id="updateModalMask" style="display:none;">
+  <div class="modal-mask" id="updateModalMask" style="display: none;">
     <div class="update-modal">
-      <span class="update-badge">🛠️ 细节修复与体验升级 · V5.0.4</span>
-      <div class="update-title">修复排版与加号对比度、新增流量指标与经期 ▶/⏹ 标识</div>
+      <span class="update-badge">🛠️ 细节修复与体验优化 · V5.0.5</span>
+      <div class="update-title">日历等宽对齐、左右滑动切月回归与全局 Bug 修复</div>
       <ul class="update-list">
-        <li><strong>🔧 修复记录页排版错误</strong>：修复「月经来了」展开后流量/痛经/颜色横向挤压溢出的问题，恢复清爽纵向分行排布。</li>
-        <li><strong>➕ 修复加号看不清问题</strong>：右侧「+」号按钮改为高对比度纯白符号配主题渐变底色，展开旋转为「×」清晰可见。</li>
-        <li><strong>💧 新增经期流量指标</strong>：5 级流量附带科学参考范围（极少 ~ 量大）与可视化进度条，日历格子同步显示当期流量指示点。</li>
-        <li><strong>▶ / ⏹ 经期起止播放器 UI</strong>：经期第一天自动标注播放器「▶ 开始」微标，结束当天自动标注「⏹ 结束」微标。</li>
+        <li><strong>📐 修复日历列宽不等</strong>：首页日历与记录页日历全面升级为 <code>minmax(0, 1fr)</code> 绝对等宽网格，彻底解决周三等列被挤窄的问题。</li>
+        <li><strong>👆 首页日历左右滑动回归</strong>：重新为首页日历与记录页日历绑定流畅的左右滑动切月手势，并附带方向过渡动画。</li>
+        <li><strong>🐛 隐藏 Bug 修复</strong>：补全页面贴纸缺失的 <code>mascotFloatGentle</code> 浮动动画、补全怀孕折线图文献标注并同步导出版本号。</li>
       </ul>
-      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V5.0.4 体验 💖</button>
+      <button class="btn" style="margin-bottom:0;" onclick="closeUpdateModal()">开启 V5.0.5 体验 💖</button>
     </div>
   </div>
 
@@ -1593,7 +1613,7 @@
   </div>
 
   <div class="card role-select-card" id="roleSelectView" style="display:none;">
-    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V5.0</div>
+    <div class="badge" style="margin-bottom:12px;">✨ 欢迎来到专属空间 · V5.0.5</div>
     <div class="role-select-title">请选择你的专属视角</div>
     <div class="role-select-sub">将为你定制专属信箱、经期关怀建议与商店体验</div>
     <div class="role-btn-grid">
@@ -1653,7 +1673,7 @@
     </div>
 
     <div class="env-header-banner">
-      <div class="banner-left-with-sticker"><img src="./assets/sticker_love_letter.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'"><div><div class="env-banner-title">💌 见字如面 · 双人信箱</div><div class="env-banner-sub">他与她都能随时写信或封存时光胶囊</div></div></div>
+      <div class="banner-left-with-sticker"><img src="./assets/sticker_love_letter.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'" style="display: none;"><div><div class="env-banner-title">💌 见字如面 · 双人信箱</div><div class="env-banner-sub">他与她都能随时写信或封存时光胶囊</div></div></div>
       <button class="write-letter-toggle-btn" id="toggleComposeBtn" onclick="toggleComposeBox()">✍️ 写一封信</button>
     </div>
 
@@ -1694,9 +1714,9 @@
       <div class="section-head"><span>⏳ 双方长信 &amp; 时光胶囊</span><span class="section-pill" id="capsuleStatusLabel">共 15 封</span></div>
       <div class="capsule-list" id="capsuleListContainer"></div>
       <div class="dev-panel" id="devPanel" style="display: none;">
-        <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">🛠️ <strong>本地打包导出 (V5.0.4)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。</p>
-        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V5.0.4)】</button>
-        <div class="dev-box" id="nfcLinkBox" style="display: none;"><strong>✅ 已下载 V5.0 完整加密版 index.html</strong><br><br>写入 NFC 网址：<br><strong>https://swdlink.github.io/DWLapp/?key=M4kX9pT2vL7nQ5wR8jB3hF6dS1cG0yZ2</strong></div>
+        <p style="font-size:12px; color:#6b7280; margin-bottom:10px;">🛠️ <strong>本地打包导出 (V5.0.5)</strong>：导出时自动抹除明文账号、密码与密钥，生成可安全上传 GitHub 的上锁版。</p>
+        <button class="btn btn-green" onclick="exportLockedVersion()">一键导出【上锁版 index.html (V5.0.5)】</button>
+        <div class="dev-box" id="nfcLinkBox" style="display: none;"></div>
       </div>
     </div>
   </div>
@@ -1707,7 +1727,7 @@
       <span class="role-pill" id="roleSwitchPill" onclick="openRoleSwitcher()">♂️ 他</span>
       <button class="theme-pill" id="themeToggleBtn" onclick="toggleDarkMode()">🌙</button>
       <button class="theme-pill skin-btn" onclick="openThemePickerModal()">🎨 皮肤</button>
-      <span class="ver-pill" onclick="openUpdateModal(true)">V5.0.4</span>
+      <span class="ver-pill" onclick="openUpdateModal(true)">V5.0.5</span>
       <div class="sync-pill" id="syncStatusPill" onclick="pullFromCloud(true)">☁️ 已同步</div>
       <button class="inbox-pill" onclick="openInboxModal()">🔔 信箱<span class="inbox-dot" id="inboxUnreadDot" style="display: inline-block;">49</span></button>
     </div>
@@ -1715,7 +1735,7 @@
     <div class="fest-banner-strip" id="festBannerStrip" style="display: none;"></div>
 
     <div class="home-mascot-stage" id="homeMascotStage" onclick="pokeHomeMascot()">
-      <img src="./assets/sticker_daily_hearts.png" class="home-moving-mascot" id="homeMovingMascot" alt="巡游贴纸" onerror="this.style.display='none'" style="display: block;">
+      <img src="./assets/sticker_daily_hearts.png" class="home-moving-mascot" id="homeMovingMascot" alt="巡游贴纸" onerror="this.style.display='none'" style="display: none;">
       <span class="home-mascot-caption" id="homeMascotCaption">✨ 点一下巡游双心贴纸，接收今日份甜蜜祝福</span>
     </div>
 
@@ -1743,16 +1763,16 @@
       <div class="timer-grid" id="timerGridDays" style="display: grid;">
         <div class="time-unit"><span class="time-num" id="tDays">293</span><span class="time-txt">天</span></div>
         <div class="time-unit"><span class="time-num" id="tHours">21</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tMins">11</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tSecs">24</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tMins">20</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tSecs">44</span><span class="time-txt">秒</span></div>
       </div>
       <div class="timer-grid-ymd" id="timerGridYmd" style="display:none;">
         <div class="time-unit"><span class="time-num" id="tyYears">0</span><span class="time-txt">年</span></div>
         <div class="time-unit"><span class="time-num" id="tyMonths">9</span><span class="time-txt">月</span></div>
         <div class="time-unit"><span class="time-num" id="tyDays">18</span><span class="time-txt">日</span></div>
         <div class="time-unit"><span class="time-num" id="tyHours">21</span><span class="time-txt">时</span></div>
-        <div class="time-unit"><span class="time-num" id="tyMins">11</span><span class="time-txt">分</span></div>
-        <div class="time-unit"><span class="time-num" id="tySecs">24</span><span class="time-txt">秒</span></div>
+        <div class="time-unit"><span class="time-num" id="tyMins">20</span><span class="time-txt">分</span></div>
+        <div class="time-unit"><span class="time-num" id="tySecs">44</span><span class="time-txt">秒</span></div>
       </div>
     </div>
 
@@ -1784,7 +1804,7 @@
       </div>
       <div class="meiyou-phase-sub" id="meiyouPhaseSub">距离下次月经(1月6日) 还有7天</div>
 
-      <!-- V5.0.4 SVG 四阶段环形周期仪表盘 + 中心卵泡发育 3D 贴图角色 + 动态指针 -->
+      <!-- V5.0.5 SVG 四阶段环形周期仪表盘 + 中心卵泡发育 3D 贴图角色 + 动态指针 -->
       <div class="meiyou-ring-stage" id="meiyouRingStage">
         <svg class="meiyou-ring-svg" viewBox="0 0 248 248" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -1810,15 +1830,15 @@
           <circle cx="40.5" cy="114.6" r="4" fill="#f43f5e"></circle>
         </svg>
         <div class="ring-mascot-center">
-          <img src="./assets/period_mascot_luteal.png" class="ring-mascot-img" alt="卵泡发育形象" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-          <div class="ring-mascot-fallback">🌙</div>
+          <img src="./assets/period_mascot_luteal.png" class="ring-mascot-img" alt="卵泡发育形象" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="display: none;">
+          <div class="ring-mascot-fallback" style="display: block;">🌙</div>
         </div>
       </div>
       <div style="text-align:center;">
         <div class="follicle-stage-pill phase-luteal" id="follicleStagePill">🌙 黄体形成休养 · 温柔呵护期</div>
       </div>
 
-      <!-- V5.0.4 首页怀孕几率折线图 -->
+      <!-- V5.0.5 首页怀孕几率折线图 -->
       <div class="preg-chart-card">
         <div class="preg-chart-head">
           <span>📈 周期怀孕几率折线</span>
@@ -1827,7 +1847,7 @@
         <div id="homePregLineChart">
         <svg class="preg-chart-svg" viewBox="0 0 310 112" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="pregLineArea_1737" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="pregLineArea_44941" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.32"></stop>
               <stop offset="100%" stop-color="#ec4899" stop-opacity="0.02"></stop>
             </linearGradient>
@@ -1841,7 +1861,7 @@
           <text x="22" y="93.0" text-anchor="end" font-size="8.5" fill="#9ca3af">0%</text>
 
           <!-- 面积与折线 -->
-          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_1737)"></path>
+          <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1 L 298.0 90.0 L 26.0 90.0 Z" fill="url(#pregLineArea_44941)"></path>
           <path d="M 26.0 88.1 L 36.1 88.1 L 46.1 88.1 L 56.2 88.1 L 66.3 88.1 L 76.4 88.1 L 86.4 88.1 L 96.5 82.2 L 106.6 70.5 L 116.7 58.8 L 126.7 62.7 L 136.8 37.4 L 146.9 29.6 L 157.0 25.7 L 167.0 80.3 L 177.1 88.1 L 187.2 88.1 L 197.3 88.1 L 207.3 88.1 L 217.4 88.1 L 227.5 88.1 L 237.6 88.1 L 247.6 88.1 L 257.7 88.1 L 267.8 88.1 L 277.9 88.1 L 287.9 88.1 L 298.0 88.1" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
 
           <!-- 排卵日高峰垂直虚线与小花点 -->
@@ -1861,6 +1881,7 @@
           <text x="157.0" y="107" text-anchor="middle" font-size="9" font-weight="700" fill="#9333ea">🌸排卵日</text>
           <text x="237.6" y="107" text-anchor="middle" font-size="9" font-weight="600" fill="#d97706">黄体期</text>
         </svg>
+        <div class="preg-ref-note">📚 曲线参考 Wilcox 等 (NEJM, 1995) 排卵窗受孕概率研究；因个体排卵存在波动，仅供参考，不作避孕依据。</div>
       </div>
       </div>
 
@@ -1902,7 +1923,7 @@
   <!-- ==================== 导航 4（V5.0.1 图2风格）：🌸 记录 ==================== -->
   <div class="card" id="tabPeriodView" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:2px;"><img src="./assets/sticker_mood_hug.png" class="page-deco-sticker" style="width:36px; height:36px;" alt="" onerror="this.style.display='none'"><div class="badge" style="margin-bottom:0;">🌸 经期与每日记录</div></div>
+      <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:2px;"><img src="./assets/sticker_mood_hug.png" class="page-deco-sticker" style="width: 36px; height: 36px; display: none;" alt="" onerror="this.style.display='none'"><div class="badge" style="margin-bottom:0;">🌸 经期与每日记录</div></div>
       <button class="cycle-mini-btn" onclick="openCycleAnalysisModal()">📊 分析</button>
     </div>
 
@@ -2121,7 +2142,7 @@
         </div>
       </div>
       <div class="env-header-banner">
-        <div class="banner-left-with-sticker"><img src="./assets/sticker_travel_plane.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'"><div><div class="env-banner-title">✈️ 我们的旅行足迹</div><div class="env-banner-sub">点击地点卡查看详细吃穿住行攻略</div></div></div>
+        <div class="banner-left-with-sticker"><img src="./assets/sticker_travel_plane.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'" style="display: none;"><div><div class="env-banner-title">✈️ 我们的旅行足迹</div><div class="env-banner-sub">点击地点卡查看详细吃穿住行攻略</div></div></div>
         <button class="write-letter-toggle-btn" id="toggleNewTripBtn" onclick="toggleNewTripForm()">+ 添加新旅程</button>
       </div>
       <div class="compose-letter-box" id="newTripFormBox" style="display:none;">
@@ -2170,7 +2191,7 @@
   <!-- ==================== 导航 7：🍽️ 菜单 ==================== -->
   <div class="card" id="tabMenuView" style="display:none;">
     <div class="env-header-banner">
-      <div class="banner-left-with-sticker"><img src="./assets/sticker_food_bento.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'"><div><div class="env-banner-title">🍽️ 专属私房菜单</div><div class="env-banner-sub">点菜品可编辑食材/做法，点 + 加购并填备注</div></div></div>
+      <div class="banner-left-with-sticker"><img src="./assets/sticker_food_bento.png" class="page-deco-sticker" alt="" onerror="this.style.display='none'" style="display: none;"><div><div class="env-banner-title">🍽️ 专属私房菜单</div><div class="env-banner-sub">点菜品可编辑食材/做法，点 + 加购并填备注</div></div></div>
       <div class="menu-head-btns"><button class="menu-hist-btn" onclick="toggleOrderHistDrawer()">📜 记录</button><button class="write-letter-toggle-btn" id="toggleAddDishBtn" onclick="toggleAddDishForm()">+ 添菜</button></div>
     </div>
     <div class="order-hist-drawer" id="orderHistDrawer" style="display:none;">
@@ -2229,8 +2250,8 @@
     <div class="spank-stage-card subpanel-fade" id="funPanelSpank" style="display:none;">
       <div class="spank-score-row"><span id="spankTargetTitle">🍑 拍拍她的屁股</span><span class="section-pill">累计拍了 <strong id="spankTotalNum">225</strong> 下</span></div>
       <div class="spank-peach-btn" id="spankPeachBtn" onclick="hitPartnerPeach(event)">
-        <img src="./assets/sticker_game_peach.png" class="spank-peach-img" alt="小桃子" onerror="this.style.display='none'; document.getElementById('spankFallbackEmoji').style.display='block';">
-        <span id="spankFallbackEmoji" style="display:none; font-size:84px; line-height:1;">🍑</span>
+        <img src="./assets/sticker_game_peach.png" class="spank-peach-img" alt="小桃子" onerror="this.style.display='none'; document.getElementById('spankFallbackEmoji').style.display='block';" style="display: none;">
+        <span id="spankFallbackEmoji" style="display: block; font-size: 84px; line-height: 1;">🍑</span>
       </div>
       <div id="spankStatusText" style="font-size:12px; color:#9ca3af; margin-bottom:10px;">点一点上面的 Q 弹小桃子，看看对方会说什么~</div>
       <button class="btn" style="padding:9px; font-size:13px; margin-bottom:0;" onclick="notifySpankInbox()">📢 告诉对方刚刚拍了多少下</button>
@@ -2291,7 +2312,7 @@
   </nav>
 
   <script>
-    const APP_VERSION = '5.0.4';
+    const APP_VERSION = '5.0.5';
     const IS_LOCAL = window.location.protocol === 'file:';
 
     // Supabase 端到端加密云同步配置
@@ -2304,7 +2325,7 @@
     const ADMIN_USER = '';
     const ADMIN_PWD = '';
 
-    const ENCRYPTED_BUNDLE = "5QI/FXnrMkJtkfqqjXs1NTBpDsm8HtI5SSuwiAUQIyaVMW43esUQ7T/yBxQ6dBQVSx8pfhdmKilzo8rj8Ntx7LI=";
+    const ENCRYPTED_BUNDLE = "rkIZP3S4eH1df36W3bDiZKxUXvLaEtGOS/hlnduUMtS2xFdK1JT0eb821xpv1cLEHncR1/KomTdoep4MIBrwF7k=";
     const EXPECTED_HASH = "e528cb2bff95e92ac373ec8feaefc77f04d3f69f07f74c8d5a00bca3a4cb6a6d";
 
     const STORAGE_KEY = 'dwlapp_love_auth_v1';
@@ -2350,7 +2371,7 @@
     const INBOX_READ_MAP_KEY = 'dwlapp_love_inbox_read_map_v3_1';
     const HEART_MISS_KEY = 'dwlapp_love_heart_miss_v1';
     const TIMER_MODE_KEY = 'dwlapp_love_timer_mode_v3';
-    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v5_0_4';
+    const SEEN_UPDATE_KEY = 'dwlapp_seen_update_v5_0_5';
 
     let activeAesKey = null;
     let isSyncingNow = false;
@@ -2385,6 +2406,15 @@
 
     // ========== 版本历程 ==========
     const VERSION_HISTORY = [
+      {
+        ver: 'V5.0.5',
+        date: '2026-12-30',
+        items: [
+          '修复首页日历与记录页日历 7 列宽度不均（周三框偏窄）的布局 Bug，强制 7 列绝对等宽',
+          '重新添加首页日历左右滑动切换月份手势，并为双日历补全左右滑动过渡动画',
+          '修复新贴纸缺失 mascotFloatGentle 关键帧动画、补全怀孕折线图文献来源标注及版本号同步'
+        ]
+      },
       {
         ver: 'V5.0.4',
         date: '2026-12-30',
@@ -2750,7 +2780,7 @@
     }
 
     // V5.0.1 绘制图1风格 SVG 四阶段周期圆环 + 中心可爱水滴 + 动态指针
-    // V5.0.4 计算周期第 d 天的怀孕几率数值 (0~35%)，用于折线图
+    // V5.0.5 计算周期第 d 天的怀孕几率数值 (0~35%)，用于折线图
     function getPregPercentForCycleDay(d, C, P) {
       // 参考生殖医学经典文献：Wilcox et al., NEJM 1995, 333(23):1517-1521
       // 排卵前5天至排卵日当天单次无保护同房受孕概率：-5:10%, -4:16%, -3:14%, -2:27%, -1:31%, 0:33%
@@ -2767,7 +2797,7 @@
       return 1;
     }
 
-    // V5.0.4 渲染全周期怀孕几率 SVG 折线图
+    // V5.0.5 渲染全周期怀孕几率 SVG 折线图
     function renderPregLineChartSVG(info) {
       const C = (info.stats && info.stats.cycleLength) ? info.stats.cycleLength : 28;
       const P = (info.stats && info.stats.periodLength) ? info.stats.periodLength : 5;
@@ -2842,6 +2872,7 @@
           <text x="${ovX.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="9" font-weight="700" fill="#9333ea">🌸排卵日</text>
           <text x="${lMidX.toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="9" font-weight="600" fill="#d97706">黄体期</text>
         </svg>
+        <div class="preg-ref-note">📚 曲线参考 Wilcox 等 (NEJM, 1995) 排卵窗受孕概率研究；因个体排卵存在波动，仅供参考，不作避孕依据。</div>
       `;
     }
 
@@ -3149,7 +3180,7 @@
         if (ds === todayStr) cell.classList.add('is-today');
         if (ds === recSelectedDateStr) cell.classList.add('is-selected');
 
-        // 顶部状态微标（V5.0.4：经期开始 ▶ / 经期结束 ⏹ 视频播放器 UI）
+        // 顶部状态微标（V5.0.5：经期开始 ▶ / 经期结束 ⏹ 视频播放器 UI）
         const bState = getPeriodBoundaryState(ds, logs);
         let topIco = '';
         if (info.isActualPeriod) {
@@ -3427,20 +3458,41 @@
       showToast(`✅ ${recSelectedDateStr} 记录已保存并同步云端`);
     }
 
-    (function bindPcalSwipe() {
-      const box = document.getElementById('pcalSwipeBox');
-      if (!box) return;
-      let sx = 0, sy = 0;
-      box.addEventListener('touchstart', e => { if (e.target.closest('select, button')) return; sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
-      box.addEventListener('touchend', e => {
-        if (!sx && !sy) return;
-        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-        sx = 0; sy = 0;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          pcalCurrentDate = new Date(pcalCurrentDate.getFullYear(), pcalCurrentDate.getMonth() + (dx < 0 ? 1 : -1), 1);
-          renderPeriodCalendar();
-        }
-      }, { passive: true });
+    (function bindCalendarSwipes() {
+      // 1. 记录页日历左右滑动切月
+      const pbox = document.getElementById('pcalSwipeBox');
+      if (pbox) {
+        let sx = 0, sy = 0;
+        pbox.addEventListener('touchstart', e => { if (e.target.closest('select, button')) return; sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+        pbox.addEventListener('touchend', e => {
+          if (!sx && !sy) return;
+          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          sx = 0; sy = 0;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            const dir = dx < 0 ? 1 : -1;
+            pcalCurrentDate = new Date(pcalCurrentDate.getFullYear(), pcalCurrentDate.getMonth() + dir, 1);
+            renderPeriodCalendar();
+            triggerElAnim(document.getElementById('pcalDaysGrid'), dir > 0 ? 'cal-slide-next' : 'cal-slide-prev');
+          }
+        }, { passive: true });
+      }
+      // 2. 首页日历左右滑动切月（V5.0.5 回归）
+      const cbox = document.getElementById('calSwipeBox');
+      if (cbox) {
+        let sx = 0, sy = 0;
+        cbox.addEventListener('touchstart', e => { if (e.target.closest('select, button')) return; sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
+        cbox.addEventListener('touchend', e => {
+          if (!sx && !sy) return;
+          const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+          sx = 0; sy = 0;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            const dir = dx < 0 ? 1 : -1;
+            currentCalDate = new Date(currentCalDate.getFullYear(), currentCalDate.getMonth() + dir, 1);
+            renderCalendar();
+            triggerElAnim(document.getElementById('calDaysGrid'), dir > 0 ? 'cal-slide-next' : 'cal-slide-prev');
+          }
+        }, { passive: true });
+      }
     })();
 
     // ========== 自定义确认弹窗 / 指纹锁 / 暗色模式 / Toast / 双视角 ==========
@@ -4826,7 +4878,7 @@
       a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + source], { type: 'text/html;charset=utf-8' }));
       a.download = 'index.html'; a.click();
       const box = document.getElementById('nfcLinkBox'); box.style.display = 'block';
-      box.innerHTML = `<strong>✅ 已下载 V5.0 完整加密版 index.html</strong><br><br>写入 NFC 网址：<br><strong>https://swdlink.github.io/DWLapp/?key=${NFC_KEY}</strong>`;
+      box.innerHTML = `<strong>✅ 已下载 V5.0.5 完整加密版 index.html</strong><br><br>写入 NFC 网址：<br><strong>https://swdlink.github.io/DWLapp/?key=${NFC_KEY}</strong>`;
     }
 
     async function unlockOnline(key, user, pwd, withIntro = true) {
